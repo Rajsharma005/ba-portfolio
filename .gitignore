@@ -20,3 +20,8 @@ Thumbs.db
 
 # Power BI temp files
 ~$*
+
+# Raw datasets are NOT committed (some >100MB). Re-create with: .venv\Scripts\python.exe toolsetch_datasets.py
+*/data/raw/*
+!*/data/raw/SOURCE.md
+!*/data/raw/.gitkeep
