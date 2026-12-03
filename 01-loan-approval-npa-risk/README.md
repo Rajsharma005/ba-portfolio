@@ -1,0 +1,55 @@
+# Project 01 — Loan Approval: which applicants should a housing-finance lender fast-track?
+
+> Status: **Day 1 of 7 — Business & Data Understanding.** Model, dashboard and ₹ impact come later. Every number below is computed by `notebooks/01_data_profile.py` (see `data/profile.json`).
+
+## ⚠️ Scope note (read first)
+The project was planned as *"Loan Approval & NPA Risk"*. The data does **not** support an NPA claim:
+`Loan_Status` records whether the loan was **approved**, not whether it was **repaid**. There is no default / DPD / NPA field.
+So this project models **the approval decision** and the signals behind it. Any "risk" statement will be about
+*credit-history signals that drive approval*, never about default rates. (Decision on renaming: pending with Raj.)
+
+## 1. Business Understanding
+
+### SCQA
+- **Situation:** Dream Housing Finance receives home-loan applications from urban, semi-urban and rural customers. In the sample of **614 applications**, **68.73% were approved** (422) and **31.27% were not** (192).
+- **Complication:** The lender wants to automate its eligibility check (this is the stated goal of the original Analytics Vidhya problem). But the data arrives incomplete — **134 of 614 applications (21.82%) have at least one missing field**, and **Credit History, the field expected to matter most, is missing for 50 applicants (8.14%)**. Manual review is slow and can be inconsistent.
+- **Question:** *Which applicant signals best explain approval, and can a transparent model pre-screen applications so officers spend time only on the unclear cases?*
+- **Answer:** _To be written after EDA + model (Day 3–5). Hypothesis to test: credit history dominates; income alone does not._
+
+### Stakeholders
+| Stakeholder | What they need | How this project helps |
+|---|---|---|
+| Credit / underwriting head | Consistent, explainable approval rules | Driver analysis + transparent model (Logistic Regression first) |
+| Branch loan officers | Less time on clear-cut files | Pre-screen bands: fast-track / review / likely-decline |
+| Sales / DSA team | Know which leads are likely to qualify | Eligibility signals before full application |
+| Risk & compliance | Fair, auditable decisions | Gender & marital status reported but **not** used as drivers; documented assumptions |
+| Applicants | Faster answer | Shorter turnaround for clear cases |
+
+### KPI tree
+```
+North-star: Approval decision quality (fast AND consistent)
+├── Speed
+│   ├── % of applications auto-banded (fast-track or likely-decline)
+│   └── Officer review load = applications left in "review" band
+├── Accuracy of pre-screen (vs. actual officer decision, on held-out data)
+│   ├── Recall on "Not approved"  ← missing a likely-decline is the costly error
+│   ├── Precision on "fast-track"
+│   └── PR-AUC / F1 (target is imbalanced 69:31 → accuracy is NOT the headline)
+├── Data completeness
+│   ├── % applications with missing fields (baseline 21.82%)
+│   └── % missing Credit History (baseline 8.14%)
+└── Fairness check
+    └── Approval-rate gap by gender / marital status (reported, monitored)
+```
+
+### Success criteria (set before modelling, so we can't move the goalposts)
+1. Model beats the naive "approve everyone" baseline on **recall for Not-approved** and on **F1**, measured on a stratified hold-out split.
+2. Every driver claim is phrased as "associated with", not "causes".
+3. ₹ impact only with stated assumptions (unit of `LoanAmount` is undocumented — see data dictionary).
+
+## 2. Data Understanding
+- Data dictionary (auto-generated): [`data_dictionary.md`](data_dictionary.md)
+- Cleaning decisions + reasons: [`cleaning_log.md`](cleaning_log.md)
+- Raw files: `data/raw/` (Kaggle `altruistdelhite04/loan-prediction-problem-dataset`, licence listed as *Unknown* on Kaggle — attribute the source if this repo goes public)
+
+## Next: Day 2 — cleaning + EDA (descriptive and diagnostic, insight-title charts)
