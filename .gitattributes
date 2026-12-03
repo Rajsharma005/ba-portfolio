@@ -1,0 +1,16 @@
+* text=auto
+*.pdf  binary
+*.pbix binary
+*.pbit binary
+*.xlsx binary
+*.xls  binary
+*.docx binary
+*.pptx binary
+*.jpg  binary
+*.jpeg binary
+*.png  binary
+*.gif  binary
+*.mp4  binary
+*.mp3  binary
+*.zip  binary
+*.parquet binary

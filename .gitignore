@@ -1,0 +1,22 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Secrets / local config
+.env
+.env.*
+kaggle.json
+*.token
+.vercel/
+
+# Backups and OS noise
+*.backup.html
+*.bak
+desktop.ini
+Thumbs.db
+.DS_Store
+
+# Power BI temp files
+~$*

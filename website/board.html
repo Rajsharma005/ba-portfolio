@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Resume page — compare A (light) vs B (dark)</title>
+<style>
+body{margin:0;background:#111;color:#fff;font-family:system-ui,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 22px}
+button{background:#C6FF3D;color:#111;border:0;border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 14px 14px}
+.g h2{margin:6px 4px 10px;font-size:15px;letter-spacing:.08em}
+iframe{width:100%;height:calc(100vh - 110px);border:0;border-radius:12px;background:#fff}
+</style></head>
+<body>
+<header><b>Resume page — A vs B</b><button onclick="document.querySelectorAll('iframe').forEach(f=>f.contentWindow.location.reload())">↻ Replay animation</button></header>
+<div class="g">
+  <div><h2>A — LIGHT (main site jaisa: cobalt blue)</h2><iframe src="index.html?theme=light"></iframe></div>
+  <div><h2>B — DARK (black + neon lime)</h2><iframe src="index.html?theme=dark"></iframe></div>
+</div>
+</body></html>
