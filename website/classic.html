@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raj Sharma — Business Analyst | BI Developer | AI Product Builder</title>
+<meta name="description" content="Raj Sharma — MBA (Business Analytics). SQL, Python, Power BI (DAX), Excel and machine learning. Founder-builder of InsightTree and Hostwise. Full resume, projects and certifications.">
+<meta property="og:title" content="Raj Sharma — Business Analyst | BI Developer | AI Product Builder">
+<meta property="og:description" content="MBA (Business Analytics) graduate who turns raw business data into decisions.">
+<meta property="og:image" content="raj-sharma-face.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&family=Chivo+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F4F7; --surface:#E6E9EE; --card:#ffffff; --ink:#0E1116; --muted:#5C6673;
+  --accent:#1B33E0; --accent-2:#1B33E0; --line:rgba(14,17,22,.14); --chip:#fff;
+  --glow:rgba(27,51,224,.18);
+  --sans:'Archivo','Helvetica Neue',Arial,sans-serif; --mono:'Chivo Mono',ui-monospace,monospace;
+}
+body.dark{
+  --bg:#07080C; --surface:#10131B; --card:#0D1017; --ink:#F2F4F7; --muted:#8C96A6;
+  --accent:#4F63FF; --accent-2:#C6FF3D; --line:rgba(242,244,247,.12); --chip:#121622;
+  --glow:rgba(79,99,255,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.stop{color:var(--accent)}
+body.dark .stop{color:var(--accent-2)}
+
+/* progress bar */
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));z-index:60}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;letter-spacing:.02em}
+.brand .mk{width:34px;height:34px;border-radius:9px;background:var(--accent);color:#fff;display:grid;place-items:center;font-family:var(--mono);font-size:13px}
+.links{display:flex;gap:26px}
+.links a{text-decoration:none;color:var(--muted);transition:color .2s}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--ink);transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px var(--glow)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.acc{background:var(--accent);border-color:var(--accent);color:#fff}
+body.dark .btn.acc{background:var(--accent-2);border-color:var(--accent-2);color:#07080C}
+@media(max-width:900px){.links{display:none}}
+
+/* hero */
+.hero{position:relative;padding:80px 0 40px;overflow:hidden}
+.hero .grid{display:grid;grid-template-columns:1.35fr .9fr;gap:56px;align-items:end}
+.kicker{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.kicker span{padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--chip)}
+.name{font-weight:900;font-size:clamp(52px,8.6vw,128px);line-height:.88;white-space:nowrap;letter-spacing:-.045em;text-transform:uppercase}
+.name .ln{display:block;overflow:hidden}
+.name .ch{display:inline-block;transform:translateY(105%);animation:rise .9s cubic-bezier(.2,.8,.1,1) forwards}
+.name .outline{color:transparent;-webkit-text-stroke:2px var(--ink)}
+@keyframes rise{to{transform:none}}
+.lede{font-size:clamp(20px,2vw,25px);line-height:1.4;margin-top:34px;max-width:640px;opacity:0;animation:fade .9s .9s forwards}
+.lede em{font-style:normal;color:var(--accent)}
+body.dark .lede em{color:var(--accent-2)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px;opacity:0;animation:fade .9s 1.1s forwards}
+.meta{margin-top:30px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 22px;opacity:0;animation:fade .9s 1.25s forwards}
+.meta a{text-decoration:none;border-bottom:1px solid var(--line)}
+.meta a:hover{color:var(--ink);border-color:var(--accent)}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.photo{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5;opacity:0;animation:pop 1.1s .5s cubic-bezier(.2,.8,.1,1) forwards;box-shadow:0 30px 80px var(--glow)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.08);transition:transform 1.2s}
+.photo:hover img{transform:scale(1.02)}
+.photo .tag{position:absolute;left:16px;bottom:16px;background:var(--bg);color:var(--ink);padding:10px 14px;border-radius:10px}
+.photo .live{position:absolute;right:16px;top:16px;background:rgba(7,8,12,.7);color:#fff;padding:8px 12px;border-radius:999px;display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:#2BD46A;box-shadow:0 0 0 0 rgba(43,212,106,.6);animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(43,212,106,0)}100%{box-shadow:0 0 0 0 rgba(43,212,106,0)}}
+@keyframes pop{from{opacity:0;transform:translateY(40px) rotate(2deg)}to{opacity:1;transform:none}}
+.blob{position:absolute;width:620px;height:620px;border-radius:50%;filter:blur(90px);background:var(--glow);right:-160px;top:-160px;pointer-events:none;animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(-120px,140px) scale(1.15)}}
+@media(max-width:900px){.hero .grid{grid-template-columns:1fr}.photo{max-width:420px}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:64px}
+.stat{padding:28px 24px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat .v{font-size:clamp(40px,5vw,64px);font-weight:900;letter-spacing:-.03em;line-height:1}
+.stat .l{color:var(--muted);margin-top:10px}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}}
+
+/* marquee */
+.marquee{overflow:hidden;background:var(--accent);color:#fff;padding:18px 0;margin-top:56px;transform:rotate(-1.2deg) scale(1.02)}
+body.dark .marquee{background:var(--accent-2);color:#07080C}
+.track{display:flex;gap:48px;width:max-content;animation:scroll 38s linear infinite;font-weight:800;font-size:26px;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
+.track span::after{content:"✦";margin-left:48px;opacity:.6}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* sections */
+section.s{padding:110px 0 20px}
+.head{display:grid;grid-template-columns:220px 1fr;gap:32px;align-items:end;border-bottom:1px solid var(--ink);padding-bottom:22px;margin-bottom:44px}
+.head .idx{color:var(--muted)}
+.head .idx b{color:var(--accent)}
+body.dark .head .idx b{color:var(--accent-2)}
+.head h2{font-size:clamp(38px,5.4vw,76px);line-height:.95;font-weight:900;letter-spacing:-.035em;text-transform:uppercase}
+@media(max-width:760px){.head{grid-template-columns:1fr}}
+
+.summary{font-size:clamp(22px,2.4vw,32px);line-height:1.35;font-weight:500;letter-spacing:-.01em;max-width:1050px}
+.summary b{font-weight:800;color:var(--accent)}
+body.dark .summary b{color:var(--accent-2)}
+
+/* timeline */
+.tl{position:relative}
+.job{display:grid;grid-template-columns:220px 1fr;gap:32px;padding:30px 0;border-bottom:1px solid var(--line);position:relative}
+.job .when{color:var(--muted)}
+.job .when .now{display:inline-flex;align-items:center;gap:8px;color:var(--ink)}
+.job h3{font-size:clamp(22px,2.2vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.job .org{color:var(--accent);font-weight:600;margin-top:4px}
+body.dark .job .org{color:var(--accent-2)}
+.job .sub{color:var(--muted);font-style:italic;margin-top:4px}
+.job ul{margin-top:14px;padding-left:0;list-style:none}
+.job li{padding-left:22px;position:relative;margin-top:8px}
+.job li::before{content:"";position:absolute;left:0;top:.7em;width:10px;height:2px;background:var(--accent)}
+.job:hover h3{color:var(--accent)}
+body.dark .job:hover h3{color:var(--accent-2)}
+@media(max-width:760px){.job{grid-template-columns:1fr;gap:8px}}
+
+/* projects */
+.pgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.pc{grid-column:span 2;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.1,1),box-shadow .35s;transform-style:preserve-3d}
+.pc.big{grid-column:span 3}
+.pc:hover{box-shadow:0 24px 60px var(--glow)}
+.pc .badge{display:inline-block;padding:6px 10px;border-radius:999px;background:var(--surface);margin-bottom:18px}
+.pc .badge.live{background:#2BD46A;color:#07280F}
+.pc .badge.prog{background:var(--accent);color:#fff}
+body.dark .pc .badge.prog{background:var(--accent-2);color:#07080C}
+.pc h3{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.pc .role{color:var(--accent);font-weight:600;margin-top:4px}
+body.dark .pc .role{color:var(--accent-2)}
+.pc .stack{color:var(--muted);margin-top:10px}
+.pc ul{list-style:none;margin-top:16px}
+.pc li{padding-left:20px;position:relative;margin-top:8px;font-size:16px}
+.pc li::before{content:"→";position:absolute;left:0;color:var(--accent)}
+body.dark .pc li::before{color:var(--accent-2)}
+.pc .n{position:absolute;right:18px;top:10px;font-size:84px;font-weight:900;color:var(--surface);line-height:1;pointer-events:none;letter-spacing:-.05em}
+.pc > *{position:relative}
+.pc a.lnk{display:inline-block;margin-top:16px}
+@media(max-width:980px){.pc,.pc.big{grid-column:span 3}}
+@media(max-width:680px){.pc,.pc.big{grid-column:span 6}}
+
+/* skills */
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sk{border:1px solid var(--line);border-radius:20px;padding:26px;background:var(--card)}
+.sk h3{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:800}
+.sk h3 i{font-style:normal;width:34px;height:34px;border-radius:10px;background:var(--accent);color:#fff;display:grid;place-items:center;font-family:var(--mono);font-size:12px}
+body.dark .sk h3 i{background:var(--accent-2);color:#07080C}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--chip);font-size:14px;transition:all .2s}
+.chips span:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+@media(max-width:980px){.sgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.sgrid{grid-template-columns:1fr}}
+
+/* education + certs */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.edu{padding:24px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:120px 1fr;gap:20px}
+.edu .yr{font-family:var(--mono);color:var(--muted);font-size:13px;padding-top:6px}
+.edu h3{font-size:22px;font-weight:800;letter-spacing:-.01em}
+.edu p{color:var(--muted);margin-top:4px}
+.cert{display:grid;grid-template-columns:1fr auto;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.cert b{font-weight:600}
+.cert .by{color:var(--muted)}
+.cert .d{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+
+/* achievements */
+.ach{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ac{background:var(--ink);color:var(--bg);border-radius:20px;padding:30px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between}
+.ac .big{font-size:56px;font-weight:900;letter-spacing:-.04em;line-height:1}
+.ac p{margin-top:14px}
+.ac .mono{opacity:.65}
+@media(max-width:900px){.ach{grid-template-columns:1fr}}
+
+/* footer */
+.closer{padding:130px 0 60px;text-align:left}
+.closer h2{font-size:clamp(48px,9vw,140px);font-weight:900;line-height:.88;letter-spacing:-.045em;text-transform:uppercase}
+.closer h2 a{text-decoration:none;background:linear-gradient(var(--accent),var(--accent)) 0 100%/0 6px no-repeat;transition:background-size .5s}
+.closer h2 a:hover{background-size:100% 6px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;border-top:1px solid var(--line);margin-top:60px;padding-top:24px;color:var(--muted)}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--ink)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.8,.1,1),transform .9s cubic-bezier(.2,.8,.1,1)}
+.rv.in{opacity:1;transform:none}
+
+/* theme toggle */
+.tog{position:fixed;right:22px;bottom:22px;z-index:70;width:54px;height:54px;border-radius:50%;border:1px solid var(--line);background:var(--ink);color:var(--bg);cursor:pointer;font-size:20px;box-shadow:0 10px 30px var(--glow)}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .name .ch,.lede,.cta,.meta,.photo{transform:none!important;opacity:1!important}
+  .rv{opacity:1;transform:none}
+}
+@media print{
+  nav,.tog,.marquee,.blob,#prog{display:none!important}
+  .rv,.name .ch,.lede,.cta,.meta,.photo{opacity:1!important;transform:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mk">RS</span>RAJ SHARMA</a>
+    <div class="links mono">
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="btn acc" href="Raj_Sharma_Business_Analyst_Resume.pdf" download>Resume PDF ↓</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="blob" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <div class="kicker mono">
+          <span>Business Analyst</span><span>BI Developer</span><span>AI Product Builder</span>
+        </div>
+        <h1 class="name" aria-label="Raj Sharma">
+          <span class="ln" data-split>Raj</span>
+          <span class="ln outline" data-split>Sharma<span class="stop">.</span></span>
+        </h1>
+        <p class="lede">MBA (Business Analytics) graduate who <em>turns raw business data into decisions</em> — SQL &amp; Python to prep it, Power BI &amp; Excel to report it, machine learning to predict what happens next.</p>
+        <div class="cta">
+          <a class="btn acc" href="Raj_Sharma_Business_Analyst_Resume.pdf" download>Download resume ↓</a>
+          <a class="btn ghost" href="mailto:rs7500942115@gmail.com">Email me</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/raj-sharma-276349238/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+        <div class="meta mono">
+          <span>Bareilly / Rudrapur, India</span>
+          <a href="https://datatrenddynamics.com" target="_blank" rel="noopener">datatrenddynamics.com</a>
+          <a href="https://instagram.com/datatrenddynamics" target="_blank" rel="noopener">@datatrenddynamics</a>
+        </div>
+      </div>
+      <figure class="photo">
+        <img src="raj-sharma-face.jpg" alt="Raj Sharma" width="576" height="720">
+        <span class="live mono"><span class="dot"></span>Open to BA roles</span>
+        <figcaption class="tag mono">Raj Sharma · MBA Business Analytics</figcaption>
+      </figure>
+    </div>
+
+    <div class="stats">
+      <div class="stat rv"><div class="v"><span data-count="13">13</span></div><div class="l mono">Certifications</div></div>
+      <div class="stat rv"><div class="v"><span data-count="11">11</span></div><div class="l mono">Analyst skill modules in InsightTree</div></div>
+      <div class="stat rv"><div class="v"><span data-count="35">35</span>+</div><div class="l mono">Data-storytelling reels published</div></div>
+      <div class="stat rv"><div class="v"><span data-count="25">25</span></div><div class="l mono">Project BA portfolio in progress</div></div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span>Power BI · DAX</span><span>SQL</span><span>Python</span><span>Advanced Excel</span><span>Machine Learning</span><span>Tableau</span><span>KPI Design</span><span>Data Storytelling</span><span>n8n Automation</span><span>Local LLMs</span>
+      <span>Power BI · DAX</span><span>SQL</span><span>Python</span><span>Advanced Excel</span><span>Machine Learning</span><span>Tableau</span><span>KPI Design</span><span>Data Storytelling</span><span>n8n Automation</span><span>Local LLMs</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="s" id="summary">
+    <div class="head rv"><p class="idx mono"><b>01</b> Summary</p><h2>Data in, decisions out<span class="stop">.</span></h2></div>
+    <p class="summary rv">Builds end-to-end analytics work: <b>SQL and Python</b> for data prep, <b>Power BI (DAX)</b> and <b>Excel</b> dashboards for reporting, and <b>machine-learning models</b> (Logistic Regression, Random Forest) for prediction. Founder-builder of <b>InsightTree</b>, an AI-native BI platform running on local LLMs, and of a live web product, <b>Hostwise</b>. Runs a freelance analytics practice for MSMEs and publishes daily data-storytelling content. Brings a commerce, digital marketing and hospitality operations background to every business problem.</p>
+  </section>
+
+  <section class="s" id="experience">
+    <div class="head rv"><p class="idx mono"><b>02</b> Experience</p><h2>Where I've worked<span class="stop">.</span></h2></div>
+    <div class="tl">
+      <article class="job rv">
+        <p class="when mono"><span class="now"><span class="dot"></span>Present</span></p>
+        <div>
+          <h3>Freelance Analytics Consultant</h3>
+          <p class="org">DataTrend Dynamics</p>
+          <p class="sub">Independent practice serving MSMEs, coaching centres and local businesses</p>
+          <ul>
+            <li>Build reporting systems and Power BI dashboards that give owners a single view of sales and operations.</li>
+            <li>Deliver churn and customer insights; offered as one-time setups plus monthly retainers.</li>
+            <li>Run datatrenddynamics.com as the portfolio hub; automated blog publishing with an n8n workflow.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="job rv">
+        <p class="when mono">Aug 2025 – Sep 2025</p>
+        <div>
+          <h3>Data Analyst Associate Intern</h3>
+          <p class="org">Xcelerate</p>
+          <ul><li>Worked on data analysis and reporting tasks as part of the analyst internship programme.</li></ul>
+        </div>
+      </article>
+      <article class="job rv">
+        <p class="when mono">Feb 2024 – Mar 2024</p>
+        <div>
+          <h3>Digital Marketing Intern</h3>
+          <p class="org">Teachnook (with Coratia Technologies)</p>
+          <ul>
+            <li>Delivered capstone projects for Cetaphil and Decathlon India covering SEO, PPC, Google &amp; Meta Ads, email and content marketing.</li>
+            <li>Used Google Analytics for audience analysis, brand positioning and campaign tracking.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="job rv">
+        <p class="when mono">Hospitality</p>
+        <div>
+          <h3>Hospitality Operations</h3>
+          <p class="org">Crowne Plaza Mayur Vihar, New Delhi (IHG Hotels)</p>
+          <ul><li>Hands-on work with hotel PMS and POS systems across guest-facing operations.</li></ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="s" id="projects">
+    <div class="head rv"><p class="idx mono"><b>03</b> Key projects</p><h2>Things I've built<span class="stop">.</span></h2></div>
+    <div class="pgrid">
+      <article class="pc big rv" data-tilt>
+        <span class="n" aria-hidden="true">01</span>
+        <span class="badge mono">Founder &amp; Builder</span>
+        <h3>InsightTree — AI-native Business Intelligence Platform</h3>
+        <p class="stack mono">React · Tailwind CSS · Chart.js · FastAPI · Ollama (local LLM)</p>
+        <ul>
+          <li>Upload Excel/CSV data, auto-detect the business domain and generate analyst-grade reports with charts and PDF export.</li>
+          <li>Designed <b>11 analyst skill modules</b>: financial analysis, customer segmentation, pricing, growth, supply chain, risk scoring, competitor benchmarking, data storytelling, pitch decks, playbooks and consulting frameworks.</li>
+          <li>Runs inference on local LLMs for data privacy; India-specific business context (INR, GST, MSME tiers).</li>
+        </ul>
+      </article>
+      <article class="pc big rv" data-tilt>
+        <span class="n" aria-hidden="true">02</span>
+        <span class="badge live mono">Live</span>
+        <h3>Hostwise — Web Application</h3>
+        <p class="stack mono">Built with Claude Code</p>
+        <ul><li>Designed, built and deployed a working product, now live on datatrenddynamics.com.</li></ul>
+        <a class="lnk mono" href="https://hotel.datatrenddynamics.com" target="_blank" rel="noopener">Visit Hostwise ↗</a>
+      </article>
+      <article class="pc rv" data-tilt>
+        <span class="n" aria-hidden="true">03</span>
+        <span class="badge mono">MBA Capstone · LPU · 2025</span>
+        <h3>Customer Churn Prediction — Telecom</h3>
+        <p class="stack mono">Python · Logistic Regression · Random Forest · Power BI</p>
+        <ul>
+          <li>Built churn models and a <b>5-page Power BI dashboard</b> to flag at-risk customers and the drivers behind churn.</li>
+          <li>Published the case study online.</li>
+        </ul>
+        <a class="lnk mono" href="https://customer-churn.my.canva.site" target="_blank" rel="noopener">Read case study ↗</a>
+      </article>
+      <article class="pc rv" data-tilt>
+        <span class="n" aria-hidden="true">04</span>
+        <span class="badge prog mono">In progress</span>
+        <h3>25-Project Business Analyst Portfolio</h3>
+        <p class="stack mono">Kaggle datasets · Power BI · Excel · ML</p>
+        <ul>
+          <li>Tiered portfolio (flagship, core, quick) — Loan Approval / NPA Risk, Telco Churn, Retail RFM, Market Basket, Walmart Sales Forecast and more.</li>
+          <li>Each project ships a Power BI dashboard, Excel workbook and PDF report with a clear business decision.</li>
+        </ul>
+      </article>
+      <article class="pc rv" data-tilt>
+        <span class="n" aria-hidden="true">05</span>
+        <span class="badge mono">Daily · 2026</span>
+        <h3>Data Storytelling Content — @datatrenddynamics</h3>
+        <p class="stack mono">Python · FFmpeg · Remotion · IndicF5 voice cloning</p>
+        <ul>
+          <li>Publish daily Business Analyst explainer reels (35+ so far) that turn trends and data into simple decisions.</li>
+          <li>Automated the production pipeline from script to voice-over to final video; best reel reached ~5× the usual views.</li>
+        </ul>
+      </article>
+      <article class="pc big rv" data-tilt style="grid-column:span 6">
+        <span class="n" aria-hidden="true">06</span>
+        <span class="badge mono">Power BI</span>
+        <h3>Factory Downtime Analysis Dashboard</h3>
+        <ul><li>Power BI dashboard tracking machine downtime to surface the biggest causes of lost production.</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="s" id="skills">
+    <div class="head rv"><p class="idx mono"><b>04</b> Core skills</p><h2>The toolkit<span class="stop">.</span></h2></div>
+    <div class="sgrid">
+      <div class="sk rv"><h3><i>01</i>Analytics &amp; BI</h3><div class="chips"><span>Power BI (DAX, data modelling)</span><span>Advanced Excel (pivots, macros, modelling)</span><span>SQL (joins, subqueries)</span><span>Tableau</span><span>KPI design</span><span>Dashboarding</span></div></div>
+      <div class="sk rv"><h3><i>02</i>Data Science</h3><div class="chips"><span>Python (pandas, NumPy, Matplotlib)</span><span>R</span><span>Statistics</span><span>Predictive modelling</span><span>Churn analysis</span><span>RFM / cohort analysis</span><span>Forecasting</span></div></div>
+      <div class="sk rv"><h3><i>03</i>AI &amp; Automation</h3><div class="chips"><span>Prompt &amp; context engineering</span><span>Claude Code</span><span>MCP integrations</span><span>Ollama (local LLMs)</span><span>n8n workflow automation</span><span>Google AI Studio</span></div></div>
+      <div class="sk rv"><h3><i>04</i>Product &amp; Web</h3><div class="chips"><span>React</span><span>Tailwind CSS</span><span>Chart.js</span><span>FastAPI</span><span>Firebase</span><span>HTML5</span></div></div>
+      <div class="sk rv"><h3><i>05</i>Business</h3><div class="chips"><span>Requirement gathering</span><span>SWOT</span><span>Porter's</span><span>MECE</span><span>BCG</span><span>Data storytelling</span><span>SEO</span><span>Google Ads</span><span>Meta Ads</span><span>Google Analytics</span></div></div>
+      <div class="sk rv"><h3><i>06</i>Domain</h3><div class="chips"><span>Hospitality operations</span><span>PMS &amp; POS systems</span><span>MSME / retail business context</span></div></div>
+    </div>
+  </section>
+
+  <section class="s" id="education">
+    <div class="head rv"><p class="idx mono"><b>05</b> Education &amp; certifications</p><h2>Foundations<span class="stop">.</span></h2></div>
+    <div class="two">
+      <div>
+        <p class="mono" style="color:var(--muted);margin-bottom:6px">Education</p>
+        <div class="edu rv"><span class="yr">2023 – 2025</span><div><h3>MBA — Business Analytics</h3><p>Lovely Professional University (Online) · CGPA 7.71</p></div></div>
+        <div class="edu rv"><span class="yr">2020 – 2023</span><div><h3>B.Com (Honours)</h3><p>MJP Rohilkhand University · Research project: Emerging Trends in Digital Marketing for E-Commerce</p></div></div>
+        <div class="edu rv"><span class="yr">2021 – 2022</span><div><h3>Diploma in Hotel Management</h3><p>Asian Academy of Film and Television (AAFT)</p></div></div>
+        <div class="edu rv"><span class="yr">2017</span><div><h3>Class XII — Commerce (CBSE)</h3><p>Alma Mater School, Bareilly</p></div></div>
+      </div>
+      <div>
+        <p class="mono" style="color:var(--muted);margin-bottom:6px">Certifications</p>
+        <div class="cert rv"><span><b>Data Analytics Job Simulation</b> <span class="by">— Deloitte (Forage)</span></span><span class="d">Jul 2025</span></div>
+        <div class="cert rv"><span><b>Data Analytics Job Simulation</b> <span class="by">— Tata (Forage)</span></span><span class="d">May 2025</span></div>
+        <div class="cert rv"><span><b>Data Visualisation Job Simulation</b> <span class="by">— Tata (Forage)</span></span><span class="d">Apr 2025</span></div>
+        <div class="cert rv"><span><b>Generative AI Foundations</b> <span class="by">— upGrad &amp; Microsoft</span></span><span class="d">May 2025</span></div>
+        <div class="cert rv"><span><b>SQL</b> <span class="by">— ULSA</span></span><span class="d">May 2025</span></div>
+        <div class="cert rv"><span><b>AI for Techies (Python)</b></span><span class="d">Mar 2025</span></div>
+        <div class="cert rv"><span><b>Power BI</b> <span class="by">— Tutedude</span></span><span class="d">Dec 2025</span></div>
+        <div class="cert rv"><span><b>Data Analysis Using AI</b> <span class="by">— Skill Nation</span></span><span class="d">May 2024</span></div>
+        <div class="cert rv"><span><b>Master Power BI &amp; AI Workshop (HR Analytics)</b> <span class="by">— GrowthSchool</span></span><span class="d">Mar 2024</span></div>
+        <div class="cert rv"><span><b>Google Analytics Certification</b> <span class="by">— Google</span></span><span class="d">Valid to Feb 2027</span></div>
+        <div class="cert rv"><span><b>Power BI</b> <span class="by">— Skill Nation</span></span><span class="d">Nov 2023</span></div>
+        <div class="cert rv"><span><b>NIELIT O-Level</b></span><span class="d">2021</span></div>
+        <div class="cert rv"><span><b>Introduction to HTML5</b> <span class="by">— University of Michigan (Coursera)</span></span><span class="d">Oct 2020</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="achievements">
+    <div class="head rv"><p class="idx mono"><b>06</b> Achievements &amp; leadership</p><h2>Beyond the desk<span class="stop">.</span></h2></div>
+    <div class="ach">
+      <div class="ac rv"><p class="mono">Ball Badminton · 2014</p><div><div class="big">UP</div><p>Represented Uttar Pradesh at the 34th Sub-Junior National Ball Badminton Championship, Tamil Nadu.</p></div></div>
+      <div class="ac rv"><p class="mono">Aquatics · 2016</p><div><div class="big">1st</div><p>1st Position in 4×100m Freestyle and 4×100m Medley Relays — CBSE East Zone Aquatics, Ranchi.</p></div></div>
+      <div class="ac rv"><p class="mono">State level · 2012–14</p><div><div class="big">State</div><p>UP State Aquatic Championships (2012–14); Hindustan Scouts &amp; Guides, UP State level.</p></div></div>
+    </div>
+    <p class="mono rv" style="margin-top:40px;color:var(--muted)">Languages — English (Fluent) · Hindi (Native)</p>
+  </section>
+
+  <section class="closer" id="contact">
+    <p class="mono rv" style="color:var(--muted);margin-bottom:24px">Let's talk</p>
+    <h2 class="rv"><a href="mailto:rs7500942115@gmail.com">Hiring a<br>Business<br>Analyst<span class="stop">?</span></a></h2>
+    <div class="cta rv" style="opacity:1;animation:none;margin-top:40px">
+      <a class="btn acc" href="mailto:rs7500942115@gmail.com">rs7500942115@gmail.com</a>
+      <a class="btn ghost" href="Raj_Sharma_Business_Analyst_Resume.pdf" download>Resume PDF ↓</a>
+    </div>
+    <div class="foot mono">
+      <span>© 2026 Raj Sharma</span>
+      <span>
+        <a href="https://www.linkedin.com/in/raj-sharma-276349238/" target="_blank" rel="noopener">LinkedIn</a> ·
+        <a href="https://github.com/Rajsharma005" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="https://instagram.com/datatrenddynamics" target="_blank" rel="noopener">Instagram</a> ·
+        <a href="https://datatrenddynamics.com" target="_blank" rel="noopener">datatrenddynamics.com</a>
+      </span>
+    </div>
+  </section>
+</main>
+
+<button class="tog" id="tog" type="button" aria-label="Toggle dark mode">◐</button>
+
+<script>
+(function(){
+  var q=new URLSearchParams(location.search).get('theme');
+  var saved=null; try{saved=localStorage.getItem('rs-theme')}catch(e){}
+  var t=q||saved||'dark';
+  if(t==='dark')document.body.classList.add('dark');
+  document.getElementById('tog').addEventListener('click',function(){
+    var d=document.body.classList.toggle('dark');
+    try{localStorage.setItem('rs-theme',d?'dark':'light')}catch(e){}
+  });
+
+  // split name into animated letters
+  var delay=0;
+  document.querySelectorAll('[data-split]').forEach(function(el){
+    var nodes=Array.from(el.childNodes); el.textContent='';
+    nodes.forEach(function(n){
+      if(n.nodeType===3){
+        n.textContent.split('').forEach(function(c){
+          var s=document.createElement('span'); s.className='ch'; s.textContent=c;
+          s.style.animationDelay=(delay+=0.045)+'s'; el.appendChild(s);
+        });
+      } else { n.classList.add('ch'); n.style.animationDelay=(delay+=0.045)+'s'; el.appendChild(n); }
+    });
+  });
+
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // reveal on scroll + count up
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting)return;
+      e.target.classList.add('in'); io.unobserve(e.target);
+      var c=e.target.querySelector('[data-count]');
+      if(c&&!reduce){
+        var end=+c.dataset.count,t0=null;
+        (function step(ts){ if(!t0)t0=ts; var p=Math.min((ts-t0)/1200,1);
+          c.textContent=Math.round(end*(1-Math.pow(1-p,3))); if(p<1)requestAnimationFrame(step);})(performance.now());
+      }
+    });
+  },{threshold:.15});
+  document.querySelectorAll('.rv').forEach(function(el,i){ el.style.transitionDelay=((i%4)*0.07)+'s'; io.observe(el); });
+
+  // scroll progress
+  var bar=document.getElementById('prog');
+  addEventListener('scroll',function(){
+    var h=document.documentElement; bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  },{passive:true});
+
+  // tilt cards
+  if(!reduce&&matchMedia('(hover:hover)').matches){
+    document.querySelectorAll('[data-tilt]').forEach(function(c){
+      c.addEventListener('mousemove',function(e){
+        var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+        c.style.transform='perspective(900px) rotateY('+(x*6)+'deg) rotateX('+(-y*6)+'deg) translateY(-4px)';
+      });
+      c.addEventListener('mouseleave',function(){c.style.transform=''});
+    });
+  }
+})();
+</script>
+</body>
+</html>
