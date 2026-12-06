@@ -4,7 +4,7 @@
     {"n": 1,  "folder": "01-loan-approval-npa-risk",          "kaggle": "altruistdelhite04/loan-prediction-problem-dataset"},
     {"n": 2,  "folder": "02-customer-churn-retention",         "kaggle": "blastchar/telco-customer-churn"},
     {"n": 3,  "folder": "03-customer-segmentation-rfm",        "kaggle": "mashlyn/online-retail-ii-uci"},
-    {"n": 4,  "folder": "04-market-basket-cross-sell",         "kaggle": "psparks/instacart-market-basket-analysis", "heavy": true},
+    {"n": 4,  "folder": "04-market-basket",         "kaggle": "psparks/instacart-market-basket-analysis", "heavy": true},
     {"n": 5,  "folder": "05-store-sales-forecasting",          "kaggle": "aslanahmedov/walmart-sales-forecast"},
     {"n": 6,  "folder": "06-credit-card-fraud",                "kaggle": "mlg-ulb/creditcardfraud", "heavy": true},
     {"n": 7,  "folder": "07-employee-attrition",               "kaggle": "pavansubhasht/ibm-hr-analytics-attrition-dataset"},
@@ -16,7 +16,7 @@
     {"n": 13, "folder": "13-review-topic-mining",              "kaggle": "niraliivaghani/flipkart-product-customer-reviews-dataset"},
     {"n": 14, "folder": "14-anomaly-customers",                "kaggle": "mashlyn/online-retail-ii-uci"},
     {"n": 15, "folder": "15-product-category-hierarchy",       "kaggle": "olistbr/brazilian-ecommerce"},
-    {"n": 16, "folder": "16-restaurant-market-recommender",    "kaggle": "himanshupoddar/zomato-bangalore-restaurants", "heavy": true},
+    {"n": 16, "folder": "16-zomato-market",    "kaggle": "himanshupoddar/zomato-bangalore-restaurants", "heavy": true},
     {"n": 17, "folder": "17-superstore-profit-leak",           "kaggle": "vivek468/superstore-dataset-final"},
     {"n": 18, "folder": "18-airline-satisfaction-drivers",     "kaggle": "teejmahal20/airline-passenger-satisfaction"},
     {"n": 19, "folder": "19-ab-test-evaluation",               "kaggle": "faviovaz/marketing-ab-testing"},
@@ -26,6 +26,6 @@
     {"n": 22, "folder": "22-mall-customer-personas",           "kaggle": "vjchoudhary7/customer-segmentation-tutorial-in-python"},
     {"n": 23, "folder": "23-price-elasticity",                 "kaggle": "suddharshan/retail-price-optimization"},
     {"n": 24, "folder": "24-pharma-sales-kpis",                "kaggle": "milanzdravkovic/pharma-sales-data"},
-    {"n": 25, "folder": "25-dynamic-pricing-simulation",       "kaggle": null, "swap_note": "Simulated data, generated in Python."}
+    {"n": 25, "folder": "25-dynamic-pricing",       "kaggle": null, "swap_note": "Simulated data, generated in Python."}
   ]
 }
