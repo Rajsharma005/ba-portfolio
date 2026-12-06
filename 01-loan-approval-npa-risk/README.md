@@ -6,6 +6,7 @@
 ## ⚠️ Scope note (read first)
 - **Dataset swap:** The first version used Dream Housing Finance (614 rows, approval label only, no default). It could not support a risk claim, so it was replaced with the L&T vehicle-loan data. Old work: [`../archive/01-loan-approval-dream-housing/`](../archive/01-loan-approval-dream-housing/).
 - **What the target means:** `loan_default` = 1 when the borrower **missed the first EMI on its due date**. This is an *early-default* signal. It is **not** NPA (RBI classifies an asset as NPA when it is overdue for more than 90 days). So we say "first-EMI default risk / NPA early warning", never "NPA prediction".
+- **Licence:** Kaggle lists it as *Other (specified in description)*, but the description (checked 7 Dec 2026) contains **no licence terms**. So the raw data stays out of git, the source is attributed, and the repo is not made public until Raj decides.
 - **Units:** amounts are not labelled in the source. Values fit rupee two-wheeler loans (median disbursed 53,803), so ₹ is used as a **stated assumption**.
 
 ## 1. Business Understanding
@@ -30,7 +31,7 @@
 North-star: ₹ lost to early default ↓ while good-loan volume is protected
 ├── Risk
 │   ├── First-EMI default rate (baseline 21.71%)
-│   └── ₹ disbursed to first-EMI defaulters (baseline ₹284.79 cr = 22.47% of book, ₹ assumed)
+│   └── ₹ exposure to first-EMI defaulters (baseline ₹284.79 cr = 22.47% of book, ₹ assumed; exposure ≠ loss ≠ NPA)
 ├── Model quality (on out-of-time hold-out, never accuracy as headline)
 │   ├── Recall on defaulters at a chosen review capacity
 │   ├── Precision in the "high-risk" band

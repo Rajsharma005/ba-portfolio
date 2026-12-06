@@ -8,3 +8,10 @@ Append-only. One entry per session: date | project/day | done | decisions + reas
 - **Verified numbers:** 233,154 loans; default 50,611 (21.71%); no bureau history 116,950 (50.16%) default 23.13%; LTV ≤60 13.90% → 85–90 26.00% (no-history: 14.28% → 29.69%); enquiries 0 → 4+: 21.07% → 34.93%; State 13 30.66% vs State 10 17.56%; DOB fix 19,866 rows, age 18.0–69.1 (0 under 18, 0 over 75).
 - **Open questions:** shift tracker dates (~4 days slipped)? Licence "Other" — check Kaggle page before public repo. Handoff open items (REA/artcraft, hosting, OneDrive move) untouched.
 - **Next step:** Day 3 — out-of-time split, baselines (random + bureau band × LTV rule), Logistic Regression pipeline; metric = PR-AUC + recall at review capacity.
+
+## 2026-12-07 (later) | Project 01 (L&T) | Review notes 1–7 re-check
+- **Done:** re-read CLAUDE.md + CHAT_HANDOFF.md (no new changes since commit 60f7d2b). Verified all 7 notes are applied. Fixed 2 gaps: KPI-tree line now says "₹ exposure … exposure ≠ loss ≠ NPA" (note 1). Licence status added to README (note 7).
+- **Decisions + reasons:** Kaggle description has no licence terms → raw data stays out of git, source attributed, repo stays private until Raj decides.
+- **Verified numbers:** no change (see entry above).
+- **Open questions:** public repo OK given unclear licence? Tracker dates shift (~4 days)?
+- **Next step:** Day 3 — out-of-time split, baselines, Logistic Regression.
