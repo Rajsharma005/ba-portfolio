@@ -15,3 +15,10 @@ Append-only. One entry per session: date | project/day | done | decisions + reas
 - **Verified numbers:** no change (see entry above).
 - **Open questions:** public repo OK given unclear licence? Tracker dates shift (~4 days)?
 - **Next step:** Day 3 — out-of-time split, baselines, Logistic Regression.
+
+## 2026-12-07 | Project 01 (L&T) | Day 3 done — features, leakage check, baselines
+- **Done:** `notebooks/04_baseline.ipynb` (out-of-time split Aug–Sep → Oct; 32 numeric + 3 categorical features; leakage checks; random vs bureau×LTV rule vs Logistic Regression; 500x bootstrap); chart `06_gains_top20.png`; README §4; cleaning log #14–17; tracker Day 3 = Yes; `blog/day3.md` draft.
+- **Decisions + reasons:** review capacity 20% = ASSUMPTION (what-if lever later); headline = recall/precision @ top 20% + PR-AUC, not accuracy; coefficients of LTV/asset cost/amount not interpreted alone (collinear).
+- **Verified numbers (Oct 2018 OOT, 98,364 loans, 23,130 defaulters):** LR ROC-AUC 0.6217, PR-AUC 0.3234, recall@20% 29.38% (6,796); rule 0.5861 / 0.2850 / 25.77% (5,960); random 0.502 / 0.2361 / 20.03%. Bootstrap PR-AUC gain LR−rule +0.0384 (95% CI 0.0348–0.0418). Max single-feature train AUC 0.5732 (LTV).
+- **Open questions:** real review capacity of the lender (for Day 5 ₹ impact)? Tracker dates shift?
+- **Next step:** Day 4 — XGBoost + time-aware tuning, threshold choice, grouped/SHAP importance.

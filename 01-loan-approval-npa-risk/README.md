@@ -1,6 +1,6 @@
 # Project 01 — Vehicle Loan Early-Default Risk: which two-wheeler loans should an NBFC flag before disbursal?
 
-> Status: **Day 2 of 7 — Cleaning + EDA done (7 Dec 2026).** Model, dashboard and ₹ impact come later.
+> Status: **Day 3 of 7 — Baselines done (7 Dec 2026).** Model, dashboard and ₹ impact come later.
 > Every number below is computed by `notebooks/01_data_profile.py` (see `data/profile.json`).
 
 ## ⚠️ Scope note (read first)
@@ -87,4 +87,27 @@ Signals are ranked by **effect size**, because with 2.3 lakh rows almost every g
 
 **Day 3 implications:** Treat "No history" as its own segment. Candidate features: LTV, bureau band, enquiries, overdue/delinquent flags and amount. Baseline rule to beat: bureau band + LTV band.
 
-## Next: Day 3 — out-of-time split (Aug–Sep → Oct), baselines, Logistic Regression pipeline
+## 4. Baselines — Day 3 (out-of-time: train Aug–Sep 2018, test Oct 2018)
+Notebook: [`notebooks/04_baseline.ipynb`](notebooks/04_baseline.ipynb) · numbers: `data/baseline_results.json` · chart: `report/figures/06_gains_top20.png`.
+Train has 1,34,790 rows (20.39% default) and test has 98,364 rows (23.51% default). Review capacity = top 20% of files; **this is an assumption**, not a lender fact.
+
+| Approach | ROC-AUC | PR-AUC | Recall @ top 20% | Precision @ top 20% | Lift |
+|---|---|---|---|---|---|
+| A. Random flagging | 0.502 | 0.2361 | 20.03% | 23.54% | 1.00 |
+| B. Rule: bureau band × LTV band (learned on Aug–Sep) | 0.5861 | 0.2850 | 25.77% | 30.30% | 1.29 |
+| **C. Logistic Regression** (32 numeric + 3 categorical features) | **0.6217** | **0.3234** | **29.38%** | **34.54%** | **1.47** |
+
+**Reading it honestly**
+- In the top 20% list, LR catches **6,796 of 23,130** October defaulters, vs **5,960** for the rule and **4,632** for random flagging.
+- The PR-AUC gain over the rule is real. In 500 bootstrap resamples of October, the mean gain is +0.0384, with a 95% CI of +0.0348 to +0.0418. The interval does not include 0.
+- **The signal is weak overall.** ROC-AUC 0.62 means first-EMI default is hard to predict from these fields. Most defaulters (about 70%) still fall outside the top-20% list. The claim stays "better prioritisation", not "accurate prediction".
+- **No overfitting:** PR-AUC is 0.297 on train and 0.323 on test. Test is higher partly because October has more defaults, and PR-AUC rises with the base rate.
+
+**Leakage check ✅**
+- Train and test date ranges do not overlap, and 0 IDs are shared.
+- The best single feature (LTV) has a train AUC of only 0.573, so no feature "knows the answer".
+- All bureau fields are recorded "at the time of disbursement".
+
+**Coefficients:** LTV, asset cost and disbursed amount are strongly linked (LTV ≈ loan ÷ asset value), so their individual signs must not be read on their own. They are interpreted together on Day 4 (SHAP / grouped importance).
+
+## Next: Day 4 — XGBoost + tuning (time-aware CV on Aug→Sep), threshold choice, feature importance
