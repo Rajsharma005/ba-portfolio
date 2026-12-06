@@ -1,0 +1,381 @@
+{
+  "outliers_ApplicantIncome": {
+    "n": 50,
+    "upper_fence": 10171.25,
+    "skew": 6.54
+  },
+  "outliers_CoapplicantIncome": {
+    "n": 18,
+    "upper_fence": 5743.12,
+    "skew": 7.49
+  },
+  "outliers_LoanAmount": {
+    "n": 39,
+    "upper_fence": 270.0,
+    "skew": 2.68
+  },
+  "outliers_TotalIncome": {
+    "n": 50,
+    "upper_fence": 12555.38,
+    "skew": 5.63
+  },
+  "clean_shape": [
+    614,
+    22
+  ],
+  "n": 614,
+  "overall_approval_pct": 68.73,
+  "rows_any_missing": 134,
+  "rows_any_missing_pct": 21.82,
+  "missing_pct": {
+    "Married": 0.49,
+    "Gender": 2.12,
+    "Loan_Amount_Term": 2.28,
+    "Dependents": 2.44,
+    "LoanAmount": 3.58,
+    "Self_Employed": 5.21,
+    "Credit_History": 8.14
+  },
+  "credit_history": [
+    {
+      "segment": "Meets",
+      "n": 475,
+      "approved": 378,
+      "approval_pct": 79.58,
+      "small_sample": false
+    },
+    {
+      "segment": "Unknown",
+      "n": 50,
+      "approved": 37,
+      "approval_pct": 74.0,
+      "small_sample": false
+    },
+    {
+      "segment": "Does not meet",
+      "n": 89,
+      "approved": 7,
+      "approval_pct": 7.87,
+      "small_sample": false
+    }
+  ],
+  "credit_history_chi2_p_known_only": 7.926164541543543e-40,
+  "unknown_vs_meets_fisher_p": 0.36281719530927875,
+  "unknown_vs_doesnotmeet_fisher_p": 7.188456037356598e-16,
+  "income_quartiles": [
+    {
+      "IncomeQuartile": "Q1 (lowest)",
+      "n": 155,
+      "approval_pct": 67.74,
+      "income_min": 1442.0,
+      "income_max": 4166.0
+    },
+    {
+      "IncomeQuartile": "Q2",
+      "n": 152,
+      "approval_pct": 68.42,
+      "income_min": 4188.0,
+      "income_max": 5416.0
+    },
+    {
+      "IncomeQuartile": "Q3",
+      "n": 153,
+      "approval_pct": 71.24,
+      "income_min": 5417.0,
+      "income_max": 7482.0
+    },
+    {
+      "IncomeQuartile": "Q4 (highest)",
+      "n": 154,
+      "approval_pct": 67.53,
+      "income_min": 7535.0,
+      "income_max": 81000.0
+    }
+  ],
+  "income_quartile_chi2_p": 0.8897460762755133,
+  "numeric_mannwhitney": {
+    "ApplicantIncome": {
+      "median_approved": 3812.5,
+      "median_not_approved": 3833.5,
+      "mannwhitney_p": 0.9181
+    },
+    "CoapplicantIncome": {
+      "median_approved": 1239.5,
+      "median_not_approved": 268.0,
+      "mannwhitney_p": 0.3869
+    },
+    "TotalIncome": {
+      "median_approved": 5439.0,
+      "median_not_approved": 5289.5,
+      "mannwhitney_p": 0.7128
+    },
+    "LoanAmount": {
+      "median_approved": 126.0,
+      "median_not_approved": 129.0,
+      "mannwhitney_p": 0.3952
+    },
+    "LoanToIncome": {
+      "median_approved": 0.0243,
+      "median_not_approved": 0.0238,
+      "mannwhitney_p": 0.5764
+    }
+  },
+  "property_area_all": [
+    {
+      "segment": "Semiurban",
+      "n": 233,
+      "approved": 179,
+      "approval_pct": 76.82,
+      "small_sample": false
+    },
+    {
+      "segment": "Urban",
+      "n": 202,
+      "approved": 133,
+      "approval_pct": 65.84,
+      "small_sample": false
+    },
+    {
+      "segment": "Rural",
+      "n": 179,
+      "approved": 110,
+      "approval_pct": 61.45,
+      "small_sample": false
+    }
+  ],
+  "property_area_all_chi2_p": 0.0021360187811644937,
+  "property_area_meets_only": [
+    {
+      "segment": "Semiurban",
+      "n": 187,
+      "approved": 164,
+      "approval_pct": 87.7,
+      "small_sample": false
+    },
+    {
+      "segment": "Urban",
+      "n": 151,
+      "approved": 116,
+      "approval_pct": 76.82,
+      "small_sample": false
+    },
+    {
+      "segment": "Rural",
+      "n": 137,
+      "approved": 98,
+      "approval_pct": 71.53,
+      "small_sample": false
+    }
+  ],
+  "property_area_meets_only_chi2_p": 0.0010309621629698896,
+  "driver_ranking": [
+    {
+      "signal": "Self employed",
+      "gap_pp": 0.31,
+      "chi2_p": 1.0,
+      "levels_n>=30": 3
+    },
+    {
+      "signal": "Gender*",
+      "gap_pp": 2.37,
+      "chi2_p": 0.7086529816451106,
+      "levels_n>=30": 2
+    },
+    {
+      "signal": "Income quartile",
+      "gap_pp": 3.71,
+      "chi2_p": 0.8897460762755133,
+      "levels_n>=30": 4
+    },
+    {
+      "signal": "Loan term (months)",
+      "gap_pp": 4.21,
+      "chi2_p": 0.12185762421276591,
+      "levels_n>=30": 2
+    },
+    {
+      "signal": "Married*",
+      "gap_pp": 8.7,
+      "chi2_p": 0.03439381301579988,
+      "levels_n>=30": 2
+    },
+    {
+      "signal": "Education",
+      "gap_pp": 9.64,
+      "chi2_p": 0.04309962129357355,
+      "levels_n>=30": 2
+    },
+    {
+      "signal": "Dependents",
+      "gap_pp": 10.54,
+      "chi2_p": 0.3678506740863211,
+      "levels_n>=30": 4
+    },
+    {
+      "signal": "Property area",
+      "gap_pp": 15.37,
+      "chi2_p": 0.0021360187811644937,
+      "levels_n>=30": 3
+    },
+    {
+      "signal": "Credit history",
+      "gap_pp": 71.71,
+      "chi2_p": 7.926164541543543e-40,
+      "levels_n>=30": 3
+    }
+  ],
+  "fairness": {
+    "Gender": {
+      "table": [
+        {
+          "segment": "Male",
+          "n": 489,
+          "approved": 339,
+          "approval_pct": 69.33,
+          "small_sample": false
+        },
+        {
+          "segment": "Female",
+          "n": 112,
+          "approved": 75,
+          "approval_pct": 66.96,
+          "small_sample": false
+        },
+        {
+          "segment": "Missing",
+          "n": 13,
+          "approved": 8,
+          "approval_pct": 61.54,
+          "small_sample": true
+        }
+      ],
+      "chi2_p": 0.7086529816451106
+    },
+    "Married": {
+      "table": [
+        {
+          "segment": "Missing",
+          "n": 3,
+          "approved": 3,
+          "approval_pct": 100.0,
+          "small_sample": true
+        },
+        {
+          "segment": "Yes",
+          "n": 398,
+          "approved": 285,
+          "approval_pct": 71.61,
+          "small_sample": false
+        },
+        {
+          "segment": "No",
+          "n": 213,
+          "approved": 134,
+          "approval_pct": 62.91,
+          "small_sample": false
+        }
+      ],
+      "chi2_p": 0.03439381301579988
+    },
+    "pct_with_coapplicant_income_by_married": {
+      "No": 32.86,
+      "Yes": 67.84
+    },
+    "approval_by_has_coapplicant_income": [
+      {
+        "segment": 1,
+        "n": 341,
+        "approved": 245,
+        "approval_pct": 71.85,
+        "small_sample": false
+      },
+      {
+        "segment": 0,
+        "n": 273,
+        "approved": 177,
+        "approval_pct": 64.84,
+        "small_sample": false
+      }
+    ],
+    "has_coapplicant_income_chi2_p": 0.07591092807837792
+  },
+  "loan_term": [
+    {
+      "segment": 12.0,
+      "n": 1,
+      "approved": 1,
+      "approval_pct": 100.0,
+      "small_sample": true
+    },
+    {
+      "segment": 60.0,
+      "n": 2,
+      "approved": 2,
+      "approval_pct": 100.0,
+      "small_sample": true
+    },
+    {
+      "segment": 120.0,
+      "n": 3,
+      "approved": 3,
+      "approval_pct": 100.0,
+      "small_sample": true
+    },
+    {
+      "segment": 240.0,
+      "n": 4,
+      "approved": 3,
+      "approval_pct": 75.0,
+      "small_sample": true
+    },
+    {
+      "segment": 84.0,
+      "n": 4,
+      "approved": 3,
+      "approval_pct": 75.0,
+      "small_sample": true
+    },
+    {
+      "segment": 360.0,
+      "n": 512,
+      "approved": 359,
+      "approval_pct": 70.12,
+      "small_sample": false
+    },
+    {
+      "segment": 180.0,
+      "n": 44,
+      "approved": 29,
+      "approval_pct": 65.91,
+      "small_sample": false
+    },
+    {
+      "segment": 300.0,
+      "n": 13,
+      "approved": 8,
+      "approval_pct": 61.54,
+      "small_sample": true
+    },
+    {
+      "segment": "Missing",
+      "n": 14,
+      "approved": 8,
+      "approval_pct": 57.14,
+      "small_sample": true
+    },
+    {
+      "segment": 480.0,
+      "n": 15,
+      "approved": 6,
+      "approval_pct": 40.0,
+      "small_sample": true
+    },
+    {
+      "segment": 36.0,
+      "n": 2,
+      "approved": 0,
+      "approval_pct": 0.0,
+      "small_sample": true
+    }
+  ]
+}

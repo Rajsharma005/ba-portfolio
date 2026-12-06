@@ -25,3 +25,7 @@ Thumbs.db
 */data/raw/*
 !*/data/raw/SOURCE.md
 !*/data/raw/.gitkeep
+
+# Archived projects keep their raw data local too
+archive/*/data/raw/*
+!archive/*/data/raw/SOURCE.md
