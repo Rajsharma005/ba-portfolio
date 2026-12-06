@@ -10,5 +10,7 @@ Verified findings with exact answers. Source: `data/raw/train.csv` (2,33,154 row
 | 3 | Default rate for LTV ≤ 60 vs LTV in (85, 90]? | **13.90%** (n=26,089) vs **26.00%** (n=35,023) |
 | 4 | Default rate with 0 enquiries vs 4 or more? | **21.07%** (n=2,01,961) vs **34.93%** (n=1,732) |
 | 5 | How many `Date.of.Birth` values parse after the disbursal date (2-digit year)? | **19,866** (8.52%). After subtracting 100 years, ages range 18.0–69.1 |
+| 6 | Out-of-time (Oct 2018) recall of the tuned XGBoost in the top 20% riskiest loans? | **30.18%** (6,981 of 23,130). LR 29.48%, rule 25.77%, random 20.03%. *(xgboost 3.4.1, seed 42)* |
+| 7 | Base-case net ₹ of reviewing the top 20% in October, and the main sensitivity? | **₹2.00 cr** (₹ assumed; LGD 25%, prevent 30%, margin 8%, lost-good 10%, ₹300/review). LGD and prevent dominate; all-pessimistic = **−₹2.20 cr** |
 
-Trap: a score of 0 is **not** a low score. It means no bureau history.
+Traps: a score of 0 is **not** a low score. It means no bureau history. ₹ figures are assumption-based backtests, not forecasts. Exposure ≠ loss ≠ NPA.

@@ -29,3 +29,10 @@ Append-only. One entry per session: date | project/day | done | decisions + reas
 - **Verified numbers (Oct OOT):** XGB ROC-AUC 0.6337, PR-AUC 0.3352, recall@20% 30.18% (6,981/23,130), precision 35.49%; LR 0.6216 / 0.3242 / 29.48% (6,818); gain PR-AUC +0.0109 (CI 0.0079–0.0137), recall +0.68 pp (CI 0.29–1.12). XGB train PR-AUC 0.3839. Top group LTV & loan size 0.0459 (32%).
 - **Open questions:** Raj to confirm XGB vs LR for the deck (accuracy vs explainability); real review capacity; ₹ assumptions for Day 5 (recovery rate, margin per good loan, cost of a review).
 - **Next step:** Day 5 — ₹ trade-off by capacity, decision rules, recommendations, golden tests.
+
+## 2026-12-07 | Project 01 (L&T) | Day 5 done — business translation
+- **Done:** `notebooks/06_business_impact.ipynb` (October backtest on actual outcomes; 5 labelled assumptions with ranges; net ₹ by capacity 0–100%; model vs rule vs random; sensitivity; break-even; Red/Amber/Green bands); `impact.md`; chart `08_net_value_by_capacity.png`; README §6; golden tests 6–7 (+ evals copy); cleaning log #21–23; tracker Day 5 = Yes; `blog/day5.md`.
+- **Decisions + reasons:** XGB confirmed final by Raj; ₹ via backtest not probabilities (calibration drift); rank-based bands (Red top 5%, Amber 5–20%); recommend 2–3 month controlled pilot because LGD + prevent decide the sign.
+- **Verified numbers (Oct, base, ₹ assumed):** net at 20% review ₹2.00 cr; XGB − random +₹1.22 cr; XGB − rule +₹0.53 cr; pessimistic −₹2.20 cr, optimistic ₹8.18 cr; break-even prevent 12%; base curve peaks at 76% (₹4.20 cr) — assumption-driven. Red 4,918 loans 42.62% default; Amber 14,754 33.11% (66.87% no history); Green 78,692 20.52%.
+- **Open questions:** real LGD / review cost / capacity from any lender source? Tracker dates shift?
+- **Next step:** Day 6 — Power BI (What / Why / What next + capacity & assumption what-if). Needs Power BI Desktop on Raj's PC.

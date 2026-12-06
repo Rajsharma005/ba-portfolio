@@ -1,6 +1,6 @@
 # Project 01 — Vehicle Loan Early-Default Risk: which two-wheeler loans should an NBFC flag before disbursal?
 
-> Status: **Day 4 of 7 — Model tuning done (7 Dec 2026).** Model, dashboard and ₹ impact come later.
+> Status: **Day 5 of 7 — Business translation done (7 Dec 2026).** Model, dashboard and ₹ impact come later.
 > Every number below is computed by `notebooks/01_data_profile.py` (see `data/profile.json`).
 
 ## ⚠️ Scope note (read first)
@@ -145,4 +145,11 @@ Every step up in capacity catches more defaulters but flags more good borrowers.
 - Co-applicant/guarantor loans add almost nothing (0.0001).
 - These are associations, not causes.
 
-## Next: Day 5 — Business translation: ₹ trade-off by review capacity (stated assumptions), decision rules, recommendations
+## 6. Business translation — Day 5
+Full write-up: **[`impact.md`](impact.md)** · notebook: [`notebooks/06_business_impact.ipynb`](notebooks/06_business_impact.ipynb) · chart: `report/figures/08_net_value_by_capacity.png`.
+
+- **Decision:** rank each month's loans and review the top 20%. Red = top 5% (default 42.62%), Amber = 5–20% (default 33.11%), Green = the rest (20.52%).
+- **₹ (October backtest, base assumptions, ₹ assumed):** net ₹2.0 cr at 20% review. That is ₹1.22 cr more than random review and ₹0.53 cr more than the bureau × LTV rule.
+- **Big caveat:** LGD and prevent rate decide whether review pays at all. With all levers pessimistic it is −₹2.2 cr; break-even prevent = 12%. Hence the recommendation is a **2–3 month controlled pilot** before scaling.
+
+## Next: Day 6 — Power BI dashboard (What / Why / What next + capacity & assumption what-if)
