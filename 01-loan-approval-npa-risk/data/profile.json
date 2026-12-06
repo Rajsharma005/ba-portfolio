@@ -1,0 +1,594 @@
+{
+  "train_shape": [
+    233154,
+    41
+  ],
+  "test_shape": [
+    112392,
+    40
+  ],
+  "test_has_target": false,
+  "columns": [
+    "UniqueID",
+    "disbursed_amount",
+    "asset_cost",
+    "ltv",
+    "branch_id",
+    "supplier_id",
+    "manufacturer_id",
+    "Current_pincode_ID",
+    "Date.of.Birth",
+    "Employment.Type",
+    "DisbursalDate",
+    "State_ID",
+    "Employee_code_ID",
+    "MobileNo_Avl_Flag",
+    "Aadhar_flag",
+    "PAN_flag",
+    "VoterID_flag",
+    "Driving_flag",
+    "Passport_flag",
+    "PERFORM_CNS.SCORE",
+    "PERFORM_CNS.SCORE.DESCRIPTION",
+    "PRI.NO.OF.ACCTS",
+    "PRI.ACTIVE.ACCTS",
+    "PRI.OVERDUE.ACCTS",
+    "PRI.CURRENT.BALANCE",
+    "PRI.SANCTIONED.AMOUNT",
+    "PRI.DISBURSED.AMOUNT",
+    "SEC.NO.OF.ACCTS",
+    "SEC.ACTIVE.ACCTS",
+    "SEC.OVERDUE.ACCTS",
+    "SEC.CURRENT.BALANCE",
+    "SEC.SANCTIONED.AMOUNT",
+    "SEC.DISBURSED.AMOUNT",
+    "PRIMARY.INSTAL.AMT",
+    "SEC.INSTAL.AMT",
+    "NEW.ACCTS.IN.LAST.SIX.MONTHS",
+    "DELINQUENT.ACCTS.IN.LAST.SIX.MONTHS",
+    "AVERAGE.ACCT.AGE",
+    "CREDIT.HISTORY.LENGTH",
+    "NO.OF_INQUIRIES",
+    "loan_default"
+  ],
+  "dtypes": {
+    "UniqueID": "int64",
+    "disbursed_amount": "int64",
+    "asset_cost": "int64",
+    "ltv": "float64",
+    "branch_id": "int64",
+    "supplier_id": "int64",
+    "manufacturer_id": "int64",
+    "Current_pincode_ID": "int64",
+    "Date.of.Birth": "str",
+    "Employment.Type": "str",
+    "DisbursalDate": "str",
+    "State_ID": "int64",
+    "Employee_code_ID": "int64",
+    "MobileNo_Avl_Flag": "int64",
+    "Aadhar_flag": "int64",
+    "PAN_flag": "int64",
+    "VoterID_flag": "int64",
+    "Driving_flag": "int64",
+    "Passport_flag": "int64",
+    "PERFORM_CNS.SCORE": "int64",
+    "PERFORM_CNS.SCORE.DESCRIPTION": "str",
+    "PRI.NO.OF.ACCTS": "int64",
+    "PRI.ACTIVE.ACCTS": "int64",
+    "PRI.OVERDUE.ACCTS": "int64",
+    "PRI.CURRENT.BALANCE": "int64",
+    "PRI.SANCTIONED.AMOUNT": "int64",
+    "PRI.DISBURSED.AMOUNT": "int64",
+    "SEC.NO.OF.ACCTS": "int64",
+    "SEC.ACTIVE.ACCTS": "int64",
+    "SEC.OVERDUE.ACCTS": "int64",
+    "SEC.CURRENT.BALANCE": "int64",
+    "SEC.SANCTIONED.AMOUNT": "int64",
+    "SEC.DISBURSED.AMOUNT": "int64",
+    "PRIMARY.INSTAL.AMT": "int64",
+    "SEC.INSTAL.AMT": "int64",
+    "NEW.ACCTS.IN.LAST.SIX.MONTHS": "int64",
+    "DELINQUENT.ACCTS.IN.LAST.SIX.MONTHS": "int64",
+    "AVERAGE.ACCT.AGE": "str",
+    "CREDIT.HISTORY.LENGTH": "str",
+    "NO.OF_INQUIRIES": "int64",
+    "loan_default": "int64"
+  },
+  "id_unique": true,
+  "id_overlap_train_test": 0,
+  "duplicate_rows_excl_id": 0,
+  "missing": {
+    "UniqueID": 0,
+    "disbursed_amount": 0,
+    "asset_cost": 0,
+    "ltv": 0,
+    "branch_id": 0,
+    "supplier_id": 0,
+    "manufacturer_id": 0,
+    "Current_pincode_ID": 0,
+    "Date.of.Birth": 0,
+    "Employment.Type": 7661,
+    "DisbursalDate": 0,
+    "State_ID": 0,
+    "Employee_code_ID": 0,
+    "MobileNo_Avl_Flag": 0,
+    "Aadhar_flag": 0,
+    "PAN_flag": 0,
+    "VoterID_flag": 0,
+    "Driving_flag": 0,
+    "Passport_flag": 0,
+    "PERFORM_CNS.SCORE": 0,
+    "PERFORM_CNS.SCORE.DESCRIPTION": 0,
+    "PRI.NO.OF.ACCTS": 0,
+    "PRI.ACTIVE.ACCTS": 0,
+    "PRI.OVERDUE.ACCTS": 0,
+    "PRI.CURRENT.BALANCE": 0,
+    "PRI.SANCTIONED.AMOUNT": 0,
+    "PRI.DISBURSED.AMOUNT": 0,
+    "SEC.NO.OF.ACCTS": 0,
+    "SEC.ACTIVE.ACCTS": 0,
+    "SEC.OVERDUE.ACCTS": 0,
+    "SEC.CURRENT.BALANCE": 0,
+    "SEC.SANCTIONED.AMOUNT": 0,
+    "SEC.DISBURSED.AMOUNT": 0,
+    "PRIMARY.INSTAL.AMT": 0,
+    "SEC.INSTAL.AMT": 0,
+    "NEW.ACCTS.IN.LAST.SIX.MONTHS": 0,
+    "DELINQUENT.ACCTS.IN.LAST.SIX.MONTHS": 0,
+    "AVERAGE.ACCT.AGE": 0,
+    "CREDIT.HISTORY.LENGTH": 0,
+    "NO.OF_INQUIRIES": 0,
+    "loan_default": 0
+  },
+  "missing_pct": {
+    "UniqueID": 0.0,
+    "disbursed_amount": 0.0,
+    "asset_cost": 0.0,
+    "ltv": 0.0,
+    "branch_id": 0.0,
+    "supplier_id": 0.0,
+    "manufacturer_id": 0.0,
+    "Current_pincode_ID": 0.0,
+    "Date.of.Birth": 0.0,
+    "Employment.Type": 3.29,
+    "DisbursalDate": 0.0,
+    "State_ID": 0.0,
+    "Employee_code_ID": 0.0,
+    "MobileNo_Avl_Flag": 0.0,
+    "Aadhar_flag": 0.0,
+    "PAN_flag": 0.0,
+    "VoterID_flag": 0.0,
+    "Driving_flag": 0.0,
+    "Passport_flag": 0.0,
+    "PERFORM_CNS.SCORE": 0.0,
+    "PERFORM_CNS.SCORE.DESCRIPTION": 0.0,
+    "PRI.NO.OF.ACCTS": 0.0,
+    "PRI.ACTIVE.ACCTS": 0.0,
+    "PRI.OVERDUE.ACCTS": 0.0,
+    "PRI.CURRENT.BALANCE": 0.0,
+    "PRI.SANCTIONED.AMOUNT": 0.0,
+    "PRI.DISBURSED.AMOUNT": 0.0,
+    "SEC.NO.OF.ACCTS": 0.0,
+    "SEC.ACTIVE.ACCTS": 0.0,
+    "SEC.OVERDUE.ACCTS": 0.0,
+    "SEC.CURRENT.BALANCE": 0.0,
+    "SEC.SANCTIONED.AMOUNT": 0.0,
+    "SEC.DISBURSED.AMOUNT": 0.0,
+    "PRIMARY.INSTAL.AMT": 0.0,
+    "SEC.INSTAL.AMT": 0.0,
+    "NEW.ACCTS.IN.LAST.SIX.MONTHS": 0.0,
+    "DELINQUENT.ACCTS.IN.LAST.SIX.MONTHS": 0.0,
+    "AVERAGE.ACCT.AGE": 0.0,
+    "CREDIT.HISTORY.LENGTH": 0.0,
+    "NO.OF_INQUIRIES": 0.0,
+    "loan_default": 0.0
+  },
+  "rows_with_any_missing": 7661,
+  "target_counts": {
+    "0": 182543,
+    "1": 50611
+  },
+  "target_pct": {
+    "0": 78.29,
+    "1": 21.71
+  },
+  "nunique": {
+    "UniqueID": 233154,
+    "disbursed_amount": 24565,
+    "asset_cost": 46252,
+    "ltv": 6579,
+    "branch_id": 82,
+    "supplier_id": 2953,
+    "manufacturer_id": 11,
+    "Current_pincode_ID": 6698,
+    "Date.of.Birth": 15433,
+    "Employment.Type": 2,
+    "DisbursalDate": 84,
+    "State_ID": 22,
+    "Employee_code_ID": 3270,
+    "MobileNo_Avl_Flag": 1,
+    "Aadhar_flag": 2,
+    "PAN_flag": 2,
+    "VoterID_flag": 2,
+    "Driving_flag": 2,
+    "Passport_flag": 2,
+    "PERFORM_CNS.SCORE": 573,
+    "PERFORM_CNS.SCORE.DESCRIPTION": 20,
+    "PRI.NO.OF.ACCTS": 108,
+    "PRI.ACTIVE.ACCTS": 40,
+    "PRI.OVERDUE.ACCTS": 22,
+    "PRI.CURRENT.BALANCE": 71341,
+    "PRI.SANCTIONED.AMOUNT": 44390,
+    "PRI.DISBURSED.AMOUNT": 47909,
+    "SEC.NO.OF.ACCTS": 37,
+    "SEC.ACTIVE.ACCTS": 23,
+    "SEC.OVERDUE.ACCTS": 9,
+    "SEC.CURRENT.BALANCE": 3246,
+    "SEC.SANCTIONED.AMOUNT": 2223,
+    "SEC.DISBURSED.AMOUNT": 2553,
+    "PRIMARY.INSTAL.AMT": 28067,
+    "SEC.INSTAL.AMT": 1918,
+    "NEW.ACCTS.IN.LAST.SIX.MONTHS": 26,
+    "DELINQUENT.ACCTS.IN.LAST.SIX.MONTHS": 14,
+    "AVERAGE.ACCT.AGE": 192,
+    "CREDIT.HISTORY.LENGTH": 294,
+    "NO.OF_INQUIRIES": 25,
+    "loan_default": 2
+  },
+  "constant_columns": [
+    "MobileNo_Avl_Flag"
+  ],
+  "dates": {
+    "train_disbursal_min": "2018-08-01",
+    "train_disbursal_max": "2018-10-31",
+    "test_disbursal_min": "2018-11-03",
+    "test_disbursal_max": "2018-11-30",
+    "train_rows_by_month": {
+      "2018-08": 68002,
+      "2018-09": 66788,
+      "2018-10": 98364
+    },
+    "default_pct_by_month": {
+      "2018-08": 21.57,
+      "2018-09": 19.19,
+      "2018-10": 23.51
+    },
+    "dob_parsed_after_disbursal": 19866,
+    "dob_parsed_after_disbursal_pct": 8.52,
+    "age_at_disbursal_after_fix": {
+      "count": 233154.0,
+      "mean": 34.47,
+      "std": 9.82,
+      "min": 18.0,
+      "1%": 19.82,
+      "50%": 32.67,
+      "99%": 58.83,
+      "max": 69.13
+    },
+    "age_under_18_after_fix": 0
+  },
+  "bureau": {
+    "score_zero": 116950,
+    "score_zero_pct": 50.16,
+    "no_bureau_history": 116950,
+    "no_bureau_history_pct": 50.16,
+    "not_scored_total_incl_no_history": 129785,
+    "not_scored_total_pct": 55.66,
+    "score_range_when_scored": [
+      300,
+      890
+    ],
+    "description_counts": {
+      "No Bureau History Available": 116950,
+      "C-Very Low Risk": 16045,
+      "A-Very Low Risk": 14124,
+      "D-Very Low Risk": 11358,
+      "B-Very Low Risk": 9201,
+      "M-Very High Risk": 8776,
+      "F-Low Risk": 8485,
+      "K-High Risk": 8277,
+      "H-Medium Risk": 6855,
+      "E-Low Risk": 5821,
+      "I-Medium Risk": 5557,
+      "G-Low Risk": 3988,
+      "Not Scored: Sufficient History Not Available": 3765,
+      "J-High Risk": 3748,
+      "Not Scored: Not Enough Info available on the customer": 3672,
+      "Not Scored: No Activity seen on the customer (Inactive)": 2885,
+      "Not Scored: No Updates available in last 36 months": 1534,
+      "L-Very High Risk": 1134,
+      "Not Scored: Only a Guarantor": 976,
+      "Not Scored: More than 50 active Accounts found": 3
+    },
+    "default_pct_scored_vs_not": {
+      "scored": 20.12,
+      "not_scored": 22.97
+    }
+  },
+  "durations": {
+    "AVERAGE.ACCT.AGE": {
+      "unparsed": 0,
+      "zero_months": 119373,
+      "median_months": 0.0,
+      "max_months": 369
+    },
+    "CREDIT.HISTORY.LENGTH": {
+      "unparsed": 0,
+      "zero_months": 119127,
+      "median_months": 0.0,
+      "max_months": 468
+    }
+  },
+  "quality": {
+    "negative_PRI.CURRENT.BALANCE": 448,
+    "negative_SEC.CURRENT.BALANCE": 61,
+    "disbursed_gt_asset_cost": 0,
+    "ltv_min_max": [
+      10.03,
+      95.0
+    ]
+  },
+  "exposure": {
+    "total_disbursed": 12673550469,
+    "disbursed_to_defaulters": 2847904953,
+    "disbursed_to_defaulters_pct": 22.47,
+    "median_disbursed": 53803.0
+  },
+  "categories": {
+    "Employment.Type": {
+      "Self employed": 127635,
+      "Salaried": 97858,
+      "nan": 7661
+    },
+    "manufacturer_id": {
+      "86": 109534,
+      "45": 56626,
+      "51": 27204,
+      "48": 16710,
+      "49": 10220,
+      "120": 9658,
+      "67": 2405,
+      "145": 778,
+      "153": 12,
+      "152": 6,
+      "156": 1
+    },
+    "Aadhar_flag": {
+      "1": 195924,
+      "0": 37230
+    },
+    "PAN_flag": {
+      "0": 215533,
+      "1": 17621
+    },
+    "VoterID_flag": {
+      "0": 199360,
+      "1": 33794
+    },
+    "Driving_flag": {
+      "0": 227735,
+      "1": 5419
+    },
+    "Passport_flag": {
+      "0": 232658,
+      "1": 496
+    },
+    "MobileNo_Avl_Flag": {
+      "1": 233154
+    },
+    "loan_default": {
+      "0": 182543,
+      "1": 50611
+    }
+  },
+  "default_pct_by": {
+    "Employment.Type": {
+      "Missing": 21.46,
+      "Salaried": 20.35,
+      "Self employed": 22.77
+    },
+    "Aadhar_flag": {
+      "0": 25.64,
+      "1": 20.96
+    },
+    "VoterID_flag": {
+      "0": 20.96,
+      "1": 26.09
+    },
+    "PAN_flag": {
+      "0": 21.68,
+      "1": 22.0
+    }
+  },
+  "numeric": {
+    "disbursed_amount": {
+      "count": 233154.0,
+      "mean": 54356.99,
+      "std": 12971.31,
+      "min": 13320.0,
+      "50%": 53803.0,
+      "95%": 74122.35,
+      "99%": 95391.0,
+      "max": 990572.0
+    },
+    "asset_cost": {
+      "count": 233154.0,
+      "mean": 75865.07,
+      "std": 18944.78,
+      "min": 37000.0,
+      "50%": 70946.0,
+      "95%": 109680.0,
+      "99%": 156016.0,
+      "max": 1628992.0
+    },
+    "ltv": {
+      "count": 233154.0,
+      "mean": 74.75,
+      "std": 11.46,
+      "min": 10.03,
+      "50%": 76.8,
+      "95%": 89.38,
+      "99%": 89.95,
+      "max": 95.0
+    },
+    "PERFORM_CNS.SCORE": {
+      "count": 233154.0,
+      "mean": 289.46,
+      "std": 338.37,
+      "min": 0.0,
+      "50%": 0.0,
+      "95%": 825.0,
+      "99%": 836.0,
+      "max": 890.0
+    },
+    "PRI.NO.OF.ACCTS": {
+      "count": 233154.0,
+      "mean": 2.44,
+      "std": 5.22,
+      "min": 0.0,
+      "50%": 0.0,
+      "95%": 11.0,
+      "99%": 23.0,
+      "max": 453.0
+    },
+    "PRI.ACTIVE.ACCTS": {
+      "count": 233154.0,
+      "mean": 1.04,
+      "std": 1.94,
+      "min": 0.0,
+      "50%": 0.0,
+      "95%": 5.0,
+      "99%": 9.0,
+      "max": 144.0
+    },
+    "PRI.OVERDUE.ACCTS": {
+      "count": 233154.0,
+      "mean": 0.16,
+      "std": 0.55,
+      "min": 0.0,
+      "50%": 0.0,
+      "95%": 1.0,
+      "99%": 2.0,
+      "max": 25.0
+    },
+    "PRI.CURRENT.BALANCE": {
+      "count": 233154.0,
+      "mean": 165900.08,
+      "std": 942273.58,
+      "min": -6678296.0,
+      "50%": 0.0,
+      "95%": 804263.8,
+      "99%": 2917864.33,
+      "max": 96524920.0
+    },
+    "PRI.SANCTIONED.AMOUNT": {
+      "count": 233154.0,
+      "mean": 218503.86,
+      "std": 2374794.13,
+      "min": 0.0,
+      "50%": 0.0,
+      "95%": 1030280.05,
+      "99%": 3467119.37,
+      "max": 1000000000.0
+    },
+    "PRI.DISBURSED.AMOUNT": {
+      "count": 233154.0,
+      "mean": 218065.9,
+      "std": 2377743.85,
+      "min": 0.0,
+      "50%": 0.0,
+      "95%": 1027992.85,
+      "99%": 3457573.88,
+      "max": 1000000000.0
+    },
+    "SEC.NO.OF.ACCTS": {
+      "count": 233154.0,
+      "mean": 0.06,
+      "std": 0.63,
+      "min": 0.0,
+      "50%": 0.0,
+      "95%": 0.0,
+      "99%": 2.0,
+      "max": 52.0
+    },
+    "SEC.CURRENT.BALANCE": {
+      "count": 233154.0,
+      "mean": 5427.79,
+      "std": 170236.99,
+      "min": -574647.0,
+      "50%": 0.0,
+      "95%": 0.0,
+      "99%": 19733.78,
+      "max": 36032852.0
+    },
+    "PRIMARY.INSTAL.AMT": {
+      "count": 233154.0,
+      "mean": 13105.48,
+      "std": 151367.9,
+      "min": 0.0,
+      "50%": 0.0,
+      "95%": 26376.45,
+      "99%": 256159.38,
+      "max": 25642806.0
+    },
+    "SEC.INSTAL.AMT": {
+      "count": 233154.0,
+      "mean": 323.27,
+      "std": 15553.69,
+      "min": 0.0,
+      "50%": 0.0,
+      "95%": 0.0,
+      "99%": 0.0,
+      "max": 4170901.0
+    },
+    "NEW.ACCTS.IN.LAST.SIX.MONTHS": {
+      "count": 233154.0,
+      "mean": 0.38,
+      "std": 0.96,
+      "min": 0.0,
+      "50%": 0.0,
+      "95%": 2.0,
+      "99%": 4.0,
+      "max": 35.0
+    },
+    "DELINQUENT.ACCTS.IN.LAST.SIX.MONTHS": {
+      "count": 233154.0,
+      "mean": 0.1,
+      "std": 0.38,
+      "min": 0.0,
+      "50%": 0.0,
+      "95%": 1.0,
+      "99%": 2.0,
+      "max": 20.0
+    },
+    "NO.OF_INQUIRIES": {
+      "count": 233154.0,
+      "mean": 0.21,
+      "std": 0.71,
+      "min": 0.0,
+      "50%": 0.0,
+      "95%": 1.0,
+      "99%": 3.0,
+      "max": 36.0
+    }
+  },
+  "zero_counts": {
+    "disbursed_amount": 0,
+    "asset_cost": 0,
+    "ltv": 0,
+    "PERFORM_CNS.SCORE": 116950,
+    "PRI.NO.OF.ACCTS": 116950,
+    "PRI.ACTIVE.ACCTS": 137016,
+    "PRI.OVERDUE.ACCTS": 206879,
+    "PRI.CURRENT.BALANCE": 141696,
+    "PRI.SANCTIONED.AMOUNT": 138096,
+    "PRI.DISBURSED.AMOUNT": 138204,
+    "SEC.NO.OF.ACCTS": 227289,
+    "SEC.CURRENT.BALANCE": 229790,
+    "PRIMARY.INSTAL.AMT": 159517,
+    "SEC.INSTAL.AMT": 230937,
+    "NEW.ACCTS.IN.LAST.SIX.MONTHS": 181494,
+    "DELINQUENT.ACCTS.IN.LAST.SIX.MONTHS": 214959,
+    "NO.OF_INQUIRIES": 201961
+  }
+}
