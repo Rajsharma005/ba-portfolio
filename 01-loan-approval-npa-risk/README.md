@@ -1,6 +1,6 @@
 # Project 01 — Vehicle Loan Early-Default Risk: which two-wheeler loans should an NBFC flag before disbursal?
 
-> Status: **Day 1 of 7 — Business & Data Understanding (redone on the new dataset, 7 Dec 2026).** Model, dashboard and ₹ impact come later.
+> Status: **Day 2 of 7 — Cleaning + EDA done (7 Dec 2026).** Model, dashboard and ₹ impact come later.
 > Every number below is computed by `notebooks/01_data_profile.py` (see `data/profile.json`).
 
 ## ⚠️ Scope note (read first)
@@ -12,7 +12,7 @@
 
 ### SCQA
 - **Situation:** L&T Financial Services gives two-wheeler loans through dealers and branches across India. In this sample, **2,33,154 loans** were disbursed between **1 Aug and 31 Oct 2018**, worth **₹1,267.36 crore** in total (assuming ₹).
-- **Complication:** **21.71% of borrowers (50,611) missed their very first EMI.** Those loans account for **₹284.79 crore (22.47%)** of the amount disbursed. Risk assessment is hard because **55.66% of applicants (1,29,785) have no usable bureau score**: 50.16% have no bureau history at all and the rest are "Not Scored". A bureau-score-only rule therefore cannot screen most of the book.
+- **Complication:** **21.71% of borrowers (50,611) missed their very first EMI.** Those loans account for **₹284.79 crore (22.47%)** of the amount disbursed. This is **exposure**, not loss and not NPA, because recoveries and later repayments are unknown. Risk assessment is hard because **55.66% of applicants (1,29,785) have no usable bureau score**: 50.16% have no bureau history at all and the rest are "Not Scored". A bureau-score-only rule therefore cannot screen most of the book.
 - **Question:** *Using only information available at disbursal, which applicants are most likely to miss their first EMI, and how should the lender act on that (extra checks, lower LTV, or decline) without losing too many good borrowers?*
 - **Answer:** _To be written after EDA + model (Day 2–5). Hypotheses to test: LTV, bureau band, recent delinquencies and enquiry count are associated with first-EMI default; "no bureau history" needs its own treatment._
 
@@ -64,4 +64,26 @@ North-star: ₹ lost to early default ↓ while good-loan volume is protected
 | DOB parsed into the future (2-digit year bug) | 19,866 (8.52%) → fixed by −100 years |
 | Constant column | `MobileNo_Avl_Flag` (always 1) |
 
-## Next: Day 2 — cleaning + EDA (descriptive and diagnostic, insight-title charts)
+## 3. EDA — Day 2 findings
+Notebook: [`notebooks/03_eda.ipynb`](notebooks/03_eda.ipynb) · numbers: `data/eda_results.json` · charts: `report/figures/` · clean data: `data/clean/loans_clean.csv` (2,33,154 × 51, not in git; the notebook re-creates it).
+Signals are ranked by **effect size**, because with 2.3 lakh rows almost every gap has p ≈ 0. Only segments with n ≥ 1,000 are counted. All findings are associations, not causes.
+
+| # | Finding | Evidence | Chart |
+|---|---|---|---|
+| 1 | **Half the book has no bureau history, and those borrowers default more than average:** 23.13% vs 21.71% overall. The scored bands climb steadily from Very Low 15.81% to Very High 30.18%. | No history n = 1,16,950 (50.16%); Very Low n = 50,728; Very High n = 9,910 | `01_bureau_band.png` |
+| 2 | **LTV works as a risk lever even without a bureau score.** Default rises from 13.90% at LTV ≤60 to 26.00% at 85–90. For no-history borrowers it rises from 14.28% to 29.69%. | n = 26,089 (≤60) / 35,023 (85–90); the 90–95 band (n = 883) is flagged as small | `02_ltv_band.png` |
+| 3 | **More loan enquiries go with more risk.** Default is 21.07% with 0 enquiries and 34.93% with 4+. | n = 2,01,961 vs 1,732 | `03_enquiries.png` |
+| 4 | **Same product, different state.** State 13 defaults at 30.66% vs State 10 at 17.56%. Across branches with n ≥ 1,000, default ranges 13.34%–34.39% (median 20.80%). | n = 17,884 / 3,605; 59 branches | `04_state.png` |
+| 5 | **No single magic signal.** The largest gaps are bureau band 14.37 pp, enquiries 13.86 pp, state 13.1 pp and LTV 12.1 pp. Employment type (2.42 pp) and PAN (0.32 pp) barely matter. | 13 signals compared | `05_signal_ranking.png` |
+
+**Supporting facts**
+- Larger loans default more: 15.39% in the smallest amount quintile vs 25.87% in the largest. Amount is partly tied to LTV (Spearman 0.42), so the two are not independent signals.
+- Borrowers with an overdue account default at 27.12% vs 20.99% without (n = 27,243). Borrowers delinquent in the last 6 months default at 27.09% vs 21.25% (n = 18,195).
+- KYC: Aadhaar not shared → 25.64% default (n = 37,230). Most of these borrowers shared a Voter ID instead (31,532 rows), so the Aadhaar and Voter ID gaps are largely the same group of people.
+- Month: Aug 21.57%, Sep 19.19%, Oct 23.51%. The October out-of-time test month is harder than the training months, so the test is a fair stress test.
+
+**Fairness (reported, not modelled):** Default falls with age, from 24.08% (18–25) to 19.84% (45+), a 4.24 pp gap. Age stays out of the driver set (cleaning log #8). State and branch are monitoring views, not customer scores.
+
+**Day 3 implications:** Treat "No history" as its own segment. Candidate features: LTV, bureau band, enquiries, overdue/delinquent flags and amount. Baseline rule to beat: bureau band + LTV band.
+
+## Next: Day 3 — out-of-time split (Aug–Sep → Oct), baselines, Logistic Regression pipeline

@@ -29,3 +29,6 @@ Thumbs.db
 # Archived projects keep their raw data local too
 archive/*/data/raw/*
 !archive/*/data/raw/SOURCE.md
+
+# Project 01 clean data is ~60MB+; re-create with notebooks/03_eda.ipynb
+01-loan-approval-npa-risk/data/clean/*.csv

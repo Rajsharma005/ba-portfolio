@@ -2,7 +2,7 @@
 
 ## 👤 Owner
 Raj Sharma — Business Analyst (target role) & AI Product Developer. MBA Business Analytics.
-Website: datatrenddynamics.com | Product: InsightTree (formerly ReportAI) | Signature project: Hostwise
+Website: datatrenddynamics.com | Product: InsightTree (formerly ReportAI) | Signature projects: InsightTree, Hostwise, REA, artcraft
 
 ## 🎯 Mission
 Build an end-to-end, world-class BA portfolio: 25 Kaggle-based projects + signature projects,
@@ -32,7 +32,7 @@ ba-portfolio/
 
 ## 🗺️ The 25 projects (tier → days)
 Flagship (7 days each):
-1 Loan Approval & NPA Risk — Logistic + XGBoost — Loan Prediction (Dream Housing Finance)
+1 Vehicle Loan Early-Default Risk (L&T) — Logistic + XGBoost — L&T Vehicle Loan Default (2,33,154 rows). Old Dream Housing work → archive/
 2 Telco Churn & Retention ₹ Plan — Random Forest — Telco Customer Churn (IBM)
 3 Retail RFM Segmentation — K-Means + RFM — Online Retail II (UCI)
 4 Market Basket & Cross-sell — Apriori — Instacart Market Basket
@@ -84,5 +84,47 @@ Day-by-day plan: trackers/BA_Portfolio_Daily_Content_Plan.xlsx (Sundays = review
 - Correlation ≠ causation — say "associated with" unless causal design.
 - Imbalanced data → never headline accuracy.
 - Report sample sizes; flag small segments.
-- Every ₹ figure lists its
-<!-- TODO: paste was cut off here — rest of "Quality gates" and any later sections still to be added -->
+- Every ₹ figure lists its assumptions (unit, period). Disbursed-to-defaulters ≠ loss ≠ NPA.
+- Re-run all numbers from code before blog, reel, PDF or website.
+
+## 🎨 Brand (website + Power BI + PDF + Excel)
+Background #0A0A0A, accent electric cyan #00FBFB, glassmorphism, fonts IBM Plex Sans + JetBrains Mono.
+
+## ✍️ Daily blog (15 min, end of every work session) → blog/dayN.md
+Sections: Aaj ka goal | Kya kiya (steps + snippet) | Decision log ("X kiya kyunki Y") | Galti/surprise + fix | Insight
+Decision log is the most important part — it feeds the skills. Draft it for me; I edit. Posting via my n8n workflow.
+
+## 🤖 Skills & InsightTree (daily improvement loop, 15 min)
+InsightTree already has 11 skills: financial-analyst, customer-segmentation, pricing-strategy, growth-hacker,
+supply-chain-analyst, risk-scorer, pitch-deck-builder, competitor-benchmarker, data-storyteller,
+playbook-builder, consulting-analyst. UPGRADE these — do not create duplicates.
+Mapping: #1,6,9,11,14 → risk-scorer | #2,3,15,18,20,22 → customer-segmentation | #4,10,23,25 → pricing-strategy
+| #5,12 → supply-chain-analyst | #8,19,21 → growth-hacker | #17,24 → financial-analyst | #7 → playbook-builder
+| #16 → competitor-benchmarker | every project → data-storyteller.
+A thin orchestrator skill (ba-analyst) runs the 7-step pipeline and routes to the right skill.
+Loop: test skill on today's data → compare with my verified analysis → log errors → add a specific rule → bump version with changelog.
+A new version ships only if it passes ALL golden tests from previous projects (skills/<skill>/evals/).
+
+## 🎬 Evening reel (daily) + YouTube
+- Reel topic = today's verified insight (Daily Plan "Evening Reel Topic"). Use the datatrend-ba-reel skill.
+- Before any reel: LOGIC CHECK (number traceable to code output) + CONCEPT CHECK (BA theory correct). Fail = no post.
+- Reel → also YouTube Shorts.
+- Timelapse: OBS recording every session → ffmpeg speed-up → transitions + zoom tracking (artcraft MCP if connected, else Higgsfield)
+  → cloned-voice narration → 8–10 min YouTube long video per Flagship/Core project. Quick projects → Sunday compilation.
+
+## 🌐 Website (datatrenddynamics.com)
+- Structure: Home → Signature (InsightTree, Hostwise, REA, artcraft) → Projects (25 cards: tier badge, domain, ₹ impact, filters) → Blog (project logs only) → About/Resume → Contact
+- Project page = Deliverables Viewer tabs: PDF | Excel (OneDrive embed) | Dashboard (screenshots + walkthrough; Power BI publish-to-web needs a work account) | YouTube | GitHub
+- Cleanup: content not linked to the BA portfolio gets UNPUBLISHED (not deleted); indexed pages → 301 redirect. Show Keep/Unpublish list, get approval per item.
+- Confirm hosting (Wix vs Netlify/Vercel code) before building the viewer.
+
+## 📅 Daily routine (starts after lunch, T = 0)
+T+0 → 2.5 hr pipeline step | +15 min blog | +15 min skill loop | +15 min git + tracker (Done = Yes) | evening reel | Sunday review.
+Note: plan dates slipped ~4 days (Day 1 of Project 1 started 7 Dec) — shift tracker dates when asked.
+
+## 🔗 Context sync with claude.ai chat (IMPORTANT)
+I also plan with Claude in the claude.ai app. That Claude can read/write this folder.
+- At the START of every session: read context/CHAT_HANDOFF.md (latest decisions from the chat) and the last entry of context/SESSION_LOG.md.
+- At the END of every session (or when I say "handoff"): append a short entry to context/SESSION_LOG.md:
+  date | project/day | what was done | decisions + reasons | verified numbers | open questions | next step.
+- Never delete either file; append only. If CHAT_HANDOFF.md conflicts with this file, ask me.

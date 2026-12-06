@@ -1,0 +1,1147 @@
+{
+  "dob_fixed_rows": 19866,
+  "clean_shape": [
+    233154,
+    51
+  ],
+  "n": 233154,
+  "overall_default_pct": 21.71,
+  "age_range": [
+    18.0,
+    69.1
+  ],
+  "split_rows": {
+    "train": 134790,
+    "oot_test": 98364
+  },
+  "neg_balance_rows": 509,
+  "by_month": [
+    {
+      "disbursal_month": "2018-08",
+      "n": 68002,
+      "defaults": 14666,
+      "default_pct": 21.57,
+      "small_sample": false
+    },
+    {
+      "disbursal_month": "2018-09",
+      "n": 66788,
+      "defaults": 12815,
+      "default_pct": 19.19,
+      "small_sample": false
+    },
+    {
+      "disbursal_month": "2018-10",
+      "n": 98364,
+      "defaults": 23130,
+      "default_pct": 23.51,
+      "small_sample": false
+    }
+  ],
+  "bureau_band": [
+    {
+      "bureau_band": "Very Low",
+      "n": 50728,
+      "defaults": 8018,
+      "default_pct": 15.81,
+      "small_sample": false
+    },
+    {
+      "bureau_band": "Low",
+      "n": 18294,
+      "defaults": 3366,
+      "default_pct": 18.4,
+      "small_sample": false
+    },
+    {
+      "bureau_band": "Medium",
+      "n": 12412,
+      "defaults": 3173,
+      "default_pct": 25.56,
+      "small_sample": false
+    },
+    {
+      "bureau_band": "High",
+      "n": 12025,
+      "defaults": 3248,
+      "default_pct": 27.01,
+      "small_sample": false
+    },
+    {
+      "bureau_band": "Very High",
+      "n": 9910,
+      "defaults": 2991,
+      "default_pct": 30.18,
+      "small_sample": false
+    },
+    {
+      "bureau_band": "Not scored",
+      "n": 12835,
+      "defaults": 2763,
+      "default_pct": 21.53,
+      "small_sample": false
+    },
+    {
+      "bureau_band": "No history",
+      "n": 116950,
+      "defaults": 27052,
+      "default_pct": 23.13,
+      "small_sample": false
+    }
+  ],
+  "bureau_band_chi2_p": 0.0,
+  "no_history_share_pct": 50.16,
+  "ltv_all": [
+    {
+      "ltv_band": "\u226460",
+      "n": 26089,
+      "defaults": 3627,
+      "default_pct": 13.9,
+      "small_sample": false
+    },
+    {
+      "ltv_band": "60\u201370",
+      "n": 39573,
+      "defaults": 7009,
+      "default_pct": 17.71,
+      "small_sample": false
+    },
+    {
+      "ltv_band": "70\u201375",
+      "n": 40230,
+      "defaults": 8629,
+      "default_pct": 21.45,
+      "small_sample": false
+    },
+    {
+      "ltv_band": "75\u201380",
+      "n": 45374,
+      "defaults": 10198,
+      "default_pct": 22.48,
+      "small_sample": false
+    },
+    {
+      "ltv_band": "80\u201385",
+      "n": 45982,
+      "defaults": 11861,
+      "default_pct": 25.79,
+      "small_sample": false
+    },
+    {
+      "ltv_band": "85\u201390",
+      "n": 35023,
+      "defaults": 9105,
+      "default_pct": 26.0,
+      "small_sample": false
+    },
+    {
+      "ltv_band": "90\u201395",
+      "n": 883,
+      "defaults": 182,
+      "default_pct": 20.61,
+      "small_sample": true
+    }
+  ],
+  "ltv_no_history": [
+    {
+      "ltv_band": "\u226460",
+      "n": 15047,
+      "defaults": 2148,
+      "default_pct": 14.28,
+      "small_sample": false
+    },
+    {
+      "ltv_band": "60\u201370",
+      "n": 21938,
+      "defaults": 4114,
+      "default_pct": 18.75,
+      "small_sample": false
+    },
+    {
+      "ltv_band": "70\u201375",
+      "n": 21266,
+      "defaults": 4936,
+      "default_pct": 23.21,
+      "small_sample": false
+    },
+    {
+      "ltv_band": "75\u201380",
+      "n": 22460,
+      "defaults": 5500,
+      "default_pct": 24.49,
+      "small_sample": false
+    },
+    {
+      "ltv_band": "80\u201385",
+      "n": 22272,
+      "defaults": 6215,
+      "default_pct": 27.9,
+      "small_sample": false
+    },
+    {
+      "ltv_band": "85\u201390",
+      "n": 13804,
+      "defaults": 4098,
+      "default_pct": 29.69,
+      "small_sample": false
+    },
+    {
+      "ltv_band": "90\u201395",
+      "n": 163,
+      "defaults": 41,
+      "default_pct": 25.15,
+      "small_sample": true
+    }
+  ],
+  "enquiries": [
+    {
+      "enquiries_capped": "0",
+      "n": 201961,
+      "defaults": 42557,
+      "default_pct": 21.07,
+      "small_sample": false
+    },
+    {
+      "enquiries_capped": "1",
+      "n": 22285,
+      "defaults": 5441,
+      "default_pct": 24.42,
+      "small_sample": false
+    },
+    {
+      "enquiries_capped": "2",
+      "n": 5409,
+      "defaults": 1491,
+      "default_pct": 27.57,
+      "small_sample": false
+    },
+    {
+      "enquiries_capped": "3",
+      "n": 1767,
+      "defaults": 517,
+      "default_pct": 29.26,
+      "small_sample": false
+    },
+    {
+      "enquiries_capped": "4+",
+      "n": 1732,
+      "defaults": 605,
+      "default_pct": 34.93,
+      "small_sample": false
+    }
+  ],
+  "any_overdue_acct": [
+    {
+      "any_overdue_acct": "0",
+      "n": 205911,
+      "defaults": 43224,
+      "default_pct": 20.99,
+      "small_sample": false
+    },
+    {
+      "any_overdue_acct": "1",
+      "n": 27243,
+      "defaults": 7387,
+      "default_pct": 27.12,
+      "small_sample": false
+    }
+  ],
+  "any_delinquent_6m": [
+    {
+      "any_delinquent_6m": "0",
+      "n": 214959,
+      "defaults": 45682,
+      "default_pct": 21.25,
+      "small_sample": false
+    },
+    {
+      "any_delinquent_6m": "1",
+      "n": 18195,
+      "defaults": 4929,
+      "default_pct": 27.09,
+      "small_sample": false
+    }
+  ],
+  "neg_balance_flag": [
+    {
+      "neg_balance_flag": "0",
+      "n": 232645,
+      "defaults": 50539,
+      "default_pct": 21.72,
+      "small_sample": false
+    },
+    {
+      "neg_balance_flag": "1",
+      "n": 509,
+      "defaults": 72,
+      "default_pct": 14.15,
+      "small_sample": true
+    }
+  ],
+  "state": [
+    {
+      "state_id": "10",
+      "n": 3605,
+      "defaults": 633,
+      "default_pct": 17.56,
+      "small_sample": false
+    },
+    {
+      "state_id": "1",
+      "n": 8936,
+      "defaults": 1583,
+      "default_pct": 17.71,
+      "small_sample": false
+    },
+    {
+      "state_id": "19",
+      "n": 1035,
+      "defaults": 187,
+      "default_pct": 18.07,
+      "small_sample": false
+    },
+    {
+      "state_id": "16",
+      "n": 2685,
+      "defaults": 493,
+      "default_pct": 18.36,
+      "small_sample": false
+    },
+    {
+      "state_id": "3",
+      "n": 34078,
+      "defaults": 6345,
+      "default_pct": 18.62,
+      "small_sample": false
+    },
+    {
+      "state_id": "5",
+      "n": 10177,
+      "defaults": 2023,
+      "default_pct": 19.88,
+      "small_sample": false
+    },
+    {
+      "state_id": "7",
+      "n": 6786,
+      "defaults": 1369,
+      "default_pct": 20.17,
+      "small_sample": false
+    },
+    {
+      "state_id": "11",
+      "n": 6721,
+      "defaults": 1373,
+      "default_pct": 20.43,
+      "small_sample": false
+    },
+    {
+      "state_id": "6",
+      "n": 33505,
+      "defaults": 6890,
+      "default_pct": 20.56,
+      "small_sample": false
+    },
+    {
+      "state_id": "4",
+      "n": 44870,
+      "defaults": 9326,
+      "default_pct": 20.78,
+      "small_sample": false
+    },
+    {
+      "state_id": "15",
+      "n": 5049,
+      "defaults": 1068,
+      "default_pct": 21.15,
+      "small_sample": false
+    },
+    {
+      "state_id": "9",
+      "n": 16022,
+      "defaults": 3492,
+      "default_pct": 21.8,
+      "small_sample": false
+    },
+    {
+      "state_id": "18",
+      "n": 5412,
+      "defaults": 1191,
+      "default_pct": 22.01,
+      "small_sample": false
+    },
+    {
+      "state_id": "8",
+      "n": 14197,
+      "defaults": 3258,
+      "default_pct": 22.95,
+      "small_sample": false
+    },
+    {
+      "state_id": "17",
+      "n": 3991,
+      "defaults": 981,
+      "default_pct": 24.58,
+      "small_sample": false
+    },
+    {
+      "state_id": "12",
+      "n": 4210,
+      "defaults": 1118,
+      "default_pct": 26.56,
+      "small_sample": false
+    },
+    {
+      "state_id": "2",
+      "n": 4160,
+      "defaults": 1129,
+      "default_pct": 27.14,
+      "small_sample": false
+    },
+    {
+      "state_id": "14",
+      "n": 9414,
+      "defaults": 2597,
+      "default_pct": 27.59,
+      "small_sample": false
+    },
+    {
+      "state_id": "13",
+      "n": 17884,
+      "defaults": 5483,
+      "default_pct": 30.66,
+      "small_sample": false
+    }
+  ],
+  "state_small_excluded": 3,
+  "branch_spread": {
+    "branches_n_ge_min": 59,
+    "min_pct": 13.34,
+    "median_pct": 20.8,
+    "max_pct": 34.39
+  },
+  "segments": {
+    "bureau_band": [
+      {
+        "bureau_band": "High",
+        "n": 12025,
+        "defaults": 3248,
+        "default_pct": 27.01,
+        "small_sample": false
+      },
+      {
+        "bureau_band": "Low",
+        "n": 18294,
+        "defaults": 3366,
+        "default_pct": 18.4,
+        "small_sample": false
+      },
+      {
+        "bureau_band": "Medium",
+        "n": 12412,
+        "defaults": 3173,
+        "default_pct": 25.56,
+        "small_sample": false
+      },
+      {
+        "bureau_band": "No history",
+        "n": 116950,
+        "defaults": 27052,
+        "default_pct": 23.13,
+        "small_sample": false
+      },
+      {
+        "bureau_band": "Not scored",
+        "n": 12835,
+        "defaults": 2763,
+        "default_pct": 21.53,
+        "small_sample": false
+      },
+      {
+        "bureau_band": "Very High",
+        "n": 9910,
+        "defaults": 2991,
+        "default_pct": 30.18,
+        "small_sample": false
+      },
+      {
+        "bureau_band": "Very Low",
+        "n": 50728,
+        "defaults": 8018,
+        "default_pct": 15.81,
+        "small_sample": false
+      }
+    ],
+    "state_id": [
+      {
+        "state_id": "1",
+        "n": 8936,
+        "defaults": 1583,
+        "default_pct": 17.71,
+        "small_sample": false
+      },
+      {
+        "state_id": "2",
+        "n": 4160,
+        "defaults": 1129,
+        "default_pct": 27.14,
+        "small_sample": false
+      },
+      {
+        "state_id": "3",
+        "n": 34078,
+        "defaults": 6345,
+        "default_pct": 18.62,
+        "small_sample": false
+      },
+      {
+        "state_id": "4",
+        "n": 44870,
+        "defaults": 9326,
+        "default_pct": 20.78,
+        "small_sample": false
+      },
+      {
+        "state_id": "5",
+        "n": 10177,
+        "defaults": 2023,
+        "default_pct": 19.88,
+        "small_sample": false
+      },
+      {
+        "state_id": "6",
+        "n": 33505,
+        "defaults": 6890,
+        "default_pct": 20.56,
+        "small_sample": false
+      },
+      {
+        "state_id": "7",
+        "n": 6786,
+        "defaults": 1369,
+        "default_pct": 20.17,
+        "small_sample": false
+      },
+      {
+        "state_id": "8",
+        "n": 14197,
+        "defaults": 3258,
+        "default_pct": 22.95,
+        "small_sample": false
+      },
+      {
+        "state_id": "9",
+        "n": 16022,
+        "defaults": 3492,
+        "default_pct": 21.8,
+        "small_sample": false
+      },
+      {
+        "state_id": "10",
+        "n": 3605,
+        "defaults": 633,
+        "default_pct": 17.56,
+        "small_sample": false
+      },
+      {
+        "state_id": "11",
+        "n": 6721,
+        "defaults": 1373,
+        "default_pct": 20.43,
+        "small_sample": false
+      },
+      {
+        "state_id": "12",
+        "n": 4210,
+        "defaults": 1118,
+        "default_pct": 26.56,
+        "small_sample": false
+      },
+      {
+        "state_id": "13",
+        "n": 17884,
+        "defaults": 5483,
+        "default_pct": 30.66,
+        "small_sample": false
+      },
+      {
+        "state_id": "14",
+        "n": 9414,
+        "defaults": 2597,
+        "default_pct": 27.59,
+        "small_sample": false
+      },
+      {
+        "state_id": "15",
+        "n": 5049,
+        "defaults": 1068,
+        "default_pct": 21.15,
+        "small_sample": false
+      },
+      {
+        "state_id": "16",
+        "n": 2685,
+        "defaults": 493,
+        "default_pct": 18.36,
+        "small_sample": false
+      },
+      {
+        "state_id": "17",
+        "n": 3991,
+        "defaults": 981,
+        "default_pct": 24.58,
+        "small_sample": false
+      },
+      {
+        "state_id": "18",
+        "n": 5412,
+        "defaults": 1191,
+        "default_pct": 22.01,
+        "small_sample": false
+      },
+      {
+        "state_id": "19",
+        "n": 1035,
+        "defaults": 187,
+        "default_pct": 18.07,
+        "small_sample": false
+      },
+      {
+        "state_id": "20",
+        "n": 185,
+        "defaults": 32,
+        "default_pct": 17.3,
+        "small_sample": true
+      },
+      {
+        "state_id": "21",
+        "n": 156,
+        "defaults": 31,
+        "default_pct": 19.87,
+        "small_sample": true
+      },
+      {
+        "state_id": "22",
+        "n": 76,
+        "defaults": 9,
+        "default_pct": 11.84,
+        "small_sample": true
+      }
+    ],
+    "enquiries_capped": [
+      {
+        "enquiries_capped": "0",
+        "n": 201961,
+        "defaults": 42557,
+        "default_pct": 21.07,
+        "small_sample": false
+      },
+      {
+        "enquiries_capped": "1",
+        "n": 22285,
+        "defaults": 5441,
+        "default_pct": 24.42,
+        "small_sample": false
+      },
+      {
+        "enquiries_capped": "2",
+        "n": 5409,
+        "defaults": 1491,
+        "default_pct": 27.57,
+        "small_sample": false
+      },
+      {
+        "enquiries_capped": "3",
+        "n": 1767,
+        "defaults": 517,
+        "default_pct": 29.26,
+        "small_sample": false
+      },
+      {
+        "enquiries_capped": "4+",
+        "n": 1732,
+        "defaults": 605,
+        "default_pct": 34.93,
+        "small_sample": false
+      }
+    ],
+    "ltv_band": [
+      {
+        "ltv_band": "\u226460",
+        "n": 26089,
+        "defaults": 3627,
+        "default_pct": 13.9,
+        "small_sample": false
+      },
+      {
+        "ltv_band": "60\u201370",
+        "n": 39573,
+        "defaults": 7009,
+        "default_pct": 17.71,
+        "small_sample": false
+      },
+      {
+        "ltv_band": "70\u201375",
+        "n": 40230,
+        "defaults": 8629,
+        "default_pct": 21.45,
+        "small_sample": false
+      },
+      {
+        "ltv_band": "75\u201380",
+        "n": 45374,
+        "defaults": 10198,
+        "default_pct": 22.48,
+        "small_sample": false
+      },
+      {
+        "ltv_band": "80\u201385",
+        "n": 45982,
+        "defaults": 11861,
+        "default_pct": 25.79,
+        "small_sample": false
+      },
+      {
+        "ltv_band": "85\u201390",
+        "n": 35023,
+        "defaults": 9105,
+        "default_pct": 26.0,
+        "small_sample": false
+      },
+      {
+        "ltv_band": "90\u201395",
+        "n": 883,
+        "defaults": 182,
+        "default_pct": 20.61,
+        "small_sample": true
+      }
+    ],
+    "amount_quintile": [
+      {
+        "amount_quintile": "Q1 (smallest)",
+        "n": 46631,
+        "defaults": 7177,
+        "default_pct": 15.39,
+        "small_sample": false
+      },
+      {
+        "amount_quintile": "Q2",
+        "n": 47181,
+        "defaults": 9094,
+        "default_pct": 19.27,
+        "small_sample": false
+      },
+      {
+        "amount_quintile": "Q3",
+        "n": 46080,
+        "defaults": 10612,
+        "default_pct": 23.03,
+        "small_sample": false
+      },
+      {
+        "amount_quintile": "Q4",
+        "n": 46935,
+        "defaults": 11744,
+        "default_pct": 25.02,
+        "small_sample": false
+      },
+      {
+        "amount_quintile": "Q5 (largest)",
+        "n": 46327,
+        "defaults": 11984,
+        "default_pct": 25.87,
+        "small_sample": false
+      }
+    ],
+    "any_overdue_acct": [
+      {
+        "any_overdue_acct": "0",
+        "n": 205911,
+        "defaults": 43224,
+        "default_pct": 20.99,
+        "small_sample": false
+      },
+      {
+        "any_overdue_acct": "1",
+        "n": 27243,
+        "defaults": 7387,
+        "default_pct": 27.12,
+        "small_sample": false
+      }
+    ],
+    "any_delinquent_6m": [
+      {
+        "any_delinquent_6m": "0",
+        "n": 214959,
+        "defaults": 45682,
+        "default_pct": 21.25,
+        "small_sample": false
+      },
+      {
+        "any_delinquent_6m": "1",
+        "n": 18195,
+        "defaults": 4929,
+        "default_pct": 27.09,
+        "small_sample": false
+      }
+    ],
+    "manufacturer_id": [
+      {
+        "manufacturer_id": "45",
+        "n": 56626,
+        "defaults": 12939,
+        "default_pct": 22.85,
+        "small_sample": false
+      },
+      {
+        "manufacturer_id": "48",
+        "n": 16710,
+        "defaults": 4554,
+        "default_pct": 27.25,
+        "small_sample": false
+      },
+      {
+        "manufacturer_id": "49",
+        "n": 10220,
+        "defaults": 2236,
+        "default_pct": 21.88,
+        "small_sample": false
+      },
+      {
+        "manufacturer_id": "51",
+        "n": 27204,
+        "defaults": 5657,
+        "default_pct": 20.79,
+        "small_sample": false
+      },
+      {
+        "manufacturer_id": "67",
+        "n": 2405,
+        "defaults": 523,
+        "default_pct": 21.75,
+        "small_sample": false
+      },
+      {
+        "manufacturer_id": "86",
+        "n": 109534,
+        "defaults": 22410,
+        "default_pct": 20.46,
+        "small_sample": false
+      },
+      {
+        "manufacturer_id": "120",
+        "n": 9658,
+        "defaults": 2132,
+        "default_pct": 22.07,
+        "small_sample": false
+      },
+      {
+        "manufacturer_id": "145",
+        "n": 778,
+        "defaults": 156,
+        "default_pct": 20.05,
+        "small_sample": true
+      },
+      {
+        "manufacturer_id": "152",
+        "n": 6,
+        "defaults": 0,
+        "default_pct": 0.0,
+        "small_sample": true
+      },
+      {
+        "manufacturer_id": "153",
+        "n": 12,
+        "defaults": 4,
+        "default_pct": 33.33,
+        "small_sample": true
+      },
+      {
+        "manufacturer_id": "156",
+        "n": 1,
+        "defaults": 0,
+        "default_pct": 0.0,
+        "small_sample": true
+      }
+    ],
+    "aadhar_flag": [
+      {
+        "aadhar_flag": "0",
+        "n": 37230,
+        "defaults": 9546,
+        "default_pct": 25.64,
+        "small_sample": false
+      },
+      {
+        "aadhar_flag": "1",
+        "n": 195924,
+        "defaults": 41065,
+        "default_pct": 20.96,
+        "small_sample": false
+      }
+    ],
+    "voterid_flag": [
+      {
+        "voterid_flag": "0",
+        "n": 199360,
+        "defaults": 41795,
+        "default_pct": 20.96,
+        "small_sample": false
+      },
+      {
+        "voterid_flag": "1",
+        "n": 33794,
+        "defaults": 8816,
+        "default_pct": 26.09,
+        "small_sample": false
+      }
+    ],
+    "age_band": [
+      {
+        "age_band": "18\u201325",
+        "n": 45419,
+        "defaults": 10935,
+        "default_pct": 24.08,
+        "small_sample": false
+      },
+      {
+        "age_band": "25\u201330",
+        "n": 48494,
+        "defaults": 10918,
+        "default_pct": 22.51,
+        "small_sample": false
+      },
+      {
+        "age_band": "30\u201335",
+        "n": 41242,
+        "defaults": 8967,
+        "default_pct": 21.74,
+        "small_sample": false
+      },
+      {
+        "age_band": "35\u201345",
+        "n": 59111,
+        "defaults": 12077,
+        "default_pct": 20.43,
+        "small_sample": false
+      },
+      {
+        "age_band": "45+",
+        "n": 38888,
+        "defaults": 7714,
+        "default_pct": 19.84,
+        "small_sample": false
+      }
+    ],
+    "employment_type": [
+      {
+        "employment_type": "Missing",
+        "n": 7661,
+        "defaults": 1644,
+        "default_pct": 21.46,
+        "small_sample": false
+      },
+      {
+        "employment_type": "Salaried",
+        "n": 97858,
+        "defaults": 19910,
+        "default_pct": 20.35,
+        "small_sample": false
+      },
+      {
+        "employment_type": "Self employed",
+        "n": 127635,
+        "defaults": 29057,
+        "default_pct": 22.77,
+        "small_sample": false
+      }
+    ],
+    "pan_flag": [
+      {
+        "pan_flag": "0",
+        "n": 215533,
+        "defaults": 46734,
+        "default_pct": 21.68,
+        "small_sample": false
+      },
+      {
+        "pan_flag": "1",
+        "n": 17621,
+        "defaults": 3877,
+        "default_pct": 22.0,
+        "small_sample": false
+      }
+    ]
+  },
+  "signal_ranking": [
+    {
+      "signal": "PAN shared",
+      "gap_pp": 0.32,
+      "levels_n_ge_min": 2
+    },
+    {
+      "signal": "Employment type",
+      "gap_pp": 2.42,
+      "levels_n_ge_min": 3
+    },
+    {
+      "signal": "Age band*",
+      "gap_pp": 4.24,
+      "levels_n_ge_min": 5
+    },
+    {
+      "signal": "Aadhaar shared",
+      "gap_pp": 4.68,
+      "levels_n_ge_min": 2
+    },
+    {
+      "signal": "Voter ID shared",
+      "gap_pp": 5.13,
+      "levels_n_ge_min": 2
+    },
+    {
+      "signal": "Delinquent in 6m",
+      "gap_pp": 5.84,
+      "levels_n_ge_min": 2
+    },
+    {
+      "signal": "Overdue account",
+      "gap_pp": 6.13,
+      "levels_n_ge_min": 2
+    },
+    {
+      "signal": "Manufacturer",
+      "gap_pp": 6.79,
+      "levels_n_ge_min": 7
+    },
+    {
+      "signal": "Loan amount quintile",
+      "gap_pp": 10.48,
+      "levels_n_ge_min": 5
+    },
+    {
+      "signal": "LTV band",
+      "gap_pp": 12.1,
+      "levels_n_ge_min": 6
+    },
+    {
+      "signal": "State\u2020",
+      "gap_pp": 13.1,
+      "levels_n_ge_min": 19
+    },
+    {
+      "signal": "Enquiries",
+      "gap_pp": 13.86,
+      "levels_n_ge_min": 5
+    },
+    {
+      "signal": "Bureau band",
+      "gap_pp": 14.37,
+      "levels_n_ge_min": 7
+    }
+  ],
+  "employment_type": [
+    {
+      "employment_type": "Missing",
+      "n": 7661,
+      "defaults": 1644,
+      "default_pct": 21.46,
+      "small_sample": false
+    },
+    {
+      "employment_type": "Salaried",
+      "n": 97858,
+      "defaults": 19910,
+      "default_pct": 20.35,
+      "small_sample": false
+    },
+    {
+      "employment_type": "Self employed",
+      "n": 127635,
+      "defaults": 29057,
+      "default_pct": 22.77,
+      "small_sample": false
+    }
+  ],
+  "age_band": [
+    {
+      "age_band": "18\u201325",
+      "n": 45419,
+      "defaults": 10935,
+      "default_pct": 24.08,
+      "small_sample": false
+    },
+    {
+      "age_band": "25\u201330",
+      "n": 48494,
+      "defaults": 10918,
+      "default_pct": 22.51,
+      "small_sample": false
+    },
+    {
+      "age_band": "30\u201335",
+      "n": 41242,
+      "defaults": 8967,
+      "default_pct": 21.74,
+      "small_sample": false
+    },
+    {
+      "age_band": "35\u201345",
+      "n": 59111,
+      "defaults": 12077,
+      "default_pct": 20.43,
+      "small_sample": false
+    },
+    {
+      "age_band": "45+",
+      "n": 38888,
+      "defaults": 7714,
+      "default_pct": 19.84,
+      "small_sample": false
+    }
+  ],
+  "aadhaar_vs_voterid_counts": {
+    "aadhar0_voter0": 5698,
+    "aadhar0_voter1": 31532,
+    "aadhar1_voter0": 193662,
+    "aadhar1_voter1": 2262
+  },
+  "amount_quintile": [
+    {
+      "amount_quintile": "Q1 (smallest)",
+      "n": 46631,
+      "defaults": 7177,
+      "default_pct": 15.39,
+      "small_sample": false
+    },
+    {
+      "amount_quintile": "Q2",
+      "n": 47181,
+      "defaults": 9094,
+      "default_pct": 19.27,
+      "small_sample": false
+    },
+    {
+      "amount_quintile": "Q3",
+      "n": 46080,
+      "defaults": 10612,
+      "default_pct": 23.03,
+      "small_sample": false
+    },
+    {
+      "amount_quintile": "Q4",
+      "n": 46935,
+      "defaults": 11744,
+      "default_pct": 25.02,
+      "small_sample": false
+    },
+    {
+      "amount_quintile": "Q5 (largest)",
+      "n": 46327,
+      "defaults": 11984,
+      "default_pct": 25.87,
+      "small_sample": false
+    }
+  ],
+  "spearman_ltv_vs_amount": 0.4223
+}
