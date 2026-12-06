@@ -22,3 +22,10 @@ Append-only. One entry per session: date | project/day | done | decisions + reas
 - **Verified numbers (Oct 2018 OOT, 98,364 loans, 23,130 defaulters):** LR ROC-AUC 0.6217, PR-AUC 0.3234, recall@20% 29.38% (6,796); rule 0.5861 / 0.2850 / 25.77% (5,960); random 0.502 / 0.2361 / 20.03%. Bootstrap PR-AUC gain LR−rule +0.0384 (95% CI 0.0348–0.0418). Max single-feature train AUC 0.5732 (LTV).
 - **Open questions:** real review capacity of the lender (for Day 5 ₹ impact)? Tracker dates shift?
 - **Next step:** Day 4 — XGBoost + time-aware tuning, threshold choice, grouped/SHAP importance.
+
+## 2026-12-07 | Project 01 (L&T) | Day 4 done — XGBoost + time-aware tuning
+- **Done:** `notebooks/05_model_tuning.ipynb` (LR C grid + 24 XGB configs tuned Aug→Sep; refit Aug–Sep; single Oct test; bootstrap XGB−LR; capacity table 5–50%; decile calibration; grouped permutation importance); chart `07_grouped_importance.png`; `data/clean/oct_scores.csv` (not in git) for Day 5/6; README §5; cleaning log #18–20; tracker Day 4 = Yes; `blog/day4.md`.
+- **Decisions + reasons:** final = XGBoost via pre-set rule (bootstrap CI of PR-AUC gain > 0); LR kept as explainable challenger; scores used for ranking only (Oct under-predicted 2.5–4 pp per decile due to base-rate drift).
+- **Verified numbers (Oct OOT):** XGB ROC-AUC 0.6337, PR-AUC 0.3352, recall@20% 30.18% (6,981/23,130), precision 35.49%; LR 0.6216 / 0.3242 / 29.48% (6,818); gain PR-AUC +0.0109 (CI 0.0079–0.0137), recall +0.68 pp (CI 0.29–1.12). XGB train PR-AUC 0.3839. Top group LTV & loan size 0.0459 (32%).
+- **Open questions:** Raj to confirm XGB vs LR for the deck (accuracy vs explainability); real review capacity; ₹ assumptions for Day 5 (recovery rate, margin per good loan, cost of a review).
+- **Next step:** Day 5 — ₹ trade-off by capacity, decision rules, recommendations, golden tests.

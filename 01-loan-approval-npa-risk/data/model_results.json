@@ -1,0 +1,286 @@
+{
+  "rows": {
+    "aug": 68002,
+    "sep": 66788,
+    "train_aug_sep": 134790,
+    "oct_test": 98364
+  },
+  "lr_tuning": [
+    {
+      "C": 0.01,
+      "sep_pr_auc": 0.2793
+    },
+    {
+      "C": 0.1,
+      "sep_pr_auc": 0.279
+    },
+    {
+      "C": 1.0,
+      "sep_pr_auc": 0.2787
+    },
+    {
+      "C": 10.0,
+      "sep_pr_auc": 0.2788
+    }
+  ],
+  "lr_best_C": 0.01,
+  "xgb_tuning_top5": [
+    {
+      "max_depth": 5,
+      "learning_rate": 0.03,
+      "min_child_weight": 1,
+      "subsample": 0.7,
+      "colsample_bytree": 0.6,
+      "reg_lambda": 1,
+      "best_iteration": 384,
+      "sep_pr_auc": 0.2909
+    },
+    {
+      "max_depth": 6,
+      "learning_rate": 0.03,
+      "min_child_weight": 50,
+      "subsample": 0.9,
+      "colsample_bytree": 0.6,
+      "reg_lambda": 10,
+      "best_iteration": 359,
+      "sep_pr_auc": 0.2908
+    },
+    {
+      "max_depth": 6,
+      "learning_rate": 0.03,
+      "min_child_weight": 10,
+      "subsample": 0.9,
+      "colsample_bytree": 0.8,
+      "reg_lambda": 10,
+      "best_iteration": 338,
+      "sep_pr_auc": 0.2904
+    },
+    {
+      "max_depth": 6,
+      "learning_rate": 0.1,
+      "min_child_weight": 1,
+      "subsample": 0.9,
+      "colsample_bytree": 0.6,
+      "reg_lambda": 10,
+      "best_iteration": 85,
+      "sep_pr_auc": 0.2903
+    },
+    {
+      "max_depth": 5,
+      "learning_rate": 0.1,
+      "min_child_weight": 10,
+      "subsample": 0.9,
+      "colsample_bytree": 0.6,
+      "reg_lambda": 10,
+      "best_iteration": 119,
+      "sep_pr_auc": 0.2902
+    }
+  ],
+  "xgb_configs_tried": 24,
+  "xgb_final_params": {
+    "max_depth": 5,
+    "learning_rate": 0.03,
+    "min_child_weight": 1,
+    "subsample": 0.7,
+    "colsample_bytree": 0.6,
+    "reg_lambda": 1.0,
+    "n_estimators": 763
+  },
+  "oot_results": [
+    {
+      "model": "A. Random",
+      "roc_auc": 0.502,
+      "pr_auc": 0.2361,
+      "recall_top20": 0.2003,
+      "precision_top20": 0.2354,
+      "lift_top20": 1.001,
+      "defaulters_caught": 4632,
+      "flagged": 19673
+    },
+    {
+      "model": "B. Rule: bureau band \u00d7 LTV",
+      "roc_auc": 0.5861,
+      "pr_auc": 0.285,
+      "recall_top20": 0.2577,
+      "precision_top20": 0.303,
+      "lift_top20": 1.288,
+      "defaulters_caught": 5960,
+      "flagged": 19673
+    },
+    {
+      "model": "C. Logistic Regression (C=0.01)",
+      "roc_auc": 0.6216,
+      "pr_auc": 0.3242,
+      "recall_top20": 0.2948,
+      "precision_top20": 0.3466,
+      "lift_top20": 1.474,
+      "defaulters_caught": 6818,
+      "flagged": 19673
+    },
+    {
+      "model": "D. XGBoost (tuned)",
+      "roc_auc": 0.6337,
+      "pr_auc": 0.3352,
+      "recall_top20": 0.3018,
+      "precision_top20": 0.3549,
+      "lift_top20": 1.509,
+      "defaulters_caught": 6981,
+      "flagged": 19673
+    }
+  ],
+  "xgb_train_vs_test_pr_auc": {
+    "train": 0.3839,
+    "test": 0.3352
+  },
+  "bootstrap_xgb_minus_lr": {
+    "pr_auc": {
+      "mean": 0.0109,
+      "ci95": [
+        0.0079,
+        0.0137
+      ]
+    },
+    "recall_top20": {
+      "mean": 0.0068,
+      "ci95": [
+        0.0029,
+        0.0112
+      ]
+    }
+  },
+  "final_model": "XGBoost",
+  "capacity_table": [
+    {
+      "capacity_pct": 5,
+      "flagged": 4918,
+      "defaulters_caught": 2096,
+      "recall_pct": 9.06,
+      "precision_pct": 42.62,
+      "good_borrowers_flagged": 2822,
+      "score_cutoff": 0.3501
+    },
+    {
+      "capacity_pct": 10,
+      "flagged": 9836,
+      "defaulters_caught": 3861,
+      "recall_pct": 16.69,
+      "precision_pct": 39.25,
+      "good_borrowers_flagged": 5975,
+      "score_cutoff": 0.3093
+    },
+    {
+      "capacity_pct": 20,
+      "flagged": 19673,
+      "defaulters_caught": 6981,
+      "recall_pct": 30.18,
+      "precision_pct": 35.49,
+      "good_borrowers_flagged": 12692,
+      "score_cutoff": 0.2751
+    },
+    {
+      "capacity_pct": 30,
+      "flagged": 29509,
+      "defaulters_caught": 9894,
+      "recall_pct": 42.78,
+      "precision_pct": 33.53,
+      "good_borrowers_flagged": 19615,
+      "score_cutoff": 0.2487
+    },
+    {
+      "capacity_pct": 40,
+      "flagged": 39346,
+      "defaulters_caught": 12549,
+      "recall_pct": 54.25,
+      "precision_pct": 31.89,
+      "good_borrowers_flagged": 26797,
+      "score_cutoff": 0.224
+    },
+    {
+      "capacity_pct": 50,
+      "flagged": 49182,
+      "defaulters_caught": 15016,
+      "recall_pct": 64.92,
+      "precision_pct": 30.53,
+      "good_borrowers_flagged": 34166,
+      "score_cutoff": 0.1978
+    }
+  ],
+  "calibration_deciles": [
+    {
+      "decile": 1,
+      "n": 9837,
+      "mean_pred_pct": 6.860000133514404,
+      "actual_pct": 10.76
+    },
+    {
+      "decile": 2,
+      "n": 9836,
+      "mean_pred_pct": 10.760000228881836,
+      "actual_pct": 13.51
+    },
+    {
+      "decile": 3,
+      "n": 9836,
+      "mean_pred_pct": 13.350000381469727,
+      "actual_pct": 16.67
+    },
+    {
+      "decile": 4,
+      "n": 9837,
+      "mean_pred_pct": 15.979999542236328,
+      "actual_pct": 19.26
+    },
+    {
+      "decile": 5,
+      "n": 9836,
+      "mean_pred_pct": 18.56999969482422,
+      "actual_pct": 22.29
+    },
+    {
+      "decile": 6,
+      "n": 9836,
+      "mean_pred_pct": 21.09000015258789,
+      "actual_pct": 25.08
+    },
+    {
+      "decile": 7,
+      "n": 9837,
+      "mean_pred_pct": 23.649999618530273,
+      "actual_pct": 26.99
+    },
+    {
+      "decile": 8,
+      "n": 9836,
+      "mean_pred_pct": 26.209999084472656,
+      "actual_pct": 29.62
+    },
+    {
+      "decile": 9,
+      "n": 9836,
+      "mean_pred_pct": 29.020000457763672,
+      "actual_pct": 31.72
+    },
+    {
+      "decile": 10,
+      "n": 9837,
+      "mean_pred_pct": 36.65999984741211,
+      "actual_pct": 39.25
+    }
+  ],
+  "brier": {
+    "final": 0.1737,
+    "predict_train_rate": 0.1808
+  },
+  "grouped_permutation_importance_pr_auc_drop": {
+    "LTV & loan size": 0.0459,
+    "Credit history depth": 0.0297,
+    "Overdue & delinquency": 0.0186,
+    "Bureau score / band": 0.0182,
+    "Manufacturer": 0.0096,
+    "KYC documents": 0.0081,
+    "Credit hunger (enquiries, new loans)": 0.0068,
+    "Employment type": 0.0045,
+    "Co-applicant / guarantor loans": 0.0001
+  },
+  "top_group_share_pct": 32.4
+}

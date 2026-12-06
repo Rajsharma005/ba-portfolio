@@ -1,6 +1,6 @@
 # Project 01 — Vehicle Loan Early-Default Risk: which two-wheeler loans should an NBFC flag before disbursal?
 
-> Status: **Day 3 of 7 — Baselines done (7 Dec 2026).** Model, dashboard and ₹ impact come later.
+> Status: **Day 4 of 7 — Model tuning done (7 Dec 2026).** Model, dashboard and ₹ impact come later.
 > Every number below is computed by `notebooks/01_data_profile.py` (see `data/profile.json`).
 
 ## ⚠️ Scope note (read first)
@@ -110,4 +110,39 @@ Train has 1,34,790 rows (20.39% default) and test has 98,364 rows (23.51% defaul
 
 **Coefficients:** LTV, asset cost and disbursed amount are strongly linked (LTV ≈ loan ÷ asset value), so their individual signs must not be read on their own. They are interpreted together on Day 4 (SHAP / grouped importance).
 
-## Next: Day 4 — XGBoost + tuning (time-aware CV on Aug→Sep), threshold choice, feature importance
+## 5. Model tuning — Day 4 (tune Aug → Sep, refit Aug–Sep, test once on Oct)
+Notebook: [`notebooks/05_model_tuning.ipynb`](notebooks/05_model_tuning.ipynb) · numbers: `data/model_results.json` · chart: `report/figures/07_grouped_importance.png` · October scores: `data/clean/oct_scores.csv` (not in git).
+
+| Approach (Oct 2018, 98,364 loans) | ROC-AUC | PR-AUC | Recall @ top 20% | Precision @ top 20% | Defaulters caught |
+|---|---|---|---|---|---|
+| A. Random | 0.502 | 0.2361 | 20.03% | 23.54% | 4,632 |
+| B. Rule: bureau band × LTV | 0.5861 | 0.2850 | 25.77% | 30.30% | 5,960 |
+| C. Logistic Regression (C = 0.01) | 0.6216 | 0.3242 | 29.48% | 34.66% | 6,818 |
+| **D. XGBoost (tuned, 24 configs)** | **0.6337** | **0.3352** | **30.18%** | **35.49%** | **6,981** |
+
+**Reading it honestly**
+- **XGBoost wins, but only by a small margin over LR.** In 500 bootstrap resamples, its PR-AUC gain is +0.0109 (95% CI +0.0079 to +0.0137) and its recall@20% gain is +0.68 pp (95% CI +0.29 to +1.12 pp). Both intervals stay above 0, so the gain is real. In practice it means 163 extra defaulters caught in October.
+- **Some overfitting:** XGB PR-AUC is 0.384 on train vs 0.335 on October. Expected for trees; watch it when the model is refreshed.
+- **Tuning barely moves LR:** Sep PR-AUC is 0.2787–0.2793 across C = 0.01 to 10.
+- **Probabilities run low on October.** In every decile, the predicted rate is about 2.5–4 pp below the actual rate (decile 10: predicted 36.66% vs actual 39.25%), because October's default rate (23.51%) is higher than training's (20.39%). **Ranking is fine; raw probabilities must not be used as ₹ expected loss without recalibration.** Brier score 0.1737 vs 0.1808 for "predict the average".
+
+**Operating point = review capacity (XGBoost, October)**
+
+| Review top… | Files flagged | Defaulters caught (recall) | Precision | Good borrowers flagged |
+|---|---|---|---|---|
+| 5% | 4,918 | 2,096 (9.06%) | 42.62% | 2,822 |
+| 10% | 9,836 | 3,861 (16.69%) | 39.25% | 5,975 |
+| **20%** | 19,673 | 6,981 (30.18%) | 35.49% | 12,692 |
+| 30% | 29,509 | 9,894 (42.78%) | 33.53% | 19,615 |
+| 40% | 39,346 | 12,549 (54.25%) | 31.89% | 26,797 |
+| 50% | 49,182 | 15,016 (64.92%) | 30.53% | 34,166 |
+
+Every step up in capacity catches more defaulters but flags more good borrowers. The ₹ value of that trade-off is Day 5.
+
+**What drives the ranking** (grouped permutation importance: drop in October PR-AUC when a whole signal group is shuffled)
+- **LTV & loan size** is the largest group: 0.0459, i.e. 32% of the total drop.
+- Next come credit history depth (0.0297), overdue & delinquency (0.0186) and bureau score/band (0.0182).
+- Co-applicant/guarantor loans add almost nothing (0.0001).
+- These are associations, not causes.
+
+## Next: Day 5 — Business translation: ₹ trade-off by review capacity (stated assumptions), decision rules, recommendations
