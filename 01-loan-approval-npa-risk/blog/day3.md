@@ -17,7 +17,7 @@ lr.fit(train[NUM + CAT], y_tr)          # sirf Aug–Sep par fit; October ko chh
 ```
 
 ## Decision log
-- **Accuracy headline mein nahi rakhi,** kyunki 77% "no default" hain. "Sabko safe bolo" waala model bhi 76% accurate dikhta.
+- **Accuracy headline mein nahi rakhi,** kyunki October mein 76.49% loans "no default" the. "Sabko safe bolo" waala model bhi 76.49% accurate dikhta.
 - **"Top 20% list" metric chuna,** kyunki underwriting team sab files check nahi kar sakti. 20% ek assumption hai, lender ka fact nahi.
 - **Bootstrap kiya,** taaki pata chale ki model ka gain sirf luck to nahi. 95% CI +0.035 se +0.042 tak hai, zero se door.
 
@@ -26,4 +26,4 @@ lr.fit(train[NUM + CAT], y_tr)          # sirf Aug–Sep par fit; October ko chh
 - **Seekh:** ROC-AUC 0.62 hai, yaani signal kamzor hai. Iska claim "prioritisation" ka hai, "prediction" ka nahi.
 
 ## Insight
-Top 20% risk list mein model **29.4%** defaulters pakadta hai. Simple rule 25.8% aur random 20.0% pakadte hain. Har mahine lagbhag 836 extra defaulters pakde jaate hain (6,796 − 5,960), bina review list badhaye.
+Top 20% risk list mein model **29.4%** defaulters pakadta hai. Simple rule 25.8% aur random 20.0% pakadte hain. October mein ye 836 extra defaulters hain (6,796 − 5,960), bina review list badhaye.
