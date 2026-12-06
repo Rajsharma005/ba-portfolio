@@ -1,0 +1,5 @@
+model,roc_auc,pr_auc,recall_top20,precision_top20,lift_top20,defaulters_caught,flagged
+A. Random,0.502,0.2361,0.2003,0.2354,1.001,4632,19673
+B. Rule: bureau band × LTV,0.5861,0.285,0.2577,0.303,1.288,5960,19673
+C. Logistic Regression (C=0.01),0.6216,0.3242,0.2948,0.3466,1.474,6818,19673
+D. XGBoost (tuned),0.6337,0.3352,0.3018,0.3549,1.509,6981,19673

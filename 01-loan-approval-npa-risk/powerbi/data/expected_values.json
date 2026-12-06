@@ -1,0 +1,31 @@
+{
+  "Page 1 — Total loans": 233154,
+  "Page 1 — First-EMI default rate %": 21.71,
+  "Page 1 — Exposure to defaulters ₹ cr (₹ assumed)": 284.79,
+  "Page 1 — Default % Aug / Sep / Oct": [
+    21.57,
+    19.19,
+    23.51
+  ],
+  "Page 2 — Default % No history": 23.13,
+  "Page 2 — Default % LTV ≤60 / 85–90": [
+    13.9,
+    26.0
+  ],
+  "Page 3 — Oct loans": 98364,
+  "Page 3 — Flagged at 20%": 19673,
+  "Page 3 — Defaulters caught at 20%": 6981,
+  "Page 3 — Recall at 20% %": 30.18,
+  "Page 3 — Net ₹ cr at 20%, base assumptions": 2.0,
+  "Page 3 — Net ₹ cr random 20% (expected value)": 0.76,
+  "Page 3 — Red / Amber / Green loans": [
+    4918,
+    14755,
+    78691
+  ],
+  "Page 3 — Red / Amber / Green default %": [
+    42.62,
+    33.11,
+    20.52
+  ]
+}

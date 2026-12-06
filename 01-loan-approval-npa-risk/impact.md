@@ -23,6 +23,13 @@ Rank every month's new loans with the model and review the top 20%. In October, 
 
 Net ₹ = loss avoided − margin lost on good borrowers − review cost.
 
+**Assumption review (7 Dec 2026):**
+- A web search found **no public India-specific LGD or recovery rate for two-wheeler loans**. Sources describe the repossession process and delinquency (PAR), not loss. So every range above stays a judgement call.
+- **LGD here means** the share of a *first-EMI* defaulter's amount that is finally lost. Some of these borrowers catch up later, so it can be lower than the loss on a written-off loan.
+- **Biggest unknowns:** LGD and prevent. Each moves the 20% result by about ₹3.8 cr, and the pilot measures prevent directly.
+- **Review cost:** ₹300 per file may overstate the cost if existing staff absorb the reviews.
+- **Where to find real numbers:** NBFC annual reports and investor decks (credit cost, write-offs), and the lender's own collections data.
+
 ## Result by review capacity (XGBoost ranking, base assumptions, October)
 | Review top | Files | Defaulters caught | Loss avoided | Good margin lost | Review cost | **Net** |
 |---|---|---|---|---|---|---|
@@ -62,8 +69,8 @@ XGBoost minus random: ₹0.82 / ₹1.22 / ₹1.60 cr. XGBoost minus rule: ₹0.3
 | Band | Who | Oct loans | Default rate | Median LTV | No bureau history | Action |
 |---|---|---|---|---|---|---|
 | 🔴 Red | Top 5% risk | 4,918 | 42.62% | 82.4 | 29.89% | Senior underwriter review; ask for a higher down payment / lower LTV; verify income and address |
-| 🟠 Amber | Next 15% (5–20%) | 14,754 | 33.11% | 83.9 | 66.87% | Document check, plus a pre-EMI reminder call before the first due date |
-| 🟢 Green | Remaining 80% | 78,692 | 20.52% | 74.8 | 48.81% | Standard process |
+| 🟠 Amber | Next 15% (5–20%) | 14,755 | 33.11% | 83.9 | 66.87% | Document check, plus a pre-EMI reminder call before the first due date |
+| 🟢 Green | Remaining 80% | 78,691 | 20.52% | 74.8 | 48.81% | Standard process |
 
 Amber is mostly **new-to-credit** (66.87% without bureau history) with high LTV. This is the segment where the bureau score cannot help and LTV is the lever (Day 2: no-history default 14.28% at LTV ≤60 vs 29.69% at 85–90).
 

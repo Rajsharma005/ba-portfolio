@@ -36,3 +36,11 @@ Append-only. One entry per session: date | project/day | done | decisions + reas
 - **Verified numbers (Oct, base, ₹ assumed):** net at 20% review ₹2.00 cr; XGB − random +₹1.22 cr; XGB − rule +₹0.53 cr; pessimistic −₹2.20 cr, optimistic ₹8.18 cr; break-even prevent 12%; base curve peaks at 76% (₹4.20 cr) — assumption-driven. Red 4,918 loans 42.62% default; Amber 14,754 33.11% (66.87% no history); Green 78,692 20.52%.
 - **Open questions:** real LGD / review cost / capacity from any lender source? Tracker dates shift?
 - **Next step:** Day 6 — Power BI (What / Why / What next + capacity & assumption what-if). Needs Power BI Desktop on Raj's PC.
+
+## 2026-12-07 | Project 01 (L&T) | Day 6 prep (Power BI) + assumption review
+- **Done:** `notebooks/07_export_powerbi.py` → `powerbi/data/` (fact_loans 28.3 MB + fact_oct_scores 7.7 MB, not in git; 6 ref tables; `expected_values.json` with asserts against notebook results); `powerbi/measures.dax` (what-if params: Capacity, LGD, Prevent, Margin, LostGood, ReviewCost; net ₹, random benchmark, dynamic title); `powerbi/DASHBOARD_SPEC.md` (3 pages + drill-through + tooltips + bookmarks + validation table). impact.md: assumption review note. Tracker Day 6 = Partial.
+- **Correction to Day 5 entry:** band counts are Red 4,918 / Amber **14,755** / Green **78,691** (Day 5 notebook used floor instead of round(N × 20%); fixed to the capacity-table convention; default % unchanged 42.62 / 33.11 / 20.52).
+- **Decisions + reasons:** risk_rank stored as integer so DAX reproduces Python exactly (k = round(N × capacity)); random benchmark in DAX = expected value (0.76 cr at 20%) vs notebook single seeded draw (0.78).
+- **Verified numbers:** see `powerbi/data/expected_values.json` (net 20% base 2.00 cr; flagged 19,673; caught 6,981; recall 30.18%).
+- **Open questions:** no public India two-wheeler LGD found (web search 7 Dec) — ranges stay judgement; Raj to build .pbix in Power BI Desktop.
+- **Next step:** Raj builds .pbix from the spec and checks it against expected_values.json; then Day 7 case study + publish.

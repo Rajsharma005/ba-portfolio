@@ -216,7 +216,7 @@
       },
       {
         "band": "Amber",
-        "loans": 14754,
+        "loans": 14755,
         "default_pct": 33.11,
         "median_ltv": 83.86,
         "median_amount": 59013.0,
@@ -224,7 +224,7 @@
       },
       {
         "band": "Green",
-        "loans": 78692,
+        "loans": 78691,
         "default_pct": 20.52,
         "median_ltv": 74.76,
         "median_amount": 54303.0,

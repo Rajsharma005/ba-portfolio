@@ -1,0 +1,10 @@
+signal_group,pr_auc_drop
+LTV & loan size,0.0459
+Credit history depth,0.0297
+Overdue & delinquency,0.0186
+Bureau score / band,0.0182
+Manufacturer,0.0096
+KYC documents,0.0081
+"Credit hunger (enquiries, new loans)",0.0068
+Employment type,0.0045
+Co-applicant / guarantor loans,0.0001

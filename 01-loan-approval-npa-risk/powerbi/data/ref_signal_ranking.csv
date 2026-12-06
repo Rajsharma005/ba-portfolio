@@ -1,0 +1,14 @@
+signal,gap_pp,levels_n_ge_min
+PAN shared,0.32,2
+Employment type,2.42,3
+Age band*,4.24,5
+Aadhaar shared,4.68,2
+Voter ID shared,5.13,2
+Delinquent in 6m,5.84,2
+Overdue account,6.13,2
+Manufacturer,6.79,7
+Loan amount quintile,10.48,5
+LTV band,12.1,6
+State†,13.1,19
+Enquiries,13.86,5
+Bureau band,14.37,7

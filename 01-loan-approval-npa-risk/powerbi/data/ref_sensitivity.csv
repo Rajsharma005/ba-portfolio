@@ -1,0 +1,6 @@
+lever,net_cr_low,net_cr_high,swing_cr,best_cap_pct_if_low,best_cap_pct_if_high
+lgd,0.08,3.93,3.85,11,97
+prevent,0.4,4.14,3.75,31,97
+lost_good,2.31,1.38,0.93,92,50
+review_cost,2.4,1.61,0.79,93,58
+margin,2.24,1.69,0.54,83,60

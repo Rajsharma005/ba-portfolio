@@ -1,0 +1,6 @@
+lever,low,base,high
+lgd,0.1,0.25,0.4
+prevent,0.15,0.3,0.5
+margin,0.05,0.08,0.12
+lost_good,0.05,0.1,0.2
+review_cost,100.0,300.0,500.0
