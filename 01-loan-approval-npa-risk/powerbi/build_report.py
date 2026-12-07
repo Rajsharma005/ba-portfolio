@@ -200,7 +200,16 @@ def slicer(field, ttl, mode="Dropdown", default=None, horizontal=False, sync=Non
             "Where": [{"Condition": {"In": {
                 "Expressions": [{"Column": {"Expression": {"SourceRef": {"Source": "s"}}, "Property": col}}],
                 "Values": [[lit(default)["expr"]]]}}}]}}}}]
-        if not horizontal:
+        if not horizontal and mode == "Single":
+            # numeric single-value slider: format copied from what Desktop itself saves
+            objects["data"][0]["properties"]["numericStart"] = {"expr": {"Literal": {"Value": f"{default}D"}}}
+            objects["general"] = [{"properties": {"filter": {"filter": {
+                "Version": 2, "From": [{"Name": "c", "Entity": ent, "Type": 0}],
+                "Where": [{"Condition": {"Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {"Column": {"Expression": {"SourceRef": {"Source": "c"}}, "Property": col}},
+                    "Right": {"Literal": {"Value": f"{default}D"}}}}}]}}}}]
+        elif not horizontal:
             objects["general"] = gen
         else:
             objects["general"][0]["properties"]["filter"] = {"filter": {
@@ -216,7 +225,9 @@ def slicer(field, ttl, mode="Dropdown", default=None, horizontal=False, sync=Non
 
 def nav(page):
     """Page navigator (Brief → What → Why → What next) top-right on every story page."""
-    page.add("nav", 1290, 14, 606, 64, {"visualType": "pageNavigator", "drillFilterOtherVisuals": True})
+    page.add("nav", 1290, 14, 606, 64, {"visualType": "pageNavigator", "drillFilterOtherVisuals": True,
+                                        "objects": {"pages": [{"properties": {
+                                            "showHiddenPages": lit(False), "showTooltipPages": lit(False)}}]}})
 
 
 def scenario_slicer():
@@ -254,7 +265,7 @@ def build_pages():
         ("Recall at Capacity", "Defaulters caught by reviewing 20%", "random review would catch ~20%"),
     ]):
         p0.add(f"hero{i+1}", 24 + i * 418, 100, 400, 150, card(m, t, sub))
-    p0.add("wf_net", 24, 268, 1236, 560, chart(
+    p0.add("wf_net", 24, 268, 1236, 700, chart(
         "waterfallChart", {"Category": [proj(C("WF_Step", "Step"))], "Y": [proj(M("WF Value (₹ cr)"), "₹ cr")]},
         objects={"sentimentColors": [{"properties": {"increaseFill": color(MUTED), "decreaseFill": color(GREY),
                                                      "totalFill": color(CYAN)}}],
@@ -262,18 +273,18 @@ def build_pages():
         container=title("Net value at 20% review = loss avoided − good margin lost − review cost",
                         subtitle="Per month · live with the scenario buttons · ₹ assumed")))
     p0.add("scenario", 1278, 100, 618, 110, scenario_slicer())
-    p0.add("assumptions", 1278, 228, 618, 112, card("Active Assumptions", "Applied right now", font=11, wrap=True))
-    p0.add("kpi_net", 1278, 358, 300, 130, card("Net Value (₹ cr)", "Net value @20%"))
-    p0.add("kpi_over", 1596, 358, 300, 130, card("Model Value over Random (₹ cr)", "Model vs random",
+    p0.add("assumptions", 1278, 228, 618, 130, card("Active Assumptions", "Applied right now", font=10, wrap=True))
+    p0.add("kpi_net", 1278, 376, 300, 130, card("Net Value (₹ cr)", "Net value @20%"))
+    p0.add("kpi_over", 1596, 376, 300, 130, card("Model Value over Random (₹ cr)", "Model vs random",
                                                   "expected-value benchmark"))
-    p0.add("decision", 1278, 506, 618, 322, textbox([
-        ("Recommendation", 13, CYAN, True),
-        ("2–3 month controlled pilot: review the Red + Amber bands (top 20%) before disbursal.", 11, TEXT, False),
-        ("Risk", 13, CYAN, True),
-        ("LGD and the share of loss a review prevents are unknown. Pessimistic levers → −₹2.20 cr.", 11, TEXT, False),
-        ("Ask", 13, CYAN, True),
-        ("Approve the pilot with a control group; scale only if prevent ≥ 12%.", 11, TEXT, False)]))
-    p0.add("footnote", 24, 846, 1872, 60, textbox([
+    p0.add("decision", 1278, 524, 618, 444, textbox([
+        ("Recommendation", 15, CYAN, True),
+        ("2–3 month controlled pilot: review the Red + Amber bands (top 20%) before disbursal.", 13, TEXT, False),
+        ("Risk", 15, CYAN, True),
+        ("LGD and the share of loss a review prevents are unknown. Pessimistic levers → −₹2.20 cr.", 13, TEXT, False),
+        ("Ask", 15, CYAN, True),
+        ("Approve the pilot with a control group; scale only if prevent ≥ 12%.", 13, TEXT, False)]))
+    p0.add("footnote", 24, 986, 1872, 60, textbox([
         ("First-EMI default, not NPA (90+ DPD). Exposure ≠ loss ≠ NPA. Model: XGBoost, out-of-time October 2018 "
          "(98,364 loans). Every number is computed from the data; levers are assumptions.", 10, MUTED, False)]))
     pages.append(p0)
@@ -335,7 +346,7 @@ def build_pages():
                       "Series": [proj(C(FL, "has_bureau_score"), "Has bureau score (1 = yes)")]},
         objects={"labels": [{"properties": {"show": lit(True)}}], **LINEAR,
                  "legend": [{"properties": {"show": lit(True), "showTitle": lit(True),
-                                            "titleText": lit("Bureau score: 0 = no history (cyan), 1 = has score")}}],
+                                            "titleText": lit("0 = no bureau history · 1 = has score")}}],
                  "dataPoint": [
                      {"properties": {"fill": color(CYAN)}, "selector": {"data": [{"scopeId": {"Comparison": {
                          "ComparisonKind": 0, "Left": C(FL, "has_bureau_score"), "Right": {"Literal": {"Value": "0L"}}}}}]}},
@@ -383,7 +394,7 @@ def build_pages():
     for i, (m, t) in enumerate([("Flagged Loans", "Loans reviewed"), ("Defaulters Caught", "Defaulters caught"),
                                 ("Recall at Capacity", "Recall"), ("Net Value (₹ cr)", "Net value (₹ assumed)"),
                                 ("Model Value over Random (₹ cr)", "Model vs random")]):
-        sub = "random = expected value; notebook draw gave +1.22" if m.startswith("Model Value") else None
+        sub = "vs expected-value random" if m.startswith("Model Value") else None
         p3.add(f"kpi{i+1}", 342 + i * 313, 192, 299, 120, card(m, t, subtitle=sub))
     p3.add("line_net", 342, 328, 1554, 350, chart(
         "lineChart", {"Category": [proj(C("Capacity", "Capacity"), "Review capacity %")],

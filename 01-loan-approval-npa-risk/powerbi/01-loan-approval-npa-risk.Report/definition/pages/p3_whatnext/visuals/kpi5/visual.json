@@ -96,7 +96,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'random = expected value; notebook draw gave +1.22'"
+                  "Value": "'vs expected-value random'"
                 }
               }
             }

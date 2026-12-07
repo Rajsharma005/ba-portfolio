@@ -6,7 +6,7 @@
     "y": 228,
     "z": 7000,
     "width": 618,
-    "height": 112,
+    "height": 130,
     "tabOrder": 7000
   },
   "visual": {
@@ -61,7 +61,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "10D"
                 }
               }
             }

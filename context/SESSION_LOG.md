@@ -78,3 +78,8 @@ Append-only. One entry per session: date | project/day | done | decisions + reas
 - **Decisions + reasons:** scenario table instead of bookmarks (bookmark JSON is fragile and not DAX-testable); one headline number "≈ ₹1.2 cr" (1.22 notebook draw vs 1.24 expected value). Raj asked about Claude Design → use it later for the website/mobile Executive Brief, not for the .pbip.
 - **Deferred:** mobile layout, sparklines/deltas on KPI cards, rule line on capacity curve, dashboard PNGs to report/figures/.
 - **Next step:** Raj opens .pbip → screenshots of Page 0 and 3 → fix → Day 7.
+
+## 2026-12-07 | Project 01 (L&T) | Power BI round 4 — self-screenshots + slider fix
+- **Done:** Raj asked Claude to take screenshots itself → PowerShell helper (CopyFromScreen + mouse click on page tabs/buttons; scratchpad `pbi_shot.ps1`). Verified in Desktop: Page 0 renders; Pessimistic button → net −₹2.20 cr live in waterfall + cards; Page 3 curve renders, scenario synced, NoFilter on capacity slider works. Slider default bug: learned Desktop's own format by setting one slider and saving (data.numericStart "20D" + general.filter Comparison Equal "20D") → applied to all 6 sliders; now show 20/25/30/8/10/300. Page navigator hides hidden pages (pages.showHiddenPages false). Page 0 layout filled to full height. Dashboard PNGs saved: report/figures/dashboard_p0_brief, p1_what, p2_why, p3_whatnext.
+- **Known cosmetic:** slider knob drawn at the left until first touch (value box is correct). LTV legend title shortened in build_report.py — installs on next round.
+- **Next step:** Day 7 — Excel workbook, PDF report, INTERVIEW_PREP.md, pilot power calc.
