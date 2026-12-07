@@ -1,0 +1,17 @@
+table Margin
+	lineageTag: 70921038-b133-4f14-a7d0-364588f16d44
+
+	measure 'Margin Value' = SELECTEDVALUE ( 'Margin'[Margin], 8 )
+		formatString: 0
+		lineageTag: 2c2eb9c7-6fb5-461c-914b-81620f9ed3eb
+
+	column Margin
+		dataType: int64
+		formatString: 0
+		lineageTag: 3af50b9d-1ee1-47d5-929d-c086ed3019de
+		sourceColumn: [Value]
+
+	partition Margin = calculated
+		mode: import
+		source = GENERATESERIES ( 0, 20, 1 )
+

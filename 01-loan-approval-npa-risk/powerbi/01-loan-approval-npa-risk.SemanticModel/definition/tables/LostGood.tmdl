@@ -1,0 +1,17 @@
+table LostGood
+	lineageTag: 7ec4c81c-157d-4459-b5f3-532f41614f81
+
+	measure 'LostGood Value' = SELECTEDVALUE ( 'LostGood'[LostGood], 10 )
+		formatString: 0
+		lineageTag: 45421181-93fc-4cab-b082-eb39b20548b0
+
+	column LostGood
+		dataType: int64
+		formatString: 0
+		lineageTag: 5de7dc25-20f0-4fce-bfa8-2489560bdeae
+		sourceColumn: [Value]
+
+	partition LostGood = calculated
+		mode: import
+		source = GENERATESERIES ( 0, 50, 5 )
+

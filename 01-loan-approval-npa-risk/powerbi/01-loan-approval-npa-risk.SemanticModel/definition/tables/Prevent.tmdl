@@ -1,0 +1,17 @@
+table Prevent
+	lineageTag: d90f1a64-9b2d-4900-910a-8bf82ef4c6ec
+
+	measure 'Prevent Value' = SELECTEDVALUE ( 'Prevent'[Prevent], 30 )
+		formatString: 0
+		lineageTag: 562f1982-d00c-41ea-a6c2-207ed0b064ba
+
+	column Prevent
+		dataType: int64
+		formatString: 0
+		lineageTag: c52acaee-16ba-42dc-9cca-450426014c72
+		sourceColumn: [Value]
+
+	partition Prevent = calculated
+		mode: import
+		source = GENERATESERIES ( 0, 100, 5 )
+

@@ -1,0 +1,144 @@
+table _Measures
+	lineageTag: f0ddbc4a-5464-4e90-8014-93045b749216
+
+	measure Loans = COUNTROWS ( fact_loans )
+		formatString: #,##0
+		displayFolder: 01 Volume
+		lineageTag: 90120f7a-1701-4356-89b0-09d37318f714
+
+	measure 'Disbursed (₹ cr)' = DIVIDE ( SUM ( fact_loans[disbursed_amount] ), 1e7 )
+		formatString: 0.00
+		displayFolder: 01 Volume
+		lineageTag: fc917467-94c6-4a32-81b8-0621a9af0717
+
+	measure 'Exposure to Defaulters (₹ cr)' = DIVIDE ( SUMX ( fact_loans, fact_loans[disbursed_amount] * fact_loans[loan_default] ), 1e7 )
+		formatString: 0.00
+		displayFolder: 01 Volume
+		lineageTag: d787fa4c-e2dc-47a9-ae8d-fa08090788e8
+
+	measure Defaults = SUM ( fact_loans[loan_default] )
+		formatString: #,##0
+		displayFolder: 02 Risk
+		lineageTag: 1024f3fb-22ae-41f8-929f-92efa5676a51
+
+	measure 'Default Rate' = DIVIDE ( [Defaults], [Loans] )
+		formatString: 0.00%
+		displayFolder: 02 Risk
+		lineageTag: 92e8f253-6752-4563-8a1a-8a483fad6ba6
+
+	measure 'Overall Default Rate' = CALCULATE ( [Default Rate], REMOVEFILTERS ( fact_loans ) )
+		formatString: 0.00%
+		displayFolder: 02 Risk
+		lineageTag: 046cf4ae-a6db-49a9-b5c3-6fb875456732
+
+	measure 'Default Rate vs Overall (pp)' = ( [Default Rate] - [Overall Default Rate] ) * 100
+		formatString: +0.0;-0.0;0.0
+		displayFolder: 02 Risk
+		lineageTag: 5d0891b5-7f36-4de5-8693-283ad2fed17b
+
+	measure 'Band Default Rate' = DIVIDE ( SUM ( fact_oct_scores[loan_default] ), COUNTROWS ( fact_oct_scores ) )
+		formatString: 0.00%
+		displayFolder: 02 Risk
+		lineageTag: 88b22fe0-c426-42fc-acdd-ac49e6b510e1
+
+	measure 'Oct Loans (all)' = CALCULATE ( COUNTROWS ( fact_oct_scores ), REMOVEFILTERS ( fact_oct_scores ), REMOVEFILTERS ( fact_loans ) )
+		formatString: #,##0
+		displayFolder: 03 Model @ Capacity
+		lineageTag: 91ce93d2-8c71-4304-bc8d-d71e6576860c
+
+	measure 'Flag K' = ROUND ( [Oct Loans (all)] * 'Capacity'[Capacity Value] / 100, 0 )
+		formatString: #,##0
+		displayFolder: 03 Model @ Capacity
+		lineageTag: a7eb141e-68ee-48d8-823e-2aa44f6920c9
+
+	measure 'Flagged Loans' =
+			VAR k = [Flag K]
+			RETURN CALCULATE ( COUNTROWS ( fact_oct_scores ), KEEPFILTERS ( fact_oct_scores[risk_rank] <= k ) )
+		formatString: #,##0
+		displayFolder: 03 Model @ Capacity
+		lineageTag: b7e146ee-a3cd-4d24-ac7e-c1f76512566c
+
+	measure 'Defaulters Caught' =
+			VAR k = [Flag K]
+			RETURN CALCULATE ( SUM ( fact_oct_scores[loan_default] ), KEEPFILTERS ( fact_oct_scores[risk_rank] <= k ) )
+		formatString: #,##0
+		displayFolder: 03 Model @ Capacity
+		lineageTag: d5237d22-720a-4279-be60-72bf83cc1ccc
+
+	measure 'Oct Defaulters' = SUM ( fact_oct_scores[loan_default] )
+		formatString: #,##0
+		displayFolder: 03 Model @ Capacity
+		lineageTag: a336b3c7-ff18-4bfe-a8a1-775840996eb5
+
+	measure 'Recall at Capacity' = DIVIDE ( [Defaulters Caught], [Oct Defaulters] )
+		formatString: 0.00%
+		displayFolder: 03 Model @ Capacity
+		lineageTag: e4e34dce-37c2-48b8-8e4e-5db61e19dfe5
+
+	measure 'Precision at Capacity' = DIVIDE ( [Defaulters Caught], [Flagged Loans] )
+		formatString: 0.00%
+		displayFolder: 03 Model @ Capacity
+		lineageTag: 810ecadf-5dc5-4f13-a137-6bf075f037c4
+
+	measure 'Loss Avoided (₹ cr)' =
+			VAR k = [Flag K]
+			VAR defAmt = CALCULATE ( SUMX ( fact_oct_scores, fact_oct_scores[disbursed_amount] * fact_oct_scores[loan_default] ), KEEPFILTERS ( fact_oct_scores[risk_rank] <= k ) )
+			RETURN DIVIDE ( defAmt * 'LGD'[LGD Value] / 100 * 'Prevent'[Prevent Value] / 100, 1e7 )
+		formatString: 0.00
+		displayFolder: 04 ₹ Impact
+		lineageTag: 489fbdc3-e13c-4495-aa06-75bc65ea7a47
+
+	measure 'Good Margin Lost (₹ cr)' =
+			VAR k = [Flag K]
+			VAR goodAmt = CALCULATE ( SUMX ( fact_oct_scores, fact_oct_scores[disbursed_amount] * ( 1 - fact_oct_scores[loan_default] ) ), KEEPFILTERS ( fact_oct_scores[risk_rank] <= k ) )
+			RETURN DIVIDE ( goodAmt * 'Margin'[Margin Value] / 100 * 'LostGood'[LostGood Value] / 100, 1e7 )
+		formatString: 0.00
+		displayFolder: 04 ₹ Impact
+		lineageTag: 4299934b-eb31-44df-aa28-9aa733165377
+
+	measure 'Review Cost (₹ cr)' = DIVIDE ( [Flagged Loans] * 'ReviewCost'[ReviewCost Value], 1e7 )
+		formatString: 0.00
+		displayFolder: 04 ₹ Impact
+		lineageTag: 14642e79-60c5-4f90-ba8e-ff042685fcf2
+
+	measure 'Net Value (₹ cr)' = [Loss Avoided (₹ cr)] - [Good Margin Lost (₹ cr)] - [Review Cost (₹ cr)]
+		formatString: 0.00
+		displayFolder: 04 ₹ Impact
+		lineageTag: 197fd885-63eb-479a-9c40-0468ef37e795
+
+	measure 'Net Value Random (₹ cr)' =
+			VAR cap = 'Capacity'[Capacity Value] / 100
+			VAR defAmt = SUMX ( fact_oct_scores, fact_oct_scores[disbursed_amount] * fact_oct_scores[loan_default] )
+			VAR goodAmt = SUMX ( fact_oct_scores, fact_oct_scores[disbursed_amount] * ( 1 - fact_oct_scores[loan_default] ) )
+			RETURN DIVIDE ( cap * ( defAmt * 'LGD'[LGD Value] / 100 * 'Prevent'[Prevent Value] / 100 - goodAmt * 'Margin'[Margin Value] / 100 * 'LostGood'[LostGood Value] / 100 ) - [Flag K] * 'ReviewCost'[ReviewCost Value], 1e7 )
+		formatString: 0.00
+		displayFolder: 04 ₹ Impact
+		lineageTag: ad66fd46-c9ad-4bdd-ae07-6911d9999060
+
+	measure 'Model Value over Random (₹ cr)' = [Net Value (₹ cr)] - [Net Value Random (₹ cr)]
+		formatString: 0.00
+		displayFolder: 04 ₹ Impact
+		lineageTag: 57853428-f6da-4c36-91ef-d7e5bfa97b50
+
+	measure 'Small Segment Flag' = IF ( [Loans] < 1000, "⚠ small sample (n < 1,000)", BLANK () )
+		displayFolder: 05 Labels & Tooltips
+		lineageTag: 66030ac7-55b4-4a0f-872e-e7fcf912879f
+
+	measure 'Tooltip Line' = FORMAT ( [Default Rate], "0.00%" ) & " default · n = " & FORMAT ( [Loans], "#,##0" ) & " · " & FORMAT ( [Default Rate vs Overall (pp)], "+0.0;-0.0" ) & " pp vs overall"
+		displayFolder: 05 Labels & Tooltips
+		lineageTag: 3bc600d3-0b88-4af4-b9ee-8cfb18018c34
+
+	measure 'Title Page3' = "Top " & FORMAT ( 'Capacity'[Capacity Value], "0" ) & "% review: " & FORMAT ( [Defaulters Caught], "#,##0" ) & " defaulters pakde (" & FORMAT ( [Recall at Capacity], "0.0%" ) & "), net ₹" & FORMAT ( [Net Value (₹ cr)], "0.00" ) & " cr — assumptions ke saath"
+		displayFolder: 05 Labels & Tooltips
+		lineageTag: 2fa7a310-b64d-40e9-b269-6aecacae782a
+
+	column Dummy
+		dataType: int64
+		isHidden
+		lineageTag: 315d55f0-2b71-4ed0-a09b-9bcd22de96be
+		sourceColumn: [Dummy]
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW ( "Dummy", 0 )
+

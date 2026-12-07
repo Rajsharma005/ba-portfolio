@@ -35,3 +35,7 @@ archive/*/data/raw/*
 
 # Power BI fact tables are large; re-create with notebooks/07_export_powerbi.py
 01-loan-approval-npa-risk/powerbi/data/fact_*.csv
+
+# Power BI Project (PBIP) local caches
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

@@ -1,0 +1,19 @@
+table dim_bureau_band
+	lineageTag: 3cb46936-7115-4b1e-9d81-985ee518e86d
+
+	column bureau_band
+		dataType: string
+		lineageTag: f85d5b69-d25d-4423-b2be-0243b278389b
+		sourceColumn: [bureau_band]
+		sortByColumn: bureau_band_order
+
+	column bureau_band_order
+		dataType: int64
+		isHidden
+		lineageTag: ab49520c-2232-4332-9bc4-cd284f6e07db
+		sourceColumn: [bureau_band_order]
+
+	partition dim_bureau_band = calculated
+		mode: import
+		source = DATATABLE ( "bureau_band", STRING, "bureau_band_order", INTEGER, { { "Very Low", 1 }, { "Low", 2 }, { "Medium", 3 }, { "High", 4 }, { "Very High", 5 }, { "Not scored", 6 }, { "No history", 7 } } )
+

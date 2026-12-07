@@ -1,0 +1,17 @@
+table Capacity
+	lineageTag: 43f678d3-6105-41d8-ad0d-819d664b465c
+
+	measure 'Capacity Value' = SELECTEDVALUE ( 'Capacity'[Capacity], 20 )
+		formatString: 0
+		lineageTag: a99b5923-38bc-4085-828a-7530b2066b48
+
+	column Capacity
+		dataType: int64
+		formatString: 0
+		lineageTag: a56c7adc-a1c0-413b-8941-157ed9421642
+		sourceColumn: [Value]
+
+	partition Capacity = calculated
+		mode: import
+		source = GENERATESERIES ( 0, 100, 1 )
+

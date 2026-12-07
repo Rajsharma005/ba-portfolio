@@ -1,0 +1,17 @@
+table LGD
+	lineageTag: cad0bc4e-ea8f-4613-a665-0b47f1035258
+
+	measure 'LGD Value' = SELECTEDVALUE ( 'LGD'[LGD], 25 )
+		formatString: 0
+		lineageTag: 57f881d8-ab48-499c-bb9c-ddd2ff9aac5f
+
+	column LGD
+		dataType: int64
+		formatString: 0
+		lineageTag: 42990fa2-5f74-4518-b6c1-a58bfcdc8f08
+		sourceColumn: [Value]
+
+	partition LGD = calculated
+		mode: import
+		source = GENERATESERIES ( 0, 60, 5 )
+

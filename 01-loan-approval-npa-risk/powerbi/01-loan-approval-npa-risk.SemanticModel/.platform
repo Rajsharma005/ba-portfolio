@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "01-loan-approval-npa-risk"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d1d8e796-7d1b-4f71-86cf-0acdfc2499b6"
+  }
+}

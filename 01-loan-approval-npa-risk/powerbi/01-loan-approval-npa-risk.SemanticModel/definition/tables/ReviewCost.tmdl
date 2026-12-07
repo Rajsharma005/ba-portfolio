@@ -1,0 +1,17 @@
+table ReviewCost
+	lineageTag: af167a6c-e26b-44e7-98e5-81d42d89db86
+
+	measure 'ReviewCost Value' = SELECTEDVALUE ( 'ReviewCost'[ReviewCost], 300 )
+		formatString: 0
+		lineageTag: e102cd5f-fe9c-436e-b49d-d0b948ecb5a7
+
+	column ReviewCost
+		dataType: int64
+		formatString: 0
+		lineageTag: c69abb81-af48-4c73-9787-2a414dd45b13
+		sourceColumn: [Value]
+
+	partition ReviewCost = calculated
+		mode: import
+		source = GENERATESERIES ( 0, 1000, 50 )
+

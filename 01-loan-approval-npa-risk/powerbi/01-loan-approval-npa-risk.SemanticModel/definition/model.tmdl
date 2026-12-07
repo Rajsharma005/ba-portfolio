@@ -1,0 +1,37 @@
+model Model
+	culture: en-IN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["fact_loans","fact_oct_scores","ref_assumptions","ref_capacity_table","ref_grouped_importance","ref_model_comparison","ref_sensitivity","ref_signal_ranking"]
+
+annotation PBI_ProTooling = ["TMDLView_Desktop","MCP-PBIModeling","DevMode"]
+
+ref table fact_loans
+ref table DateTableTemplate_71d18592-c1f0-4629-804e-feb77fa9928c
+ref table LocalDateTable_735ff566-37ce-4cad-936b-7022aa25fd8f
+ref table fact_oct_scores
+ref table ref_assumptions
+ref table ref_capacity_table
+ref table ref_grouped_importance
+ref table ref_model_comparison
+ref table ref_sensitivity
+ref table ref_signal_ranking
+ref table _Measures
+ref table Capacity
+ref table LGD
+ref table Prevent
+ref table Margin
+ref table LostGood
+ref table ReviewCost
+ref table dim_ltv_band
+ref table dim_bureau_band
+
+ref cultureInfo en-IN
+

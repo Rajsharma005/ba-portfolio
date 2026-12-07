@@ -1,0 +1,19 @@
+relationship b1824265-b907-4598-94ff-279e7886dff9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_loans.disbursal_month
+	toColumn: LocalDateTable_735ff566-37ce-4cad-936b-7022aa25fd8f.Date
+
+relationship rel_ltv_band
+	fromColumn: fact_loans.ltv_band
+	toColumn: dim_ltv_band.ltv_band
+
+relationship rel_bureau_band
+	fromColumn: fact_loans.bureau_band
+	toColumn: dim_bureau_band.bureau_band
+
+relationship rel_oct_scores_loans
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: fact_oct_scores.uniqueid
+	toColumn: fact_loans.uniqueid
+

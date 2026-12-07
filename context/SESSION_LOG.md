@@ -58,3 +58,10 @@ Append-only. One entry per session: date | project/day | done | decisions + reas
 - **Decisions + reasons:** headline stays "+₹1.22 cr vs random" (notebook number); the DAX card shows +1.24 because random is expected value, not one seeded draw — note this on the dashboard tooltip. LTV 90–95 band n = 883 (< 1,000) → Small Segment Flag.
 - **Open questions:** Raj must Ctrl+S in Power BI to persist MCP changes. Turn off Auto date/time + Autodetect relationships in Options.
 - **Next step:** visuals for Page 1–3 per DASHBOARD_SPEC.md (manual in Desktop, or PBIP/PBIR automation), then Day 7 (Excel, PDF, INTERVIEW_PREP, power calc).
+
+## 2026-12-07 | Project 01 (L&T) | Power BI visuals via PBIP/PBIR
+- **Done:** Raj saved as PBIP (PBIR). `powerbi/build_report.py` generates 5 pages / 39 visuals (1 What, 2 Why, 3 What next, hidden Branch drill-through, hidden Tooltip page) + custom theme; validated against Microsoft PBIR JSON schemas (visualContainer 2.4.0, page 2.1.0): 47 files, 0 errors (negative test caught 3/3 injected errors). report.json 3.4.0 schema not public → not schema-checked. Installed into `.Report` with Desktop closed.
+- **Bug fixed:** `enquiries_capped` (values 0,1,2,3,"4+") had been auto-typed Int64 by Desktop → "4+" rows broken. TMDL changed to string (M step `type text`, summarizeBy none). Needs a Refresh in Desktop; then re-check 0 enquiries 21.07% / 4+ 34.93%.
+- **Decisions + reasons:** PBIP is now the source of truth (git-diffable); .pbix not committed (stale binary). Visuals reference measures only — no typed numbers except verified headline/titles. Bookmarks + zero reference line deferred until pages open cleanly.
+- **Open questions:** does Desktop render every visual (slicer 'Single' mode, dashed line style, tooltip binding)? Fix from Raj's screenshots.
+- **Next step:** Raj opens .pbip → Refresh → screenshots of 3 pages; then bookmarks, then Day 7.

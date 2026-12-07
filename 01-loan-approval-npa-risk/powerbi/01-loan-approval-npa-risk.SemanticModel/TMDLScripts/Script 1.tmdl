@@ -1,0 +1,243 @@
+createOrReplace
+
+	table _Measures
+
+		measure 'Loans' = COUNTROWS ( fact_loans )
+			formatString: #,##0
+			displayFolder: 01 Volume
+
+		measure 'Disbursed (₹ cr)' = DIVIDE ( SUM ( fact_loans[disbursed_amount] ), 1e7 )
+			formatString: 0.00
+			displayFolder: 01 Volume
+
+		measure 'Exposure to Defaulters (₹ cr)' = DIVIDE ( SUMX ( fact_loans, fact_loans[disbursed_amount] * fact_loans[loan_default] ), 1e7 )
+			formatString: 0.00
+			displayFolder: 01 Volume
+
+		measure 'Defaults' = SUM ( fact_loans[loan_default] )
+			formatString: #,##0
+			displayFolder: 02 Risk
+
+		measure 'Default Rate' = DIVIDE ( [Defaults], [Loans] )
+			formatString: 0.00%
+			displayFolder: 02 Risk
+
+		measure 'Overall Default Rate' = CALCULATE ( [Default Rate], REMOVEFILTERS ( fact_loans ) )
+			formatString: 0.00%
+			displayFolder: 02 Risk
+
+		measure 'Default Rate vs Overall (pp)' = ( [Default Rate] - [Overall Default Rate] ) * 100
+			formatString: +0.0;-0.0;0.0
+			displayFolder: 02 Risk
+
+		measure 'Band Default Rate' = DIVIDE ( SUM ( fact_oct_scores[loan_default] ), COUNTROWS ( fact_oct_scores ) )
+			formatString: 0.00%
+			displayFolder: 02 Risk
+
+		measure 'Oct Loans (all)' = CALCULATE ( COUNTROWS ( fact_oct_scores ), REMOVEFILTERS ( fact_oct_scores ), REMOVEFILTERS ( fact_loans ) )
+			formatString: #,##0
+			displayFolder: 03 Model @ Capacity
+
+		measure 'Flag K' = ROUND ( [Oct Loans (all)] * 'Capacity'[Capacity Value] / 100, 0 )
+			formatString: #,##0
+			displayFolder: 03 Model @ Capacity
+
+		measure 'Flagged Loans' =
+				VAR k = [Flag K]
+				RETURN CALCULATE ( COUNTROWS ( fact_oct_scores ), KEEPFILTERS ( fact_oct_scores[risk_rank] <= k ) )
+			formatString: #,##0
+			displayFolder: 03 Model @ Capacity
+
+		measure 'Defaulters Caught' =
+				VAR k = [Flag K]
+				RETURN CALCULATE ( SUM ( fact_oct_scores[loan_default] ), KEEPFILTERS ( fact_oct_scores[risk_rank] <= k ) )
+			formatString: #,##0
+			displayFolder: 03 Model @ Capacity
+
+		measure 'Oct Defaulters' = SUM ( fact_oct_scores[loan_default] )
+			formatString: #,##0
+			displayFolder: 03 Model @ Capacity
+
+		measure 'Recall at Capacity' = DIVIDE ( [Defaulters Caught], [Oct Defaulters] )
+			formatString: 0.00%
+			displayFolder: 03 Model @ Capacity
+
+		measure 'Precision at Capacity' = DIVIDE ( [Defaulters Caught], [Flagged Loans] )
+			formatString: 0.00%
+			displayFolder: 03 Model @ Capacity
+
+		measure 'Loss Avoided (₹ cr)' =
+				VAR k = [Flag K]
+				VAR defAmt = CALCULATE ( SUMX ( fact_oct_scores, fact_oct_scores[disbursed_amount] * fact_oct_scores[loan_default] ), KEEPFILTERS ( fact_oct_scores[risk_rank] <= k ) )
+				RETURN DIVIDE ( defAmt * 'LGD'[LGD Value] / 100 * 'Prevent'[Prevent Value] / 100, 1e7 )
+			formatString: 0.00
+			displayFolder: 04 ₹ Impact
+
+		measure 'Good Margin Lost (₹ cr)' =
+				VAR k = [Flag K]
+				VAR goodAmt = CALCULATE ( SUMX ( fact_oct_scores, fact_oct_scores[disbursed_amount] * ( 1 - fact_oct_scores[loan_default] ) ), KEEPFILTERS ( fact_oct_scores[risk_rank] <= k ) )
+				RETURN DIVIDE ( goodAmt * 'Margin'[Margin Value] / 100 * 'LostGood'[LostGood Value] / 100, 1e7 )
+			formatString: 0.00
+			displayFolder: 04 ₹ Impact
+
+		measure 'Review Cost (₹ cr)' = DIVIDE ( [Flagged Loans] * 'ReviewCost'[ReviewCost Value], 1e7 )
+			formatString: 0.00
+			displayFolder: 04 ₹ Impact
+
+		measure 'Net Value (₹ cr)' = [Loss Avoided (₹ cr)] - [Good Margin Lost (₹ cr)] - [Review Cost (₹ cr)]
+			formatString: 0.00
+			displayFolder: 04 ₹ Impact
+
+		measure 'Net Value Random (₹ cr)' =
+				VAR cap = 'Capacity'[Capacity Value] / 100
+				VAR defAmt = SUMX ( fact_oct_scores, fact_oct_scores[disbursed_amount] * fact_oct_scores[loan_default] )
+				VAR goodAmt = SUMX ( fact_oct_scores, fact_oct_scores[disbursed_amount] * ( 1 - fact_oct_scores[loan_default] ) )
+				RETURN DIVIDE ( cap * ( defAmt * 'LGD'[LGD Value] / 100 * 'Prevent'[Prevent Value] / 100 - goodAmt * 'Margin'[Margin Value] / 100 * 'LostGood'[LostGood Value] / 100 ) - [Flag K] * 'ReviewCost'[ReviewCost Value], 1e7 )
+			formatString: 0.00
+			displayFolder: 04 ₹ Impact
+
+		measure 'Model Value over Random (₹ cr)' = [Net Value (₹ cr)] - [Net Value Random (₹ cr)]
+			formatString: 0.00
+			displayFolder: 04 ₹ Impact
+
+		measure 'Small Segment Flag' = IF ( [Loans] < 1000, "⚠ small sample (n < 1,000)", BLANK () )
+			displayFolder: 05 Labels & Tooltips
+
+		measure 'Tooltip Line' = FORMAT ( [Default Rate], "0.00%" ) & " default · n = " & FORMAT ( [Loans], "#,##0" ) & " · " & FORMAT ( [Default Rate vs Overall (pp)], "+0.0;-0.0" ) & " pp vs overall"
+			displayFolder: 05 Labels & Tooltips
+
+		measure 'Title Page3' = "Top " & FORMAT ( 'Capacity'[Capacity Value], "0" ) & "% review: " & FORMAT ( [Defaulters Caught], "#,##0" ) & " defaulters pakde (" & FORMAT ( [Recall at Capacity], "0.0%" ) & "), net ₹" & FORMAT ( [Net Value (₹ cr)], "0.00" ) & " cr — assumptions ke saath"
+			displayFolder: 05 Labels & Tooltips
+
+		column Dummy
+			dataType: int64
+			isHidden
+			sourceColumn: [Dummy]
+
+		partition _Measures = calculated
+			mode: import
+			source = ROW ( "Dummy", 0 )
+
+	table Capacity
+
+		measure 'Capacity Value' = SELECTEDVALUE ( 'Capacity'[Capacity], 20 )
+			formatString: 0
+
+		column Capacity
+			dataType: int64
+			formatString: 0
+			sourceColumn: [Value]
+
+		partition Capacity = calculated
+			mode: import
+			source = GENERATESERIES ( 0, 100, 1 )
+
+	table LGD
+
+		measure 'LGD Value' = SELECTEDVALUE ( 'LGD'[LGD], 25 )
+			formatString: 0
+
+		column LGD
+			dataType: int64
+			formatString: 0
+			sourceColumn: [Value]
+
+		partition LGD = calculated
+			mode: import
+			source = GENERATESERIES ( 0, 60, 5 )
+
+	table Prevent
+
+		measure 'Prevent Value' = SELECTEDVALUE ( 'Prevent'[Prevent], 30 )
+			formatString: 0
+
+		column Prevent
+			dataType: int64
+			formatString: 0
+			sourceColumn: [Value]
+
+		partition Prevent = calculated
+			mode: import
+			source = GENERATESERIES ( 0, 100, 5 )
+
+	table Margin
+
+		measure 'Margin Value' = SELECTEDVALUE ( 'Margin'[Margin], 8 )
+			formatString: 0
+
+		column Margin
+			dataType: int64
+			formatString: 0
+			sourceColumn: [Value]
+
+		partition Margin = calculated
+			mode: import
+			source = GENERATESERIES ( 0, 20, 1 )
+
+	table LostGood
+
+		measure 'LostGood Value' = SELECTEDVALUE ( 'LostGood'[LostGood], 10 )
+			formatString: 0
+
+		column LostGood
+			dataType: int64
+			formatString: 0
+			sourceColumn: [Value]
+
+		partition LostGood = calculated
+			mode: import
+			source = GENERATESERIES ( 0, 50, 5 )
+
+	table ReviewCost
+
+		measure 'ReviewCost Value' = SELECTEDVALUE ( 'ReviewCost'[ReviewCost], 300 )
+			formatString: 0
+
+		column ReviewCost
+			dataType: int64
+			formatString: 0
+			sourceColumn: [Value]
+
+		partition ReviewCost = calculated
+			mode: import
+			source = GENERATESERIES ( 0, 1000, 50 )
+
+	table dim_ltv_band
+
+		column ltv_band
+			dataType: string
+			sourceColumn: [ltv_band]
+			sortByColumn: ltv_band_order
+
+		column ltv_band_order
+			dataType: int64
+			isHidden
+			sourceColumn: [ltv_band_order]
+
+		partition dim_ltv_band = calculated
+			mode: import
+			source = DATATABLE ( "ltv_band", STRING, "ltv_band_order", INTEGER, { { "≤60", 1 }, { "60–70", 2 }, { "70–75", 3 }, { "75–80", 4 }, { "80–85", 5 }, { "85–90", 6 }, { "90–95", 7 } } )
+
+	table dim_bureau_band
+
+		column bureau_band
+			dataType: string
+			sourceColumn: [bureau_band]
+			sortByColumn: bureau_band_order
+
+		column bureau_band_order
+			dataType: int64
+			isHidden
+			sourceColumn: [bureau_band_order]
+
+		partition dim_bureau_band = calculated
+			mode: import
+			source = DATATABLE ( "bureau_band", STRING, "bureau_band_order", INTEGER, { { "Very Low", 1 }, { "Low", 2 }, { "Medium", 3 }, { "High", 4 }, { "Very High", 5 }, { "Not scored", 6 }, { "No history", 7 } } )
+
+	relationship rel_ltv_band
+		fromColumn: fact_loans.ltv_band
+		toColumn: dim_ltv_band.ltv_band
+
+	relationship rel_bureau_band
+		fromColumn: fact_loans.bureau_band
+		toColumn: dim_bureau_band.bureau_band

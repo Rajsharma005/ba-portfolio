@@ -1,0 +1,81 @@
+table ref_capacity_table
+	lineageTag: 66fb57d8-6aa6-44b1-b574-f399d94cdebb
+
+	column capacity_pct
+		dataType: int64
+		formatString: 0
+		lineageTag: 855eb888-20f7-477a-892a-bf1e6b816fa3
+		summarizeBy: none
+		sourceColumn: capacity_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column flagged
+		dataType: int64
+		formatString: 0
+		lineageTag: 39812f04-ca56-489d-aa8b-f73389016e3b
+		summarizeBy: none
+		sourceColumn: flagged
+
+		annotation SummarizationSetBy = Automatic
+
+	column defaulters_caught
+		dataType: int64
+		formatString: 0
+		lineageTag: 66a31655-f2ec-4c1c-97bd-b739c463167f
+		summarizeBy: none
+		sourceColumn: defaulters_caught
+
+		annotation SummarizationSetBy = Automatic
+
+	column recall_pct
+		dataType: double
+		lineageTag: fcea51ea-d4d2-4163-8046-32e1ce6effb2
+		summarizeBy: none
+		sourceColumn: recall_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column precision_pct
+		dataType: double
+		lineageTag: 9a499e03-9c9c-40c2-94f6-343eac0d555a
+		summarizeBy: none
+		sourceColumn: precision_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column good_borrowers_flagged
+		dataType: int64
+		formatString: 0
+		lineageTag: ea6a0222-96de-42c0-96e5-1e6bafeb34ee
+		summarizeBy: none
+		sourceColumn: good_borrowers_flagged
+
+		annotation SummarizationSetBy = Automatic
+
+	column score_cutoff
+		dataType: double
+		lineageTag: 1bc47783-049b-431c-8eb3-11d855c0e0dc
+		summarizeBy: none
+		sourceColumn: score_cutoff
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition ref_capacity_table = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\rajlo\OneDrive\Desktop\ba-portfolio\01-loan-approval-npa-risk\powerbi\data\ref_capacity_table.csv"),[Delimiter=",", Columns=7, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"capacity_pct", Int64.Type}, {"flagged", Int64.Type}, {"defaulters_caught", Int64.Type}, {"recall_pct", type number}, {"precision_pct", type number}, {"good_borrowers_flagged", Int64.Type}, {"score_cutoff", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
