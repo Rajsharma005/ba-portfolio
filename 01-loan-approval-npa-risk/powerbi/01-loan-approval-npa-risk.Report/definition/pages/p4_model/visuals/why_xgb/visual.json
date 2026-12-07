@@ -1,0 +1,130 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "why_xgb",
+  "position": {
+    "x": 942,
+    "y": 100,
+    "z": 3000,
+    "width": 954,
+    "height": 430,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Kyun XGBoost?",
+                    "textStyle": {
+                      "fontSize": "15pt",
+                      "color": "#00FBFB",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Rule fixed before testing: pick XGBoost only if the bootstrap 95% CI of its PR-AUC gain over logistic regression is above 0.",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#F2F4F7"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Gain +0.0109 PR-AUC (95% CI 0.0079–0.0137) · recall@20% +0.68 pp (CI 0.29–1.12) → rule met.",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#F2F4F7"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Logistic regression stays as the explainable challenger.",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#F2F4F7"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Honest limits",
+                    "textStyle": {
+                      "fontSize": "15pt",
+                      "color": "#00FBFB",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "ROC-AUC 0.63 is modest: the model ranks risk, it does not predict who will default.",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#F2F4F7"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "October scores were under-predicted by 2.5–4 pp per decile (base-rate drift) → scores are used for ranking only; ₹ impact comes from the backtest on actual outcomes.",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#F2F4F7"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Train PR-AUC 0.384 vs October 0.335 → mild overfit, checked on a later month.",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#F2F4F7"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "hdr",
+  "position": {
+    "x": 24,
+    "y": 12,
+    "z": 0,
+    "width": 1250,
+    "height": 78,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "XGBoost top 20% mein random se 1.51× zyada defaulters pakadta hai",
+                    "textStyle": {
+                      "fontSize": "22pt",
+                      "color": "#F2F4F7",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "October 2018 out-of-time test · 98,364 loans · 23,130 defaulters · metric = PR-AUC (imbalanced target)",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#8A94A6"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

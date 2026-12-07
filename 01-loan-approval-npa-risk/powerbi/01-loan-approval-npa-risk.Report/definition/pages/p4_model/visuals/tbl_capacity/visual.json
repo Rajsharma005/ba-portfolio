@@ -1,0 +1,214 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "tbl_capacity",
+  "position": {
+    "x": 1142,
+    "y": 548,
+    "z": 5000,
+    "width": 754,
+    "height": 508,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ref_capacity_table"
+                    }
+                  },
+                  "Property": "capacity_pct"
+                }
+              },
+              "queryRef": "ref_capacity_table.capacity_pct",
+              "nativeQueryRef": "capacity_pct",
+              "displayName": "Review %"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ref_capacity_table"
+                        }
+                      },
+                      "Property": "flagged"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(ref_capacity_table.flagged)",
+              "nativeQueryRef": "flagged",
+              "displayName": "Reviewed"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ref_capacity_table"
+                        }
+                      },
+                      "Property": "defaulters_caught"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(ref_capacity_table.defaulters_caught)",
+              "nativeQueryRef": "defaulters_caught",
+              "displayName": "Caught"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ref_capacity_table"
+                        }
+                      },
+                      "Property": "recall_pct"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(ref_capacity_table.recall_pct)",
+              "nativeQueryRef": "recall_pct",
+              "displayName": "Recall %"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ref_capacity_table"
+                        }
+                      },
+                      "Property": "precision_pct"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(ref_capacity_table.precision_pct)",
+              "nativeQueryRef": "precision_pct",
+              "displayName": "Precision %"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ref_capacity_table"
+                        }
+                      },
+                      "Property": "good_borrowers_flagged"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(ref_capacity_table.good_borrowers_flagged)",
+              "nativeQueryRef": "good_borrowers_flagged",
+              "displayName": "Good borrowers flagged"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ref_capacity_table"
+                  }
+                },
+                "Property": "capacity_pct"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'More review = more defaulters caught, but precision falls'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'XGBoost · October · good borrowers flagged = friction cost'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

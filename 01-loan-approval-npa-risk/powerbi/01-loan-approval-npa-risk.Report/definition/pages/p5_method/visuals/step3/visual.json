@@ -1,0 +1,63 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "step3",
+  "position": {
+    "x": 960,
+    "y": 100,
+    "z": 4000,
+    "width": 450,
+    "height": 182,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "3 EDA",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#00FBFB",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Signals ranked by effect size with n ≥ 1,000 (p ≈ 0 at this size). Age, pincode, employee ID not used as drivers.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#F2F4F7"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

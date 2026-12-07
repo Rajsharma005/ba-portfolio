@@ -432,6 +432,87 @@ def build_pages():
     p3.extra["visualInteractions"] = [{"source": f"wi_capacity", "target": "line_net", "type": "NoFilter"}]
     pages.append(p3)
 
+    # Page 4 — HOW (model): appendix for analysts / interviewers
+    MC, CT = "ref_model_comparison", "ref_capacity_table"
+    p4 = Page("p4_model", "4 How (model)")
+    header(p4, "XGBoost top 20% mein random se 1.51× zyada defaulters pakadta hai",
+           "October 2018 out-of-time test · 98,364 loans · 23,130 defaulters · metric = PR-AUC (imbalanced target)")
+    nav(p4)
+    mdl = C(MC, "model")
+    p4.add("bar_prauc", 24, 100, 900, 430, chart(
+        "clusteredBarChart", {"Category": [proj(mdl, "Model")], "Y": [proj(SUM(MC, "pr_auc"), "PR-AUC")]},
+        objects={**highlight(mdl, "D. XGBoost (tuned)"), "labels": [{"properties": {"show": lit(True)}}]},
+        container=title("PR-AUC ladder: random 0.236 → rule 0.285 → logistic 0.324 → XGBoost 0.335",
+                        subtitle="Higher = better ranking of defaulters · base rate 23.5% in October"),
+        sort=sort_by(mdl, desc=False)))
+    p4.add("why_xgb", 942, 100, 954, 430, textbox([
+        ("Kyun XGBoost?", 15, CYAN, True),
+        ("Rule fixed before testing: pick XGBoost only if the bootstrap 95% CI of its PR-AUC gain over "
+         "logistic regression is above 0.", 12, TEXT, False),
+        ("Gain +0.0109 PR-AUC (95% CI 0.0079–0.0137) · recall@20% +0.68 pp (CI 0.29–1.12) → rule met.", 12, TEXT, False),
+        ("Logistic regression stays as the explainable challenger.", 12, TEXT, False),
+        ("Honest limits", 15, CYAN, True),
+        ("ROC-AUC 0.63 is modest: the model ranks risk, it does not predict who will default.", 12, TEXT, False),
+        ("October scores were under-predicted by 2.5–4 pp per decile (base-rate drift) → scores are used "
+         "for ranking only; ₹ impact comes from the backtest on actual outcomes.", 12, TEXT, False),
+        ("Train PR-AUC 0.384 vs October 0.335 → mild overfit, checked on a later month.", 12, TEXT, False)]))
+    p4.add("tbl_models", 24, 548, 1100, 508, chart(
+        "tableEx", {"Values": [proj(mdl, "Model"), proj(SUM(MC, "roc_auc"), "ROC-AUC"),
+                               proj(SUM(MC, "pr_auc"), "PR-AUC"), proj(SUM(MC, "recall_top20"), "Recall @20%"),
+                               proj(SUM(MC, "precision_top20"), "Precision @20%"), proj(SUM(MC, "lift_top20"), "Lift @20%"),
+                               proj(SUM(MC, "defaulters_caught"), "Defaulters caught")]},
+        objects={"total": [{"properties": {"totals": lit(False)}}]},
+        container=title("Same 19,673 loans reviewed (top 20%) — only the ranking changes"),
+        sort=sort_by(mdl, desc=False)))
+    p4.add("tbl_capacity", 1142, 548, 754, 508, chart(
+        "tableEx", {"Values": [proj(C(CT, "capacity_pct"), "Review %"), proj(SUM(CT, "flagged"), "Reviewed"),
+                               proj(SUM(CT, "defaulters_caught"), "Caught"), proj(SUM(CT, "recall_pct"), "Recall %"),
+                               proj(SUM(CT, "precision_pct"), "Precision %"),
+                               proj(SUM(CT, "good_borrowers_flagged"), "Good borrowers flagged")]},
+        objects={"total": [{"properties": {"totals": lit(False)}}]},
+        container=title("More review = more defaulters caught, but precision falls",
+                        subtitle="XGBoost · October · good borrowers flagged = friction cost"),
+        sort=sort_by(C(CT, "capacity_pct"), desc=False)))
+    pages.append(p4)
+
+    # Page 5 — METHOD: how the work was done
+    p5 = Page("p5_method", "5 Method")
+    header(p5, "Data se decision tak: 7 steps, har number code se",
+           "Notebooks 01–07 · every figure on this dashboard is re-computed from the data, nothing typed by hand")
+    nav(p5)
+    steps = [
+        ("1 Business", "First-EMI default (not NPA = 90+ DPD). KPI: defaulters caught per review."),
+        ("2 Data", "2,33,154 loans, Aug–Oct 2018. Bureau score 0 → 'No history' segment (50.16%). DOB 2-digit year fixed (19,866 rows; age 18.0–69.1)."),
+        ("3 EDA", "Signals ranked by effect size with n ≥ 1,000 (p ≈ 0 at this size). Age, pincode, employee ID not used as drivers."),
+        ("4 Model", "Train Aug–Sep, test October only (out-of-time). Random → rule → logistic → XGBoost; bootstrap CIs."),
+        ("5 ₹ translation", "October backtest on actual outcomes; 5 labelled assumptions with low/base/high; break-even prevent 12%."),
+        ("6 Dashboard", "Brief → What → Why → What next; scenario buttons; every value checked against expected_values.json."),
+        ("7 Publish", "Case study, PDF, website page, reel — headline ≈ ₹1.2 cr/month vs random, never the optimistic case."),
+    ]
+    for i, (h, t) in enumerate(steps):
+        p5.add(f"step{i+1}", 24 + (i % 4) * 468, 100 + (i // 4) * 200, 450, 182, textbox([
+            (h, 14, CYAN, True), (t, 11, TEXT, False)]))
+    p5.add("leakage", 1428, 300, 468, 182, textbox([
+        ("Leakage guard", 14, CYAN, True),
+        ("No binning, encoding, threshold or tuning fitted on October rows. ID encodings only inside training folds.",
+         11, TEXT, False)]))
+    AS = "ref_assumptions"
+    p5.add("tbl_assump", 24, 500, 900, 556, chart(
+        "tableEx", {"Values": [proj(C(AS, "lever"), "Lever"), proj(SUM(AS, "low"), "Low"),
+                               proj(SUM(AS, "base"), "Base"), proj(SUM(AS, "high"), "High")]},
+        objects={"total": [{"properties": {"totals": lit(False)}}]},
+        container=title("Assumptions behind every ₹ number",
+                        subtitle="Shares as fractions (0.25 = 25%) · review_cost in ₹ per file · no public India two-wheeler LGD found")))
+    p5.add("limits", 942, 500, 954, 556, textbox([
+        ("Limitations", 15, CYAN, True),
+        ("Amounts are assumed to be ₹; the dataset does not say.", 12, TEXT, False),
+        ("Exposure ≠ loss ≠ NPA: ₹284.79 cr is money lent to first-EMI defaulters, not money lost.", 12, TEXT, False),
+        ("Only 3 months (Aug–Oct 2018); November file has no target.", 12, TEXT, False),
+        ("LGD and the share of loss a review prevents are unknown → a controlled pilot decides the sign.", 12, TEXT, False),
+        ("Associations, not causes: a high-LTV loan is riskier on average, not because of LTV alone.", 12, TEXT, False),
+        ("Licence of the Kaggle data unclear → repo stays private until checked.", 12, TEXT, False)]))
+    pages.append(p5)
+
     # Drill-through — Branch detail (hidden)
     dt = Page(DT_PAGE, "Branch detail", type="Drillthrough", visibility="HiddenInViewMode",
               pageBinding={"name": "dt_state_binding", "type": "Drillthrough",

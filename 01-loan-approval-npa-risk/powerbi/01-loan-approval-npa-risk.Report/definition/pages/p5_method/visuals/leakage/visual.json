@@ -1,0 +1,63 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "leakage",
+  "position": {
+    "x": 1428,
+    "y": 300,
+    "z": 9000,
+    "width": 468,
+    "height": 182,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Leakage guard",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#00FBFB",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "No binning, encoding, threshold or tuning fitted on October rows. ID encodings only inside training folds.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#F2F4F7"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

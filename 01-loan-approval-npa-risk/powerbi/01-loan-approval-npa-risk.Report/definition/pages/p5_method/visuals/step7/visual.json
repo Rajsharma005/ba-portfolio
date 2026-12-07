@@ -1,0 +1,63 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "step7",
+  "position": {
+    "x": 960,
+    "y": 300,
+    "z": 8000,
+    "width": 450,
+    "height": 182,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "7 Publish",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#00FBFB",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Case study, PDF, website page, reel — headline ≈ ₹1.2 cr/month vs random, never the optimistic case.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#F2F4F7"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -118,7 +118,7 @@
             "titleText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bureau score: 0 = no history (cyan), 1 = has score'"
+                  "Value": "'0 = no bureau history · 1 = has score'"
                 }
               }
             }
