@@ -246,6 +246,16 @@ def scenario_slicer():
                   horizontal=True, sync="scenario")
 
 
+def kpi_legend(size=10):
+    """Colour index for KPI status — colour is never the only cue (icon + words)."""
+    return textbox([
+        ("KPI colour guide (benchmark ke hisaab se)", size + 1, TEXT, True),
+        ("▲ Cyan = benchmark se behtar", size, CYAN, False),
+        ("● Amber = limit ke andar — dhyan do", size, "#FFB000", False),
+        ("▼ Coral = benchmark se kharab — action lo", size, "#FF6B6B", False),
+        ("Grey = koi benchmark nahi / portfolio average", size, "#C8CDD3", False)])
+
+
 def textbox(lines):
     """lines = [(text, size, colour, bold)]"""
     paras = [{"textRuns": [{"value": t, "textStyle": {
@@ -296,7 +306,8 @@ def build_pages():
         ("LGD and the share of loss a review prevents are unknown. Pessimistic levers → −₹2.20 cr.", 11, TEXT, False),
         ("Ask", 13, CYAN, True),
         ("Approve the pilot with a control group; scale only if prevent ≥ 12%.", 11, TEXT, False)]))
-    p0.add("footnote", 24, 986, 1872, 60, textbox([
+    p0.add("legend", 1278, 976, 618, 92, kpi_legend(9))
+    p0.add("footnote", 24, 986, 1236, 60, textbox([
         ("First-EMI default, not NPA (90+ DPD). Exposure ≠ loss ≠ NPA. Model: XGBoost, out-of-time October 2018 "
          "(98,364 loans). Every number is computed from the data; levers are assumptions.", 10, MUTED, False)]))
     pages.append(p0)
@@ -341,6 +352,7 @@ def build_pages():
     for i, (col, t) in enumerate([("disbursal_month", "Month"), ("employment_type", "Employment type"),
                                   ("manufacturer_id", "Manufacturer")]):
         p1.add(f"slc{i+1}", 1522, 100 + i * 130, 374, 112, slicer(C(FL, col), t))
+    p1.add("legend", 1522, 668, 374, 130, kpi_legend(10))
     p1.add("note", 1522, 500, 374, 150, textbox([
         ("Exposure ≠ loss ≠ NPA", 12, CYAN, True),
         ("Target = first-EMI default. Amounts are assumed to be ₹. Segments with n < 1,000 are flagged.",
@@ -426,7 +438,8 @@ def build_pages():
                                proj(M("Band Default Rate"), "Default rate")]},
         container=title("Red = top 5%, Amber = next 15% (October)"),
         sort=sort_by(M("Band Default Rate"))))
-    p3.add("band_actions", 900, 694, 300, 362, textbox([
+    p3.add("legend", 900, 906, 300, 150, kpi_legend(9))
+    p3.add("band_actions", 900, 694, 300, 200, textbox([
         ("Action per band", 13, CYAN, True),
         ("Red → manual review before disbursal", 11, TEXT, False),
         ("Amber → document + reference check", 11, TEXT, False),
