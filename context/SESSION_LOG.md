@@ -51,3 +51,10 @@ Append-only. One entry per session: date | project/day | done | decisions + reas
 - **Verified numbers:** none new.
 - **Open questions:** .pbix not yet saved inside `01-loan-approval-npa-risk/powerbi/` (PBIDesktop running). dim_ltv_band / dim_bureau_band exist only if model_setup.tmdl was applied.
 - **Next step:** restart Claude Code → MCP tools load → clean relationships + DAX validation vs expected_values.json (pass/fail table).
+
+## 2026-12-07 | Project 01 (L&T) | Power BI model validated via MCP
+- **Done:** EULA accepted by Raj; connected Power BI Modeling MCP to `01-loan-approval-npa-risk.pbix` (Desktop, port 50890). Deleted 2 auto-detected ref relationships (ref_model_comparison→ref_capacity_table on `flagged`; ref_sensitivity↔ref_assumptions on `lever`). Created missing `rel_oct_scores_loans` (fact_oct_scores↔fact_loans on uniqueid, 1:1, both). Kept rel_ltv_band, rel_bureau_band (+ system auto date table on disbursal_month). `_Measures` has 24 measures in folders 01–05 with format strings; 6 what-if tables present.
+- **Validation (DAX vs expected_values.json, defaults Capacity 20 / LGD 25 / Prevent 30 / Margin 8 / LostGood 10 / ReviewCost 300): 19/19 PASS.** Loans 233,154; default 21.71%; exposure 284.79 cr; Aug/Sep/Oct 21.57/19.19/23.51%; No history 23.13%; LTV ≤60 13.90% / 85–90 26.00%; Oct 98,364; flagged 19,673; caught 6,981; recall 30.18%; net 2.00 cr; random 0.76 cr; over random +1.24 cr (DAX expected-value benchmark; notebook seeded draw gives +1.22); bands 4,918/14,755/78,691 at 42.62/33.11/20.52%.
+- **Decisions + reasons:** headline stays "+₹1.22 cr vs random" (notebook number); the DAX card shows +1.24 because random is expected value, not one seeded draw — note this on the dashboard tooltip. LTV 90–95 band n = 883 (< 1,000) → Small Segment Flag.
+- **Open questions:** Raj must Ctrl+S in Power BI to persist MCP changes. Turn off Auto date/time + Autodetect relationships in Options.
+- **Next step:** visuals for Page 1–3 per DASHBOARD_SPEC.md (manual in Desktop, or PBIP/PBIR automation), then Day 7 (Excel, PDF, INTERVIEW_PREP, power calc).
