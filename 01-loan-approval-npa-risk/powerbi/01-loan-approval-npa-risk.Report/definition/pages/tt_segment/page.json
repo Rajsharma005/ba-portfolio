@@ -5,11 +5,10 @@
   "displayOption": "ActualSize",
   "height": 240,
   "width": 320,
+  "type": "Tooltip",
+  "visibility": "HiddenInViewMode",
   "pageBinding": {
     "name": "tt_binding",
-    "type": "Tooltip",
-    "parameters": []
-  },
-  "visibility": "HiddenInViewMode",
-  "type": "Tooltip"
+    "type": "Tooltip"
+  }
 }

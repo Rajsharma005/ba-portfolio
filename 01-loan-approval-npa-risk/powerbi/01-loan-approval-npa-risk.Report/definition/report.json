@@ -68,6 +68,41 @@
           "name": "BA_Portfolio_Dark_Cyan.json",
           "path": "BA_Portfolio_Dark_Cyan.json",
           "type": "CustomTheme"
+        },
+        {
+          "name": "bg_p0_brief.png",
+          "path": "bg_p0_brief.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg_4c15316af8adde930d52.png",
+          "path": "bg_4c15316af8adde930d52.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg_p2_why.png",
+          "path": "bg_p2_why.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg_p3_whatnext.png",
+          "path": "bg_p3_whatnext.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg_p4_model.png",
+          "path": "bg_p4_model.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg_p5_method.png",
+          "path": "bg_p5_method.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg_dt_branch.png",
+          "path": "bg_dt_branch.png",
+          "type": "Image"
         }
       ]
     }

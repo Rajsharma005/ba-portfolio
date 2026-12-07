@@ -1,0 +1,122 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "legend",
+  "position": {
+    "x": 1278,
+    "y": 976,
+    "z": 12000,
+    "width": 618,
+    "height": 92,
+    "tabOrder": 12000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "KPI colour guide (benchmark ke hisaab se)",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#F2F4F7",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "▲ Cyan = benchmark se behtar",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#00FBFB"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "● Amber = limit ke andar — dhyan do",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#FFB000"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "▼ Coral = benchmark se kharab — action lo",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#FF6B6B"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Grey = koi benchmark nahi / portfolio average",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#C8CDD3"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

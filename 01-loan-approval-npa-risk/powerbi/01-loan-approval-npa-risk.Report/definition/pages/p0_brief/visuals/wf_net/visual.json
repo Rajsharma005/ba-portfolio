@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "wf_net",
   "position": {
     "x": 24,
     "y": 268,
     "z": 5000,
-    "height": 700,
     "width": 1236,
+    "height": 700,
     "tabOrder": 5000
   },
   "visual": {
@@ -27,8 +27,7 @@
                 }
               },
               "queryRef": "WF_Step.Step",
-              "nativeQueryRef": "Step",
-              "active": true
+              "nativeQueryRef": "Step"
             }
           ]
         },
@@ -53,6 +52,7 @@
         }
       }
     },
+    "drillFilterOtherVisuals": true,
     "objects": {
       "sentimentColors": [
         {
@@ -147,8 +147,46 @@
             }
           }
         }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

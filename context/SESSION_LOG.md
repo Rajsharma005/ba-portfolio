@@ -94,3 +94,9 @@ Append-only. One entry per session: date | project/day | done | decisions + reas
 - **Decisions + reasons:** colour only where a benchmark exists (Loans/Disbursed/Exposure stay neutral); cyan/amber/coral + icon instead of red/green (colour-blind safe, on-brand). Thresholds ±2 pp, 1.3×, ±₹0.25 cr are Raj-approved choices → must be listed on Page 5 / PDF as assumptions.
 - **Verified:** Base net 2.00 good; Pessimistic −2.20 bad (over random +0.39 good); Optimistic 8.18 good; recall lift 1.51× good.
 - **Open:** screenshots of Pages 0/3/4/5 with colours not taken (Raj was using the PC). Constructive note to Raj: dashboard is now FROZEN — next is Day 7.
+
+## 2026-12-07 | Project 01 (L&T) | Design sprint step 1 — designed background + legend
+- **Decision (Raj):** chase design perfection on Project 1 even if plan slips; agreed a 5-item Definition of Done + 1-day timebox (background · Card(new) with vs-benchmark label · SVG icons/sparkline · less text · final QA + mobile). Becomes the template for all 25 projects.
+- **Done:** build_report.py draws a 1920x1080 glass-panel background per page from the visuals' own coordinates (PIL; cyan glow, 24 px dot grid, header rule, rounded panels + shadow), registers bg_<page>.png as RegisteredResources images, sets page background (schema-verified: background.image + ResourcePackageItem), makes visuals transparent. KPI colour legend on pages 0/1/3. 87 files, 0 schema errors; verified in Desktop (Pages 0 and 3 render correctly).
+- **Reference:** Raj shared a screenshot of Bas Dohmen's video list (Downloads PDF) — titles used only as a checklist, contents not watched.
+- **Open (next sprint steps):** scenario buttons still white (off-brand); slider knob drawn at left until touched; Card(new) + reference label; SVG sparkline; trim text; screenshots → report/figures.

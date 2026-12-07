@@ -270,6 +270,64 @@ def header(page, big_idea, sub):
     page.add("hdr", 24, 12, 1250, 78, textbox([(big_idea, 22, TEXT, True), (sub, 11, MUTED, False)]))
 
 
+# ---------- designed background (Sprint step 1) ----------
+# Each story page gets a 1920x1080 PNG drawn from the SAME coordinates as its visuals, so panels and
+# visuals can never drift apart. Visuals are then made transparent and sit on the glass panels.
+NO_PANEL = {"hdr", "nav", "footnote"}
+
+
+def draw_background(page, path):
+    from PIL import Image, ImageDraw, ImageFilter
+    k = 2  # supersample for smooth corners
+    W, H = page.w * k, page.h * k
+    base = Image.new("RGBA", (W, H), (10, 10, 10, 255))
+    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    g = ImageDraw.Draw(glow)
+    g.ellipse([-500 * k, -700 * k, 900 * k, 500 * k], fill=(0, 251, 251, 22))
+    g.ellipse([1400 * k, 700 * k, 2500 * k, 1600 * k], fill=(0, 251, 251, 10))
+    glow = glow.filter(ImageFilter.GaussianBlur(160 * k))
+    base = Image.alpha_composite(base, glow)
+    d = ImageDraw.Draw(base)
+    for x in range(24, page.w, 48):            # faint dot grid (24 px rhythm)
+        for y in range(108, page.h, 48):
+            d.ellipse([x * k - 1, y * k - 1, x * k + 1, y * k + 1], fill=(255, 255, 255, 10))
+    d.line([24 * k, 96 * k, (page.w - 24) * k, 96 * k], fill=(0, 251, 251, 70), width=k)  # header rule
+    panels = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    pd = ImageDraw.Draw(panels)
+    for v in page.visuals:
+        if v["name"] in NO_PANEL:
+            continue
+        q = v["position"]
+        x0, y0, x1, y1 = q["x"] * k, q["y"] * k, (q["x"] + q["width"]) * k, (q["y"] + q["height"]) * k
+        r = 14 * k
+        pd.rounded_rectangle([x0, y0, x1, y1], r, fill=(20, 23, 28, 235), outline=(255, 255, 255, 22), width=k)
+        pd.line([x0 + r, y0 + k, x1 - r, y0 + k], fill=(255, 255, 255, 30), width=k)  # glass top highlight
+        if v["visual"].get("visualType") == "card":
+            pd.line([x0 + r, y1 - k, x1 - r, y1 - k], fill=(0, 251, 251, 60), width=k)  # KPI underline
+    shadow = panels.filter(ImageFilter.GaussianBlur(10 * k))
+    sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    sh.paste((0, 0, 0, 140), mask=shadow.split()[3])
+    base = Image.alpha_composite(base, sh)
+    base = Image.alpha_composite(base, panels)
+    base.resize((page.w, page.h), Image.LANCZOS).convert("RGB").save(path, optimize=True)
+
+
+def transparent_visual(v):
+    vco = v["visual"].setdefault("visualContainerObjects", {})
+    vco["background"] = [{"properties": {"show": lit(False)}}]
+    vco["border"] = [{"properties": {"show": lit(False)}}]
+    vco["dropShadow"] = [{"properties": {"show": lit(False)}}]
+
+
+def bg_object(item):
+    return {"background": [{"properties": {
+        "image": {"image": {"name": lit(item),
+                            "url": {"expr": {"ResourcePackageItem": {"PackageName": "RegisteredResources",
+                                                                     "PackageType": 1, "ItemName": item}}},
+                            "scaling": lit("Fit")}},
+        "transparency": {"expr": {"Literal": {"Value": "0D"}}}}}]}
+
+
 # ---------- pages ----------
 def build_pages():
     FL, OS = "fact_loans", "fact_oct_scores"
@@ -572,6 +630,17 @@ def write(out: Path):
     pages = build_pages()
     pdir = out / "definition" / "pages"
     files = {}
+    rr_out = out / "StaticResources" / "RegisteredResources"
+    rr_out.mkdir(parents=True, exist_ok=True)
+    images = []
+    for p in pages:
+        if p.name != TT_PAGE:
+            item = f"bg_{p.name}.png"
+            draw_background(p, rr_out / item)
+            images.append(item)
+            p.extra["objects"] = bg_object(item)
+            for v in p.visuals:
+                transparent_visual(v)
     for p in pages:
         pj = p.page_json()
         if getattr(p, "extra_display", None):
@@ -589,7 +658,8 @@ def write(out: Path):
                                                 "type": "RegisteredResources"}
     report["resourcePackages"] = [r for r in report["resourcePackages"] if r["name"] != "RegisteredResources"]
     report["resourcePackages"].append({"name": "RegisteredResources", "type": "RegisteredResources",
-                                       "items": [{"name": THEME_FILE, "path": THEME_FILE, "type": "CustomTheme"}]})
+                                       "items": [{"name": THEME_FILE, "path": THEME_FILE, "type": "CustomTheme"}]
+                                                + [{"name": i, "path": i, "type": "Image"} for i in images]})
     files[out / "definition" / "report.json"] = report
     for path, obj in files.items():
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -615,7 +685,8 @@ def install(out: Path):
     shutil.copyfile(out / "definition" / "report.json", REPORT / "definition" / "report.json")
     rr = REPORT / "StaticResources" / "RegisteredResources"
     rr.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(out / "StaticResources" / "RegisteredResources" / THEME_FILE, rr / THEME_FILE)
+    for f in (out / "StaticResources" / "RegisteredResources").iterdir():
+        shutil.copyfile(f, rr / f.name)
     print(f"installed into {REPORT}")
 
 
