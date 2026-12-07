@@ -1,6 +1,15 @@
 {
   "name": "BA Portfolio — Dark Cyan",
-  "dataColors": ["#00FBFB", "#8A94A6", "#5C6673", "#C6CCD6", "#3A4250", "#00B3B3", "#E8ECF2", "#2A2F38"],
+  "dataColors": [
+    "#00FBFB",
+    "#8A94A6",
+    "#5C6673",
+    "#C6CCD6",
+    "#3A4250",
+    "#00B3B3",
+    "#E8ECF2",
+    "#2A2F38"
+  ],
   "background": "#0A0A0A",
   "foreground": "#F2F4F7",
   "tableAccent": "#00FBFB",
@@ -11,27 +20,123 @@
   "center": "#5C6673",
   "minimum": "#2A2F38",
   "textClasses": {
-    "title": { "fontFace": "Segoe UI Semibold", "fontSize": 14, "color": "#F2F4F7" },
-    "header": { "fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#F2F4F7" },
-    "label": { "fontFace": "Segoe UI", "fontSize": 10, "color": "#8A94A6" },
-    "callout": { "fontFace": "Segoe UI Bold", "fontSize": 28, "color": "#00FBFB" }
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 14,
+      "color": "#F2F4F7"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#F2F4F7"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#8A94A6"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Bold",
+      "fontSize": 28,
+      "color": "#00FBFB"
+    }
   },
   "visualStyles": {
     "*": {
       "*": {
-        "background": [{ "show": true, "color": { "solid": { "color": "#121417" } }, "transparency": 0 }],
-        "border": [{ "show": false }],
-        "outspace": [{ "color": { "solid": { "color": "#0A0A0A" } } }],
-        "title": [{ "show": true, "fontColor": { "solid": { "color": "#F2F4F7" } }, "fontSize": 13 }],
-        "categoryAxis": [{ "gridlineShow": false, "labelColor": { "solid": { "color": "#8A94A6" } } }],
-        "valueAxis": [{ "gridlineShow": true, "gridlineColor": { "solid": { "color": "#22262D" } }, "labelColor": { "solid": { "color": "#8A94A6" } } }],
-        "legend": [{ "labelColor": { "solid": { "color": "#C6CCD6" } } }]
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#121417"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#0A0A0A"
+              }
+            }
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#F2F4F7"
+              }
+            },
+            "fontSize": 13
+          }
+        ],
+        "categoryAxis": [
+          {
+            "gridlineShow": false,
+            "labelColor": {
+              "solid": {
+                "color": "#8A94A6"
+              }
+            }
+          }
+        ],
+        "valueAxis": [
+          {
+            "gridlineShow": false,
+            "gridlineColor": {
+              "solid": {
+                "color": "#22262D"
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": "#8A94A6"
+              }
+            }
+          }
+        ],
+        "legend": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#C6CCD6"
+              }
+            }
+          }
+        ]
       }
     },
     "page": {
       "*": {
-        "background": [{ "color": { "solid": { "color": "#0A0A0A" } }, "transparency": 0 }],
-        "outspace": [{ "color": { "solid": { "color": "#0A0A0A" } } }]
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#0A0A0A"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#0A0A0A"
+              }
+            }
+          }
+        ]
       }
     }
   }

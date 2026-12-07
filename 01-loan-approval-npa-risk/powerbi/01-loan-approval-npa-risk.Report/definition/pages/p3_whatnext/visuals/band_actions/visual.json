@@ -3,11 +3,11 @@
   "name": "band_actions",
   "position": {
     "x": 900,
-    "y": 686,
-    "z": 14000,
+    "y": 694,
+    "z": 16000,
     "width": 300,
-    "height": 370,
-    "tabOrder": 14000
+    "height": 362,
+    "tabOrder": 16000
   },
   "visual": {
     "visualType": "textbox",

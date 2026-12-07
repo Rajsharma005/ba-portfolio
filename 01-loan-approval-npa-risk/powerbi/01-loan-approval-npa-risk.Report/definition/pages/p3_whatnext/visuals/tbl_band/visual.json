@@ -3,11 +3,11 @@
   "name": "tbl_band",
   "position": {
     "x": 342,
-    "y": 686,
-    "z": 13000,
+    "y": 694,
+    "z": 15000,
     "width": 540,
-    "height": 370,
-    "tabOrder": 13000
+    "height": 362,
+    "tabOrder": 15000
   },
   "visual": {
     "visualType": "tableEx",

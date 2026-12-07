@@ -4,10 +4,10 @@
   "position": {
     "x": 24,
     "y": 416,
-    "z": 3000,
+    "z": 5000,
     "width": 300,
     "height": 146,
-    "tabOrder": 3000
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "slicer",
@@ -123,7 +123,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Loss prevented by review % — ASSUMPTION'"
+                  "Value": "'Loss prevented % — ASSUMPTION (Custom)'"
                 }
               }
             }

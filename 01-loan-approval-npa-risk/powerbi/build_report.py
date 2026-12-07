@@ -187,17 +187,41 @@ def card(measure, ttl, subtitle=None, font=None, wrap=False):
 LINEAR = {"lineStyles": [{"properties": {"lineChartType": lit("linear")}}]}
 
 
-def slicer(field, ttl, mode="Dropdown", default=None):
+def slicer(field, ttl, mode="Dropdown", default=None, horizontal=False, sync=None):
     objects = {"data": [{"properties": {"mode": lit(mode)}}],
                "header": [{"properties": {"show": lit(False)}}]}
+    if horizontal:
+        objects["general"] = [{"properties": {"orientation": {"expr": {"Literal": {"Value": "1D"}}}}}]
+        objects["selection"] = [{"properties": {"singleSelect": lit(True), "selectAllCheckboxEnabled": lit(False)}}]
     if default is not None:
         ent, col = field["Column"]["Expression"]["SourceRef"]["Entity"], field["Column"]["Property"]
-        objects["general"] = [{"properties": {"filter": {"filter": {
+        gen = [{"properties": {"filter": {"filter": {
             "Version": 2, "From": [{"Name": "s", "Entity": ent, "Type": 0}],
             "Where": [{"Condition": {"In": {
                 "Expressions": [{"Column": {"Expression": {"SourceRef": {"Source": "s"}}, "Property": col}}],
-                "Values": [[{"Literal": {"Value": f"{default}L"}}]]}}}]}}}}]
-    return chart("slicer", {"Values": [proj(field)]}, objects=objects, container=title(ttl))
+                "Values": [[lit(default)["expr"]]]}}}]}}}}]
+        if not horizontal:
+            objects["general"] = gen
+        else:
+            objects["general"][0]["properties"]["filter"] = {"filter": {
+                "Version": 2, "From": [{"Name": "s", "Entity": ent, "Type": 0}],
+                "Where": [{"Condition": {"In": {
+                    "Expressions": [{"Column": {"Expression": {"SourceRef": {"Source": "s"}}, "Property": col}}],
+                    "Values": [[lit(default)["expr"]]]}}}]}}
+    v = chart("slicer", {"Values": [proj(field)]}, objects=objects, container=title(ttl))
+    if sync:
+        v["syncGroup"] = {"groupName": sync, "fieldChanges": True, "filterChanges": True}
+    return v
+
+
+def nav(page):
+    """Page navigator (Brief → What → Why → What next) top-right on every story page."""
+    page.add("nav", 1290, 14, 606, 64, {"visualType": "pageNavigator", "drillFilterOtherVisuals": True})
+
+
+def scenario_slicer():
+    return slicer(C("Scenario", "Scenario"), "Scenario (one click)", mode="Basic", default="Base",
+                  horizontal=True, sync="scenario")
 
 
 def textbox(lines):
@@ -211,7 +235,7 @@ def textbox(lines):
 
 
 def header(page, big_idea, sub):
-    page.add("hdr", 24, 12, 1480, 78, textbox([(big_idea, 22, TEXT, True), (sub, 11, MUTED, False)]))
+    page.add("hdr", 24, 12, 1250, 78, textbox([(big_idea, 22, TEXT, True), (sub, 11, MUTED, False)]))
 
 
 # ---------- pages ----------
@@ -219,22 +243,65 @@ def build_pages():
     FL, OS = "fact_loans", "fact_oct_scores"
     pages = []
 
+    # Page 0 — EXECUTIVE BRIEF (the one page a CEO must see)
+    p0 = Page("p0_brief", "0 Brief")
+    header(p0, "Top 20% review karo: model random se ≈ ₹1.2 cr/month zyada bachata hai",
+           "…lekin tabhi jab review ≥ 12% loss roke · L&T vehicle loans · October 2018 backtest · ₹ assumed")
+    nav(p0)
+    for i, (m, t, sub) in enumerate([
+        ("Default Rate", "First-EMI default (all loans)", "har 5 mein se ~1 borrower"),
+        ("Exposure to Defaulters (₹ cr)", "Exposure to defaulters", "exposure — not loss, not NPA"),
+        ("Recall at Capacity", "Defaulters caught by reviewing 20%", "random review would catch ~20%"),
+    ]):
+        p0.add(f"hero{i+1}", 24 + i * 418, 100, 400, 150, card(m, t, sub))
+    p0.add("wf_net", 24, 268, 1236, 560, chart(
+        "waterfallChart", {"Category": [proj(C("WF_Step", "Step"))], "Y": [proj(M("WF Value (₹ cr)"), "₹ cr")]},
+        objects={"sentimentColors": [{"properties": {"increaseFill": color(MUTED), "decreaseFill": color(GREY),
+                                                     "totalFill": color(CYAN)}}],
+                 "labels": [{"properties": {"show": lit(True)}}]},
+        container=title("Net value at 20% review = loss avoided − good margin lost − review cost",
+                        subtitle="Per month · live with the scenario buttons · ₹ assumed")))
+    p0.add("scenario", 1278, 100, 618, 110, scenario_slicer())
+    p0.add("assumptions", 1278, 228, 618, 112, card("Active Assumptions", "Applied right now", font=11, wrap=True))
+    p0.add("kpi_net", 1278, 358, 300, 130, card("Net Value (₹ cr)", "Net value @20%"))
+    p0.add("kpi_over", 1596, 358, 300, 130, card("Model Value over Random (₹ cr)", "Model vs random",
+                                                  "expected-value benchmark"))
+    p0.add("decision", 1278, 506, 618, 322, textbox([
+        ("Recommendation", 13, CYAN, True),
+        ("2–3 month controlled pilot: review the Red + Amber bands (top 20%) before disbursal.", 11, TEXT, False),
+        ("Risk", 13, CYAN, True),
+        ("LGD and the share of loss a review prevents are unknown. Pessimistic levers → −₹2.20 cr.", 11, TEXT, False),
+        ("Ask", 13, CYAN, True),
+        ("Approve the pilot with a control group; scale only if prevent ≥ 12%.", 11, TEXT, False)]))
+    p0.add("footnote", 24, 846, 1872, 60, textbox([
+        ("First-EMI default, not NPA (90+ DPD). Exposure ≠ loss ≠ NPA. Model: XGBoost, out-of-time October 2018 "
+         "(98,364 loans). Every number is computed from the data; levers are assumptions.", 10, MUTED, False)]))
+    pages.append(p0)
+
     # Page 1 — WHAT (reuses the empty page Desktop created, so nothing is deleted)
     p1 = Page("4c15316af8adde930d52", "1 What")
     header(p1, "Har 5 mein se 1 borrower pehli EMI miss karta hai",
            "L&T vehicle loans · Aug–Oct 2018 · first-EMI default (not NPA) · amounts assumed ₹")
+    nav(p1)
     for i, (m, t, sub) in enumerate([
         ("Loans", "Loans", None),
         ("Default Rate", "First-EMI default rate", None),
-        ("Disbursed (₹ cr)", "Disbursed (₹ cr)", None),
-        ("Exposure to Defaulters (₹ cr)", "Exposure to defaulters (₹ cr)", "exposure, not loss · ₹ assumed"),
+        ("Disbursed (₹ cr)", "Disbursed", "₹ assumed"),
+        ("Exposure to Defaulters (₹ cr)", "Exposure to defaulters", "exposure, not loss · ₹ assumed"),
     ]):
         p1.add(f"kpi{i+1}", 24 + i * 372, 100, 354, 140, card(m, t, sub))
+    month = C(FL, "disbursal_month")
     p1.add("line_month", 24, 258, 724, 390, chart(
-        "lineChart", {"Category": [proj(C(FL, "disbursal_month"))], "Y": [proj(M("Default Rate"))]},
-        objects={"dataPoint": [{"properties": {"fill": color(CYAN)}}],
-                 "labels": [{"properties": {"show": lit(True)}}], **LINEAR},
-        container={**title("Default Aug 21.57% → Sep 19.19% → Oct 23.51%"), **tooltip_page()}))
+        "clusteredColumnChart", {"Category": [proj(month, "Month")], "Y": [proj(M("Default Rate"))]},
+        objects={"dataPoint": [
+                     {"properties": {"fill": color(GREY)}},
+                     {"properties": {"fill": color(CYAN)}, "selector": {"data": [{"scopeId": {"Comparison": {
+                         "ComparisonKind": 0, "Left": month,
+                         "Right": {"Literal": {"Value": "datetime'2018-10-01T00:00:00'"}}}}}]}}],
+                 "labels": [{"properties": {"show": lit(True)}}]},
+        container={**title("Default Aug 21.57% → Sep 19.19% → Oct 23.51%",
+                           subtitle="October (the out-of-time test month) is the highest"), **tooltip_page()},
+        sort=sort_by(month, desc=False)))
     bureau = C("dim_bureau_band", "bureau_band")
     p1.add("bar_bureau", 766, 258, 738, 390, chart(
         "clusteredBarChart", {"Category": [proj(bureau)], "Y": [proj(M("Default Rate"))]},
@@ -261,6 +328,7 @@ def build_pages():
     p2 = Page("p2_why", "2 Why")
     header(p2, "Koi ek magic signal nahi — LTV, bureau, enquiries",
            "Effect sizes on all 2,33,154 loans · association, not causation")
+    nav(p2)
     ltv = C("dim_ltv_band", "ltv_band")
     p2.add("line_ltv", 24, 100, 927, 470, chart(
         "lineChart", {"Category": [proj(ltv)], "Y": [proj(M("Default Rate"))],
@@ -301,21 +369,23 @@ def build_pages():
 
     # Page 3 — WHAT NEXT
     p3 = Page("p3_whatnext", "3 What next")
-    header(p3, "Top 20% review: XGBoost random se +₹1.22 cr/month behtar (base, ₹ assumed)",
+    header(p3, "Top 20% review: XGBoost random se ≈ ₹1.2 cr/month behtar (base, ₹ assumed)",
            "Review tabhi faayda deta hai jab prevent ≥ 12% · October 2018 backtest on actual outcomes")
-    levers = [("Capacity", "Review capacity (% of loans)", 20), ("LGD", "LGD % — ASSUMPTION", 25),
-              ("Prevent", "Loss prevented by review % — ASSUMPTION", 30),
-              ("Margin", "Margin on good loan % — ASSUMPTION", 8),
-              ("LostGood", "Good borrowers lost % — ASSUMPTION", 10),
-              ("ReviewCost", "Cost per review ₹ — ASSUMPTION", 300)]
+    nav(p3)
+    p3.add("scenario", 342, 100, 1554, 76, scenario_slicer())
+    levers = [("Capacity", "Review capacity (% of loans)", 20), ("LGD", "LGD % — ASSUMPTION (Custom)", 25),
+              ("Prevent", "Loss prevented % — ASSUMPTION (Custom)", 30),
+              ("Margin", "Margin on good loan % — ASSUMPTION (Custom)", 8),
+              ("LostGood", "Good borrowers lost % — ASSUMPTION (Custom)", 10),
+              ("ReviewCost", "Cost per review ₹ — ASSUMPTION (Custom)", 300)]
     for i, (t, label, base) in enumerate(levers):
         p3.add(f"wi_{t.lower()}", 24, 100 + i * 158, 300, 146, slicer(C(t, t), label, mode="Single", default=base))
     for i, (m, t) in enumerate([("Flagged Loans", "Loans reviewed"), ("Defaulters Caught", "Defaulters caught"),
-                                ("Recall at Capacity", "Recall"), ("Net Value (₹ cr)", "Net value (₹ cr)"),
-                                ("Model Value over Random (₹ cr)", "Model vs random (₹ cr)")]):
-        sub = "random = expected value (notebook draw: +1.22)" if m.startswith("Model Value") else None
-        p3.add(f"kpi{i+1}", 342 + i * 313, 100, 299, 130, card(m, t, subtitle=sub))
-    p3.add("line_net", 342, 248, 1554, 420, chart(
+                                ("Recall at Capacity", "Recall"), ("Net Value (₹ cr)", "Net value (₹ assumed)"),
+                                ("Model Value over Random (₹ cr)", "Model vs random")]):
+        sub = "random = expected value; notebook draw gave +1.22" if m.startswith("Model Value") else None
+        p3.add(f"kpi{i+1}", 342 + i * 313, 192, 299, 120, card(m, t, subtitle=sub))
+    p3.add("line_net", 342, 328, 1554, 350, chart(
         "lineChart", {"Category": [proj(C("Capacity", "Capacity"), "Review capacity %")],
                       "Y": [proj(M("Net Value (₹ cr)"), "Model (XGBoost)"),
                             proj(M("Net Value Random (₹ cr)"), "Random review")]},
@@ -328,19 +398,19 @@ def build_pages():
         container=title(measure="Title Page3",
                         subtitle="Curve shape is assumption-driven — use it to compare, not to pick a peak")))
     band = C(OS, "band")
-    p3.add("tbl_band", 342, 686, 540, 370, chart(
+    p3.add("tbl_band", 342, 694, 540, 362, chart(
         "tableEx", {"Values": [proj(band, "Risk band"), proj(COUNT(OS, "uniqueid"), "Loans"),
                                proj(M("Band Default Rate"), "Default rate")]},
         container=title("Red = top 5%, Amber = next 15% (October)"),
         sort=sort_by(M("Band Default Rate"))))
-    p3.add("band_actions", 900, 686, 300, 370, textbox([
+    p3.add("band_actions", 900, 694, 300, 362, textbox([
         ("Action per band", 13, CYAN, True),
         ("Red → manual review before disbursal", 11, TEXT, False),
         ("Amber → document + reference check", 11, TEXT, False),
         ("Green → standard process", 11, TEXT, False),
         ("Pilot 2–3 months before scaling (LGD + prevent decide the sign)", 10, MUTED, False)]))
     SEN = "ref_sensitivity"
-    p3.add("tbl_sens", 1218, 686, 678, 370, chart(
+    p3.add("tbl_sens", 1218, 694, 678, 362, chart(
         "tableEx", {"Values": [proj(C(SEN, "lever"), "Lever"), proj(SUM(SEN, "net_cr_low"), "Net ₹ cr (low)"),
                                proj(SUM(SEN, "net_cr_high"), "Net ₹ cr (high)"),
                                proj(SUM(SEN, "swing_cr"), "Swing ₹ cr")]},

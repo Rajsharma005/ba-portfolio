@@ -48,3 +48,30 @@ Verdict: work quality is senior-level (OOT split, bootstrap CIs, honest "assumpt
 - First tasks via MCP: (1) list relationships, delete every auto-detected relationship involving ref_* tables; keep only fact_oct_scores↔fact_loans (1:1, both) + fact_loans→dim_ltv_band + fact_loans→dim_bureau_band. (2) Run DAX queries to validate expected_values.json (Loans 233154, Default Rate 21.71%, Exposure 284.79, Flagged 19673, Net 2.00 at defaults) and report pass/fail.
 - MCP edits the semantic model only — not visuals. Visual automation later via PBIP/PBIR files.
 - Future projects: Raj turns off File → Options → Current file → Data Load → "Autodetect new relationships" (and in Global options).
+
+## 2026-12-07 15:10 — Dashboard review (chat Claude) + CEO-level redesign brief
+Raj's goal: CEO-grade, creative, story-led, interactive. Current PBIP report (5 pages) is a strong base. Fix bugs FIRST, then redesign.
+
+### A. Bugs (must fix — a CEO will spot these)
+1. **Page 3 sliders all show 0.** Set each what-if slicer's default selection to the base value (Capacity 20, LGD 25, Prevent 30, Margin 8, LostGood 10, ReviewCost 300). Cards currently show base only because SELECTEDVALUE falls back.
+2. **Page 3 net-value curve is empty.** The Capacity slicer filters 'Capacity' to one value. Edit interactions: Capacity slicer → curve = None (other 5 sliders still filter it). Add a vertical reference marker at the selected capacity if possible.
+3. **Title vs card mismatch on Page 3:** title says "+₹1.22 cr", card shows 1.24 (DAX random = expected value 0.76; notebook single draw 0.78). Use ONE number everywhere: make the title dynamic from [Model Value over Random (₹ cr)] (or state "≈ ₹1.2 cr"). Update impact.md/README note explaining 1.22 vs 1.24.
+4. **Number display:** cards show "233K", "1.27K", "20K". Set display units = None; report locale English (India) so 2,33,154 / 19,673; Disbursed as "₹1,267 cr" (format string). Every ₹ card label says "₹ cr (assumed)".
+5. **Page 1 trend:** 3 monthly points drawn as a smoothed curve with a truncated y-axis (19–24%) → visually exaggerates and invents shape. Use columns (or straight line with markers), y-axis from 0, label each point.
+6. **Page 2 LTV chart legend "0 / 1"** → rename to "Has bureau score" / "No bureau history"; straight lines, not smoothed.
+7. **Tooltip page:** text truncated ("21.71% defau…") and "Sample size (Blank)". Split into separate measures/cards (Default rate, n, pp vs overall); fix the n measure.
+8. Bookmarks Base / Pessimistic / Optimistic from the spec are not visible on Page 3 — add as buttons.
+
+### B. CEO redesign (story first, then detail)
+1. **New Page 0 — "Executive Brief" (the only page a CEO must see):**
+   - Headline (Big Idea, one sentence): "Top 20% ko review karo — model random se ~₹1.2 cr/month zyada bachata hai, lekin tabhi jab review ≥12% loss rokta ho."
+   - 3 hero numbers: 21.71% first-EMI default · ₹284.79 cr exposure to defaulters (not loss) · 30.18% defaulters caught by reviewing 20%.
+   - **₹ waterfall** for the 20% scenario: Loss avoided → − Good margin lost → − Review cost → = Net value (live with sliders).
+   - Decision box: Recommendation (2–3 month controlled pilot), Risk (LGD/prevent unknown), Ask (approve pilot on Red+Amber).
+   - Scenario toggle buttons (Base / Pessimistic / Optimistic) right on this page.
+2. **Narrative navigation:** top nav buttons on every page: Brief → What → Why → What next; each page title = insight sentence (keep current Hinglish style), subtitle = "so what".
+3. **Hero highlight discipline (Knaflic):** one cyan element per visual; everything else grey; remove gridlines; data labels only where needed.
+4. **KPI cards with context:** each card shows vs-overall or vs-random delta and a tiny sparkline/band where meaningful.
+5. **Page 3 upgrade:** model vs random vs rule lines on the capacity curve (rule from ref_capacity_table if available), break-even annotation "prevent ≥ 12%".
+6. **Mobile layout** for Page 0 (recruiters open on phones).
+7. Re-validate every number against expected_values.json after changes; screenshot all pages to report/figures/dashboard_*.png for the case study + website.

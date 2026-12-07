@@ -1,11 +1,12 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
   "pageOrder": [
+    "p0_brief",
     "4c15316af8adde930d52",
     "p2_why",
     "p3_whatnext",
     "dt_branch",
     "tt_segment"
   ],
-  "activePageName": "4c15316af8adde930d52"
+  "activePageName": "p0_brief"
 }

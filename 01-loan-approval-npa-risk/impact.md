@@ -86,3 +86,5 @@ Amber is mostly **new-to-credit** (66.87% without bureau history) with high LTV.
 - Every ₹ figure depends on the assumptions above. The amount unit is assumed to be ₹.
 - The model's ranking power is modest (ROC-AUC 0.6337). Most defaulters fall outside any small review queue.
 - All findings are associations. Only the pilot can show the causal effect of a review.
+
+> **Note on +₹1.22 cr vs +₹1.24 cr (model vs random, 20%, base).** The notebook compares the model with one seeded random draw (random net ₹0.78 cr → gain ₹1.22 cr). The Power BI dashboard uses the *expected value* of random review (₹0.76 cr → gain ₹1.24 cr). Both are correct; headlines say "≈ ₹1.2 cr/month" so one number appears everywhere.

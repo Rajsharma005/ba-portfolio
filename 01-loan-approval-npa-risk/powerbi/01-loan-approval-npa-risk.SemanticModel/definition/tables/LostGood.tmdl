@@ -1,7 +1,9 @@
 table LostGood
 	lineageTag: 7ec4c81c-157d-4459-b5f3-532f41614f81
 
-	measure 'LostGood Value' = SELECTEDVALUE ( 'LostGood'[LostGood], 10 )
+	measure 'LostGood Value' =
+			VAR s = SELECTEDVALUE ( Scenario[Scenario], "Base" )
+			RETURN IF ( s = "Custom", SELECTEDVALUE ( 'LostGood'[LostGood], 10 ), LOOKUPVALUE ( Scenario[s_lostgood], Scenario[Scenario], s ) )
 		formatString: 0
 		lineageTag: 45421181-93fc-4cab-b082-eb39b20548b0
 

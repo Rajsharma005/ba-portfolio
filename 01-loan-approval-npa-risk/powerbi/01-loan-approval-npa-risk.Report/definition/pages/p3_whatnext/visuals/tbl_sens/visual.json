@@ -3,11 +3,11 @@
   "name": "tbl_sens",
   "position": {
     "x": 1218,
-    "y": 686,
-    "z": 15000,
+    "y": 694,
+    "z": 17000,
     "width": 678,
-    "height": 370,
-    "tabOrder": 15000
+    "height": 362,
+    "tabOrder": 17000
   },
   "visual": {
     "visualType": "tableEx",

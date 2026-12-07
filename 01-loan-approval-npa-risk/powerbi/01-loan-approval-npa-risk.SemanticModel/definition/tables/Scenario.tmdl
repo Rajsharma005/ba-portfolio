@@ -1,0 +1,53 @@
+/// Assumption scenarios from impact.md (ref_assumptions low/base/high). Custom = use the individual what-if sliders.
+table Scenario
+	lineageTag: 4bb9ea88-a401-44be-a122-6e7841aa5b86
+
+	column Scenario
+		isNameInferred
+		sourceColumn: [Scenario]
+		sortByColumn: 'Scenario Order'
+
+	column 'Scenario Order'
+		isHidden
+		isNameInferred
+		sourceColumn: [Scenario Order]
+
+	column s_lgd
+		isHidden
+		isNameInferred
+		sourceColumn: [s_lgd]
+
+	column s_prevent
+		isHidden
+		isNameInferred
+		sourceColumn: [s_prevent]
+
+	column s_margin
+		isHidden
+		isNameInferred
+		sourceColumn: [s_margin]
+
+	column s_lostgood
+		isHidden
+		isNameInferred
+		sourceColumn: [s_lostgood]
+
+	column s_reviewcost
+		isHidden
+		isNameInferred
+		sourceColumn: [s_reviewcost]
+
+	partition Scenario = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "Scenario", STRING, "Scenario Order", INTEGER,
+				    "s_lgd", INTEGER, "s_prevent", INTEGER, "s_margin", INTEGER, "s_lostgood", INTEGER, "s_reviewcost", INTEGER,
+				    {
+				        { "Base", 1, 25, 30, 8, 10, 300 },
+				        { "Pessimistic", 2, 10, 15, 12, 20, 500 },
+				        { "Optimistic", 3, 40, 50, 5, 5, 100 },
+				        { "Custom", 4, 25, 30, 8, 10, 300 }
+				    }
+				)
+

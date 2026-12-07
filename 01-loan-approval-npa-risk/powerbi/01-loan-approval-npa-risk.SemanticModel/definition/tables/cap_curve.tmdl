@@ -4,26 +4,32 @@ table cap_curve
 	lineageTag: f71d2241-0429-4de3-b20f-85e7a7e2c765
 
 	column Capacity
+		lineageTag: e9253a3d-b04b-4a38-87a1-7e4a432dbe6e
 		isNameInferred
 		sourceColumn: [Capacity]
 
 	column k
+		lineageTag: 03b6d8b1-81bc-4d67-9cee-73155aa0d810
 		isNameInferred
 		sourceColumn: [k]
 
 	column n_flagged
+		lineageTag: 1c12a59a-eeaa-4a22-ad12-d7cec5c1da04
 		isNameInferred
 		sourceColumn: [n_flagged]
 
 	column caught
+		lineageTag: 845da3e7-5c1a-4c72-beab-3cfff5e8f050
 		isNameInferred
 		sourceColumn: [caught]
 
 	column def_amt
+		lineageTag: 840b71ab-27cf-4b78-a514-c5bf2ddfe47d
 		isNameInferred
 		sourceColumn: [def_amt]
 
 	column good_amt
+		lineageTag: 36db7ae6-aa0d-404c-9a9a-7770d4a52121
 		isNameInferred
 		sourceColumn: [good_amt]
 

@@ -1,0 +1,18 @@
+/// Categories for the Executive Brief net-value waterfall.
+table WF_Step
+	isHidden
+	lineageTag: a413cc05-f7d6-4d5b-ba4e-59e33c2c1d58
+
+	column Step
+		isNameInferred
+		sourceColumn: [Step]
+		sortByColumn: 'Step Order'
+
+	column 'Step Order'
+		isNameInferred
+		sourceColumn: [Step Order]
+
+	partition WF_Step = calculated
+		mode: import
+		source = DATATABLE ( "Step", STRING, "Step Order", INTEGER, { { "Loss avoided", 1 }, { "Good margin lost", 2 }, { "Review cost", 3 } } )
+

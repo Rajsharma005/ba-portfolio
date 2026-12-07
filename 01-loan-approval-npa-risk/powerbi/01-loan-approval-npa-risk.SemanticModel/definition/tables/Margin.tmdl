@@ -1,7 +1,9 @@
 table Margin
 	lineageTag: 70921038-b133-4f14-a7d0-364588f16d44
 
-	measure 'Margin Value' = SELECTEDVALUE ( 'Margin'[Margin], 8 )
+	measure 'Margin Value' =
+			VAR s = SELECTEDVALUE ( Scenario[Scenario], "Base" )
+			RETURN IF ( s = "Custom", SELECTEDVALUE ( 'Margin'[Margin], 8 ), LOOKUPVALUE ( Scenario[s_margin], Scenario[Scenario], s ) )
 		formatString: 0
 		lineageTag: 2c2eb9c7-6fb5-461c-914b-81620f9ed3eb
 

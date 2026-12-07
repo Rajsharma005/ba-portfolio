@@ -1,7 +1,9 @@
 table Prevent
 	lineageTag: d90f1a64-9b2d-4900-910a-8bf82ef4c6ec
 
-	measure 'Prevent Value' = SELECTEDVALUE ( 'Prevent'[Prevent], 30 )
+	measure 'Prevent Value' =
+			VAR s = SELECTEDVALUE ( Scenario[Scenario], "Base" )
+			RETURN IF ( s = "Custom", SELECTEDVALUE ( 'Prevent'[Prevent], 30 ), LOOKUPVALUE ( Scenario[s_prevent], Scenario[Scenario], s ) )
 		formatString: 0
 		lineageTag: 562f1982-d00c-41ea-a6c2-207ed0b064ba
 

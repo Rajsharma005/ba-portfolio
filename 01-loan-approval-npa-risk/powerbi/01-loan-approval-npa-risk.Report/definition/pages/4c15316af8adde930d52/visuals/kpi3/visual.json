@@ -4,10 +4,10 @@
   "position": {
     "x": 768,
     "y": 100,
-    "z": 3000,
+    "z": 4000,
     "width": 354,
     "height": 140,
-    "tabOrder": 3000
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "card",
@@ -76,7 +76,27 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Disbursed (₹ cr)'"
+                  "Value": "'Disbursed'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'₹ assumed'"
                 }
               }
             }

@@ -3,11 +3,11 @@
   "name": "kpi4",
   "position": {
     "x": 1281,
-    "y": 100,
-    "z": 10000,
+    "y": 192,
+    "z": 12000,
     "width": 299,
-    "height": 130,
-    "tabOrder": 10000
+    "height": 120,
+    "tabOrder": 12000
   },
   "visual": {
     "visualType": "card",
@@ -76,7 +76,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Net value (₹ cr)'"
+                  "Value": "'Net value (₹ assumed)'"
                 }
               }
             }

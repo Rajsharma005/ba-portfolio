@@ -241,6 +241,32 @@
             "width": 234
           },
           "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5112,
+            "y": 26
+          },
+          "nodeIndex": "Scenario",
+          "nodeLineageTag": "4bb9ea88-a401-44be-a122-6e7841aa5b86",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5396,
+            "y": 86
+          },
+          "nodeIndex": "WF_Step",
+          "nodeLineageTag": "a413cc05-f7d6-4d5b-ba4e-59e33c2c1d58",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "All tables",

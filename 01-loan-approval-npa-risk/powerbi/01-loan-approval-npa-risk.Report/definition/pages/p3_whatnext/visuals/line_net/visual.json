@@ -3,11 +3,11 @@
   "name": "line_net",
   "position": {
     "x": 342,
-    "y": 248,
-    "z": 12000,
+    "y": 328,
+    "z": 14000,
     "width": 1554,
-    "height": 420,
-    "tabOrder": 12000
+    "height": 350,
+    "tabOrder": 14000
   },
   "visual": {
     "visualType": "lineChart",

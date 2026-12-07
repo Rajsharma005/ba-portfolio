@@ -7,12 +7,12 @@ table _Measures
 		lineageTag: 90120f7a-1701-4356-89b0-09d37318f714
 
 	measure 'Disbursed (₹ cr)' = DIVIDE ( SUM ( fact_loans[disbursed_amount] ), 1e7 )
-		formatString: 0.00
+		formatString: """₹""#,##0"" cr"""
 		displayFolder: 01 Volume
 		lineageTag: fc917467-94c6-4a32-81b8-0621a9af0717
 
 	measure 'Exposure to Defaulters (₹ cr)' = DIVIDE ( SUMX ( fact_loans, fact_loans[disbursed_amount] * fact_loans[loan_default] ), 1e7 )
-		formatString: 0.00
+		formatString: """₹""#,##0.00"" cr"""
 		displayFolder: 01 Volume
 		lineageTag: d787fa4c-e2dc-47a9-ae8d-fa08090788e8
 
@@ -96,7 +96,7 @@ table _Measures
 		lineageTag: 14642e79-60c5-4f90-ba8e-ff042685fcf2
 
 	measure 'Net Value (₹ cr)' = [Loss Avoided (₹ cr)] - [Good Margin Lost (₹ cr)] - [Review Cost (₹ cr)]
-		formatString: 0.00
+		formatString: """₹""0.00"" cr"";""−₹""0.00"" cr"""
 		displayFolder: 04 ₹ Impact
 		lineageTag: 197fd885-63eb-479a-9c40-0468ef37e795
 
@@ -110,7 +110,7 @@ table _Measures
 		lineageTag: ad66fd46-c9ad-4bdd-ae07-6911d9999060
 
 	measure 'Model Value over Random (₹ cr)' = [Net Value (₹ cr)] - [Net Value Random (₹ cr)]
-		formatString: 0.00
+		formatString: """+₹""0.00"" cr"";""−₹""0.00"" cr"""
 		displayFolder: 04 ₹ Impact
 		lineageTag: 57853428-f6da-4c36-91ef-d7e5bfa97b50
 
@@ -125,6 +125,23 @@ table _Measures
 	measure 'Title Page3' = "Top " & FORMAT ( 'Capacity'[Capacity Value], "0" ) & "% review: " & FORMAT ( [Defaulters Caught], "#,##0" ) & " defaulters pakde (" & FORMAT ( [Recall at Capacity], "0.0%" ) & "), net ₹" & FORMAT ( [Net Value (₹ cr)], "0.00" ) & " cr — assumptions ke saath"
 		displayFolder: 05 Labels & Tooltips
 		lineageTag: 2fa7a310-b64d-40e9-b269-6aecacae782a
+
+	/// Waterfall steps for the Executive Brief: loss avoided minus good margin lost minus review cost = net value.
+	measure 'WF Value (₹ cr)' =
+			SWITCH (
+			    SELECTEDVALUE ( WF_Step[Step] ),
+			    "Loss avoided", [Loss Avoided (₹ cr)],
+			    "Good margin lost", - [Good Margin Lost (₹ cr)],
+			    "Review cost", - [Review Cost (₹ cr)]
+			)
+		formatString: 0.00
+		displayFolder: 04 ₹ Impact
+		lineageTag: d1656cfe-09a2-4a92-9d8e-4b4cfc5d8c5c
+
+	/// One line showing which lever values are applied right now.
+	measure 'Active Assumptions' = "Scenario: " & SELECTEDVALUE ( Scenario[Scenario], "Base" ) & " · LGD " & 'LGD'[LGD Value] & "% · prevent " & 'Prevent'[Prevent Value] & "% · margin " & 'Margin'[Margin Value] & "% · good lost " & 'LostGood'[LostGood Value] & "% · ₹" & 'ReviewCost'[ReviewCost Value] & "/review · capacity " & 'Capacity'[Capacity Value] & "%"
+		displayFolder: 05 Labels & Tooltips
+		lineageTag: 105cd404-9bca-44b9-b508-948262c9f66b
 
 	column Dummy
 		dataType: int64

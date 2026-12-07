@@ -1,7 +1,9 @@
 table ReviewCost
 	lineageTag: af167a6c-e26b-44e7-98e5-81d42d89db86
 
-	measure 'ReviewCost Value' = SELECTEDVALUE ( 'ReviewCost'[ReviewCost], 300 )
+	measure 'ReviewCost Value' =
+			VAR s = SELECTEDVALUE ( Scenario[Scenario], "Base" )
+			RETURN IF ( s = "Custom", SELECTEDVALUE ( 'ReviewCost'[ReviewCost], 300 ), LOOKUPVALUE ( Scenario[s_reviewcost], Scenario[Scenario], s ) )
 		formatString: 0
 		lineageTag: e102cd5f-fe9c-436e-b49d-d0b948ecb5a7
 

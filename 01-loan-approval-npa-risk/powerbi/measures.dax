@@ -88,3 +88,19 @@ Title Page3 =
     "Top " & FORMAT ( 'Capacity'[Capacity Value], "0" ) & "% review: " & FORMAT ( [Defaulters Caught], "#,##0" )
         & " defaulters pakde (" & FORMAT ( [Recall at Capacity], "0.0%" ) & "), net ₹"
         & FORMAT ( [Net Value (₹ cr)], "0.00" ) & " cr — assumptions ke saath"
+
+// ---------- Scenario buttons (Executive Brief + Page 3) — added 7 Dec ----------
+// Scenario = DATATABLE ( "Scenario", STRING, "Scenario Order", INTEGER, "s_lgd", INTEGER, "s_prevent", INTEGER,
+//            "s_margin", INTEGER, "s_lostgood", INTEGER, "s_reviewcost", INTEGER,
+//            { { "Base", 1, 25, 30, 8, 10, 300 }, { "Pessimistic", 2, 10, 15, 12, 20, 500 },
+//              { "Optimistic", 3, 40, 50, 5, 5, 100 }, { "Custom", 4, 25, 30, 8, 10, 300 } } )
+// Each lever Value measure now follows the scenario; "Custom" uses the slider. Example (same pattern for all 5):
+// LGD Value = VAR s = SELECTEDVALUE ( Scenario[Scenario], "Base" )
+//             RETURN IF ( s = "Custom", SELECTEDVALUE ( 'LGD'[LGD], 25 ), LOOKUPVALUE ( Scenario[s_lgd], Scenario[Scenario], s ) )
+// WF_Step = DATATABLE ( "Step", STRING, "Step Order", INTEGER, { { "Loss avoided", 1 }, { "Good margin lost", 2 }, { "Review cost", 3 } } )
+WF Value (₹ cr) =
+    SWITCH ( SELECTEDVALUE ( WF_Step[Step] ),
+        "Loss avoided", [Loss Avoided (₹ cr)],
+        "Good margin lost", - [Good Margin Lost (₹ cr)],
+        "Review cost", - [Review Cost (₹ cr)] )
+// Verified 7 Dec (DAX): net @20% Base 2.00 · Pessimistic −2.20 · Optimistic 8.18; waterfall total = net.
