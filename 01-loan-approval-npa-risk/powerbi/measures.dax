@@ -22,7 +22,7 @@ Exposure to Defaulters (₹ cr) =
     DIVIDE ( SUMX ( fact_loans, fact_loans[disbursed_amount] * fact_loans[loan_default] ), 1e7 )
 Overall Default Rate = CALCULATE ( [Default Rate], REMOVEFILTERS ( fact_loans ) )
 Default Rate vs Overall (pp) = ( [Default Rate] - [Overall Default Rate] ) * 100
-Small Segment Flag = IF ( [Loans] < 1000, "⚠ small sample (n < 1,000)", BLANK () )
+Small Segment Flag = IF ( [Loans] < 1000, "⚠ small sample (n < 1,000)", "OK · n ≥ 1,000" )
 
 // ---------- Page 2: WHY (tooltip helpers) ----------
 Tooltip Line =
@@ -35,28 +35,33 @@ Oct Loans (all) = CALCULATE ( COUNTROWS ( fact_oct_scores ), REMOVEFILTERS ( fac
 // k = number of riskiest loans reviewed. Same rule as Python: round(N × capacity).
 Flag K = ROUND ( [Oct Loans (all)] * 'Capacity'[Capacity Value] / 100, 0 )
 
-Flagged Loans =
-    VAR k = [Flag K]
-    RETURN CALCULATE ( COUNTROWS ( fact_oct_scores ), KEEPFILTERS ( fact_oct_scores[risk_rank] <= k ) )
+// Performance: cumulative October sums per capacity are pre-computed ONCE in the hidden calculated
+// table cap_curve (101 rows). Measures look them up, so the 0–100% curve renders in ~16 ms instead of ~10 s.
+// Lever assumptions are applied below, so the what-if stays live.
+// cap_curve =
+//   VAR N = COUNTROWS ( fact_oct_scores )
+//   VAR g = GENERATE ( GENERATESERIES ( 0, 100, 1 ),
+//             VAR k = ROUND ( N * [Value] / 100, 0 )
+//             RETURN ROW ( "k", k,
+//               "n_flagged", CALCULATE ( COUNTROWS ( fact_oct_scores ), REMOVEFILTERS ( fact_oct_scores ), REMOVEFILTERS ( fact_loans ), fact_oct_scores[risk_rank] <= k ),
+//               "caught",    CALCULATE ( SUM ( fact_oct_scores[loan_default] ), REMOVEFILTERS ( fact_oct_scores ), REMOVEFILTERS ( fact_loans ), fact_oct_scores[risk_rank] <= k ),
+//               "def_amt",   CALCULATE ( SUMX ( fact_oct_scores, fact_oct_scores[disbursed_amount] * fact_oct_scores[loan_default] ), REMOVEFILTERS ( fact_oct_scores ), REMOVEFILTERS ( fact_loans ), fact_oct_scores[risk_rank] <= k ),
+//               "good_amt",  CALCULATE ( SUMX ( fact_oct_scores, fact_oct_scores[disbursed_amount] * ( 1 - fact_oct_scores[loan_default] ) ), REMOVEFILTERS ( fact_oct_scores ), REMOVEFILTERS ( fact_loans ), fact_oct_scores[risk_rank] <= k ) ) )
+//   RETURN SELECTCOLUMNS ( g, "Capacity", [Value], "k", [k], "n_flagged", [n_flagged], "caught", [caught], "def_amt", [def_amt], "good_amt", [good_amt] )
+Flagged Loans = LOOKUPVALUE ( cap_curve[n_flagged], cap_curve[Capacity], 'Capacity'[Capacity Value] )
 
-Defaulters Caught =
-    VAR k = [Flag K]
-    RETURN CALCULATE ( SUM ( fact_oct_scores[loan_default] ), KEEPFILTERS ( fact_oct_scores[risk_rank] <= k ) )
+Defaulters Caught = LOOKUPVALUE ( cap_curve[caught], cap_curve[Capacity], 'Capacity'[Capacity Value] )
 
 Oct Defaulters = SUM ( fact_oct_scores[loan_default] )
 Recall at Capacity = DIVIDE ( [Defaulters Caught], [Oct Defaulters] )
 Precision at Capacity = DIVIDE ( [Defaulters Caught], [Flagged Loans] )
 
 Loss Avoided (₹ cr) =
-    VAR k = [Flag K]
-    VAR defAmt = CALCULATE ( SUMX ( fact_oct_scores, fact_oct_scores[disbursed_amount] * fact_oct_scores[loan_default] ),
-                             KEEPFILTERS ( fact_oct_scores[risk_rank] <= k ) )
+    VAR defAmt = LOOKUPVALUE ( cap_curve[def_amt], cap_curve[Capacity], 'Capacity'[Capacity Value] )
     RETURN DIVIDE ( defAmt * 'LGD'[LGD Value] / 100 * 'Prevent'[Prevent Value] / 100, 1e7 )
 
 Good Margin Lost (₹ cr) =
-    VAR k = [Flag K]
-    VAR goodAmt = CALCULATE ( SUMX ( fact_oct_scores, fact_oct_scores[disbursed_amount] * ( 1 - fact_oct_scores[loan_default] ) ),
-                              KEEPFILTERS ( fact_oct_scores[risk_rank] <= k ) )
+    VAR goodAmt = LOOKUPVALUE ( cap_curve[good_amt], cap_curve[Capacity], 'Capacity'[Capacity Value] )
     RETURN DIVIDE ( goodAmt * 'Margin'[Margin Value] / 100 * 'LostGood'[LostGood Value] / 100, 1e7 )
 
 Review Cost (₹ cr) = DIVIDE ( [Flagged Loans] * 'ReviewCost'[ReviewCost Value], 1e7 )

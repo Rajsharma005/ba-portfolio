@@ -172,17 +172,32 @@ def chart(vtype, roles, objects=None, container=None, sort=None):
     return v
 
 
-def card(measure, ttl, subtitle=None):
-    return chart("card", {"Values": [proj(M(measure))]},
-                 objects={"categoryLabels": [{"properties": {"show": lit(False)}}]},
+def card(measure, ttl, subtitle=None, font=None, wrap=False):
+    labels = {"labelDisplayUnits": {"expr": {"Literal": {"Value": "1D"}}}}
+    if font:
+        labels["fontSize"] = {"expr": {"Literal": {"Value": f"{font}D"}}}
+    objects = {"categoryLabels": [{"properties": {"show": lit(False)}}],
+               "labels": [{"properties": labels}]}
+    if wrap:
+        objects["wordWrap"] = [{"properties": {"show": lit(True)}}]
+    return chart("card", {"Values": [proj(M(measure))]}, objects=objects,
                  container=title(ttl, subtitle=subtitle))
 
 
-def slicer(field, ttl, mode="Dropdown"):
-    return chart("slicer", {"Values": [proj(field)]},
-                 objects={"data": [{"properties": {"mode": lit(mode)}}],
-                          "header": [{"properties": {"show": lit(False)}}]},
-                 container=title(ttl))
+LINEAR = {"lineStyles": [{"properties": {"lineChartType": lit("linear")}}]}
+
+
+def slicer(field, ttl, mode="Dropdown", default=None):
+    objects = {"data": [{"properties": {"mode": lit(mode)}}],
+               "header": [{"properties": {"show": lit(False)}}]}
+    if default is not None:
+        ent, col = field["Column"]["Expression"]["SourceRef"]["Entity"], field["Column"]["Property"]
+        objects["general"] = [{"properties": {"filter": {"filter": {
+            "Version": 2, "From": [{"Name": "s", "Entity": ent, "Type": 0}],
+            "Where": [{"Condition": {"In": {
+                "Expressions": [{"Column": {"Expression": {"SourceRef": {"Source": "s"}}, "Property": col}}],
+                "Values": [[{"Literal": {"Value": f"{default}L"}}]]}}}]}}}}]
+    return chart("slicer", {"Values": [proj(field)]}, objects=objects, container=title(ttl))
 
 
 def textbox(lines):
@@ -218,7 +233,7 @@ def build_pages():
     p1.add("line_month", 24, 258, 724, 390, chart(
         "lineChart", {"Category": [proj(C(FL, "disbursal_month"))], "Y": [proj(M("Default Rate"))]},
         objects={"dataPoint": [{"properties": {"fill": color(CYAN)}}],
-                 "labels": [{"properties": {"show": lit(True)}}]},
+                 "labels": [{"properties": {"show": lit(True)}}], **LINEAR},
         container={**title("Default Aug 21.57% → Sep 19.19% → Oct 23.51%"), **tooltip_page()}))
     bureau = C("dim_bureau_band", "bureau_band")
     p1.add("bar_bureau", 766, 258, 738, 390, chart(
@@ -250,7 +265,14 @@ def build_pages():
     p2.add("line_ltv", 24, 100, 927, 470, chart(
         "lineChart", {"Category": [proj(ltv)], "Y": [proj(M("Default Rate"))],
                       "Series": [proj(C(FL, "has_bureau_score"), "Has bureau score (1 = yes)")]},
-        objects={"labels": [{"properties": {"show": lit(True)}}]},
+        objects={"labels": [{"properties": {"show": lit(True)}}], **LINEAR,
+                 "legend": [{"properties": {"show": lit(True), "showTitle": lit(True),
+                                            "titleText": lit("Bureau score: 0 = no history (cyan), 1 = has score")}}],
+                 "dataPoint": [
+                     {"properties": {"fill": color(CYAN)}, "selector": {"data": [{"scopeId": {"Comparison": {
+                         "ComparisonKind": 0, "Left": C(FL, "has_bureau_score"), "Right": {"Literal": {"Value": "0L"}}}}}]}},
+                     {"properties": {"fill": color(GREY)}, "selector": {"data": [{"scopeId": {"Comparison": {
+                         "ComparisonKind": 0, "Left": C(FL, "has_bureau_score"), "Right": {"Literal": {"Value": "1L"}}}}}]}}]},
         container={**title("LTV ≤60 → 85–90: 13.90% → 26.00%",
                            subtitle="90–95 band n = 883 (< 1,000) — small sample"), **tooltip_page()}))
     enq = C(FL, "enquiries_capped")
@@ -281,15 +303,18 @@ def build_pages():
     p3 = Page("p3_whatnext", "3 What next")
     header(p3, "Top 20% review: XGBoost random se +₹1.22 cr/month behtar (base, ₹ assumed)",
            "Review tabhi faayda deta hai jab prevent ≥ 12% · October 2018 backtest on actual outcomes")
-    levers = [("Capacity", "Review capacity (% of loans)"), ("LGD", "LGD % — ASSUMPTION"),
-              ("Prevent", "Loss prevented by review % — ASSUMPTION"), ("Margin", "Margin on good loan % — ASSUMPTION"),
-              ("LostGood", "Good borrowers lost % — ASSUMPTION"), ("ReviewCost", "Cost per review ₹ — ASSUMPTION")]
-    for i, (t, label) in enumerate(levers):
-        p3.add(f"wi_{t.lower()}", 24, 100 + i * 158, 300, 146, slicer(C(t, t), label, mode="Single"))
+    levers = [("Capacity", "Review capacity (% of loans)", 20), ("LGD", "LGD % — ASSUMPTION", 25),
+              ("Prevent", "Loss prevented by review % — ASSUMPTION", 30),
+              ("Margin", "Margin on good loan % — ASSUMPTION", 8),
+              ("LostGood", "Good borrowers lost % — ASSUMPTION", 10),
+              ("ReviewCost", "Cost per review ₹ — ASSUMPTION", 300)]
+    for i, (t, label, base) in enumerate(levers):
+        p3.add(f"wi_{t.lower()}", 24, 100 + i * 158, 300, 146, slicer(C(t, t), label, mode="Single", default=base))
     for i, (m, t) in enumerate([("Flagged Loans", "Loans reviewed"), ("Defaulters Caught", "Defaulters caught"),
                                 ("Recall at Capacity", "Recall"), ("Net Value (₹ cr)", "Net value (₹ cr)"),
                                 ("Model Value over Random (₹ cr)", "Model vs random (₹ cr)")]):
-        p3.add(f"kpi{i+1}", 342 + i * 313, 100, 299, 130, card(m, t))
+        sub = "random = expected value (notebook draw: +1.22)" if m.startswith("Model Value") else None
+        p3.add(f"kpi{i+1}", 342 + i * 313, 100, 299, 130, card(m, t, subtitle=sub))
     p3.add("line_net", 342, 248, 1554, 420, chart(
         "lineChart", {"Category": [proj(C("Capacity", "Capacity"), "Review capacity %")],
                       "Y": [proj(M("Net Value (₹ cr)"), "Model (XGBoost)"),
@@ -297,7 +322,8 @@ def build_pages():
         objects={"dataPoint": [
             {"properties": {"fill": color(CYAN)}, "selector": {"metadata": f"{M_TBL}.Net Value (₹ cr)"}},
             {"properties": {"fill": color(GREY)}, "selector": {"metadata": f"{M_TBL}.Net Value Random (₹ cr)"}}],
-            "lineStyles": [{"properties": {"lineStyle": lit("dashed")},
+            "lineStyles": [{"properties": {"lineChartType": lit("linear")}},
+                           {"properties": {"lineStyle": lit("dashed")},
                             "selector": {"metadata": f"{M_TBL}.Net Value Random (₹ cr)"}}]},
         container=title(measure="Title Page3",
                         subtitle="Curve shape is assumption-driven — use it to compare, not to pick a peak")))
@@ -318,6 +344,7 @@ def build_pages():
         "tableEx", {"Values": [proj(C(SEN, "lever"), "Lever"), proj(SUM(SEN, "net_cr_low"), "Net ₹ cr (low)"),
                                proj(SUM(SEN, "net_cr_high"), "Net ₹ cr (high)"),
                                proj(SUM(SEN, "swing_cr"), "Swing ₹ cr")]},
+        objects={"total": [{"properties": {"totals": lit(False)}}]},
         container=title("LGD aur prevent hi faisla karte hain"),
         sort=sort_by(SUM(SEN, "swing_cr"))))
     # what-if slicers must not filter the capacity curve
@@ -346,8 +373,8 @@ def build_pages():
     tt = Page(TT_PAGE, "Tooltip — segment", width=320, height=240, type="Tooltip",
               visibility="HiddenInViewMode", pageBinding={"name": "tt_binding", "type": "Tooltip"})
     tt.extra_display = "ActualSize"
-    tt.add("tt_line", 8, 8, 304, 130, card("Tooltip Line", "Segment"))
-    tt.add("tt_flag", 8, 146, 304, 86, card("Small Segment Flag", "Sample size"))
+    tt.add("tt_line", 8, 8, 304, 140, card("Tooltip Line", "Segment", font=13, wrap=True))
+    tt.add("tt_flag", 8, 156, 304, 76, card("Small Segment Flag", "Sample size", font=11, wrap=True))
     pages.append(tt)
     return pages
 

@@ -1,0 +1,47 @@
+/// Pre-computed cumulative October sums for each review capacity 0-100% (k = round(N x capacity), same rule as Python). Lever assumptions are applied in measures, so what-if stays live.
+table cap_curve
+	isHidden
+	lineageTag: f71d2241-0429-4de3-b20f-85e7a7e2c765
+
+	column Capacity
+		isNameInferred
+		sourceColumn: [Capacity]
+
+	column k
+		isNameInferred
+		sourceColumn: [k]
+
+	column n_flagged
+		isNameInferred
+		sourceColumn: [n_flagged]
+
+	column caught
+		isNameInferred
+		sourceColumn: [caught]
+
+	column def_amt
+		isNameInferred
+		sourceColumn: [def_amt]
+
+	column good_amt
+		isNameInferred
+		sourceColumn: [good_amt]
+
+	partition cap_curve = calculated
+		mode: import
+		source =
+				VAR N = COUNTROWS ( fact_oct_scores )
+				VAR g =
+				    GENERATE (
+				        GENERATESERIES ( 0, 100, 1 ),
+				        VAR k = ROUND ( N * [Value] / 100, 0 )
+				        RETURN ROW (
+				            "k", k,
+				            "n_flagged", CALCULATE ( COUNTROWS ( fact_oct_scores ), REMOVEFILTERS ( fact_oct_scores ), REMOVEFILTERS ( fact_loans ), fact_oct_scores[risk_rank] <= k ),
+				            "caught", CALCULATE ( SUM ( fact_oct_scores[loan_default] ), REMOVEFILTERS ( fact_oct_scores ), REMOVEFILTERS ( fact_loans ), fact_oct_scores[risk_rank] <= k ),
+				            "def_amt", CALCULATE ( SUMX ( fact_oct_scores, fact_oct_scores[disbursed_amount] * fact_oct_scores[loan_default] ), REMOVEFILTERS ( fact_oct_scores ), REMOVEFILTERS ( fact_loans ), fact_oct_scores[risk_rank] <= k ),
+				            "good_amt", CALCULATE ( SUMX ( fact_oct_scores, fact_oct_scores[disbursed_amount] * ( 1 - fact_oct_scores[loan_default] ) ), REMOVEFILTERS ( fact_oct_scores ), REMOVEFILTERS ( fact_loans ), fact_oct_scores[risk_rank] <= k )
+				        )
+				    )
+				RETURN SELECTCOLUMNS ( g, "Capacity", [Value], "k", [k], "n_flagged", [n_flagged], "caught", [caught], "def_amt", [def_amt], "good_amt", [good_amt] )
+

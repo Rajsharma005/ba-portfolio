@@ -32,6 +32,7 @@ ref table LostGood
 ref table ReviewCost
 ref table dim_ltv_band
 ref table dim_bureau_band
+ref table cap_curve
 
 ref cultureInfo en-IN
 
