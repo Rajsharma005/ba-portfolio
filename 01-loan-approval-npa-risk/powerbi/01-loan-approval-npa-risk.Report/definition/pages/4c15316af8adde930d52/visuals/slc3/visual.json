@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "slc3",
   "position": {
     "x": 1522,
     "y": 360,
     "z": 11000,
-    "width": 374,
     "height": 112,
+    "width": 374,
     "tabOrder": 11000
   },
   "visual": {
@@ -27,13 +27,13 @@
                 }
               },
               "queryRef": "fact_loans.manufacturer_id",
-              "nativeQueryRef": "manufacturer_id"
+              "nativeQueryRef": "manufacturer_id",
+              "active": true
             }
           ]
         }
       }
     },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "data": [
         {
@@ -83,6 +83,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

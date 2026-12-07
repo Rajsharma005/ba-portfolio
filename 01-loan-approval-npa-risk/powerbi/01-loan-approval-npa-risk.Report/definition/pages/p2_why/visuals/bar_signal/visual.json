@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "bar_signal",
   "position": {
     "x": 24,
     "y": 588,
     "z": 4000,
-    "width": 927,
     "height": 468,
+    "width": 927,
     "tabOrder": 4000
   },
   "visual": {
@@ -28,6 +28,7 @@
               },
               "queryRef": "ref_signal_ranking.signal",
               "nativeQueryRef": "signal",
+              "active": true,
               "displayName": "Signal"
             }
           ]
@@ -77,11 +78,9 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "dataPoint": [
         {
@@ -196,6 +195,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

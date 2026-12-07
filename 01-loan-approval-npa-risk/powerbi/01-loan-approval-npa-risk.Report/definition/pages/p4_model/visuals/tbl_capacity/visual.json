@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "tbl_capacity",
   "position": {
     "x": 1142,
     "y": 548,
     "z": 5000,
-    "width": 754,
     "height": 508,
+    "width": 754,
     "tabOrder": 5000
   },
   "visual": {
@@ -148,11 +148,9 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "total": [
         {
@@ -209,6 +207,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

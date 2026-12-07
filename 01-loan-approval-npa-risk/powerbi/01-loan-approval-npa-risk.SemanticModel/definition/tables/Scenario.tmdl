@@ -3,37 +3,44 @@ table Scenario
 	lineageTag: 4bb9ea88-a401-44be-a122-6e7841aa5b86
 
 	column Scenario
+		lineageTag: f13b6361-0a7b-45d3-adbc-186e7c02ca72
 		isNameInferred
 		sourceColumn: [Scenario]
 		sortByColumn: 'Scenario Order'
 
 	column 'Scenario Order'
 		isHidden
+		lineageTag: bb950482-6e22-4b12-b213-0b5a1e778d2f
 		isNameInferred
 		sourceColumn: [Scenario Order]
 
 	column s_lgd
 		isHidden
+		lineageTag: 513e6102-c64f-4d8e-ba89-489964478fdd
 		isNameInferred
 		sourceColumn: [s_lgd]
 
 	column s_prevent
 		isHidden
+		lineageTag: f140a6be-f347-46ac-a379-1657aab11dc0
 		isNameInferred
 		sourceColumn: [s_prevent]
 
 	column s_margin
 		isHidden
+		lineageTag: 52bd3f44-bdb5-4825-9163-c060331ce8e5
 		isNameInferred
 		sourceColumn: [s_margin]
 
 	column s_lostgood
 		isHidden
+		lineageTag: cb22f66c-c78a-4dc4-8da6-1dc0ffef1830
 		isNameInferred
 		sourceColumn: [s_lostgood]
 
 	column s_reviewcost
 		isHidden
+		lineageTag: 3980bff1-aaf5-47a4-bc1e-17ffa9d9efbf
 		isNameInferred
 		sourceColumn: [s_reviewcost]
 

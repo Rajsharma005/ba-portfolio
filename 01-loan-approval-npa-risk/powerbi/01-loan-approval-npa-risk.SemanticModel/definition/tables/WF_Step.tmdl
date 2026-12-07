@@ -4,11 +4,13 @@ table WF_Step
 	lineageTag: a413cc05-f7d6-4d5b-ba4e-59e33c2c1d58
 
 	column Step
+		lineageTag: c583173c-9e2e-4664-ae14-fac2d8aabfd2
 		isNameInferred
 		sourceColumn: [Step]
 		sortByColumn: 'Step Order'
 
 	column 'Step Order'
+		lineageTag: bf0917bf-e33f-4280-b9d7-c85e61e49d07
 		isNameInferred
 		sourceColumn: [Step Order]
 

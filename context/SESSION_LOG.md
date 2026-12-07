@@ -88,3 +88,9 @@ Append-only. One entry per session: date | project/day | done | decisions + reas
 - **Done:** build_report.py adds Page 4 "How (model)" (PR-AUC ladder bar from ref_model_comparison, "Kyun XGBoost?" + honest-limits text, 4-model comparison table, capacity 5–50% table) and Page 5 "Method" (7 pipeline steps, leakage guard, ref_assumptions table, limitations). All text numbers taken from verified SESSION_LOG entries (Day 2–5). 83 files, 0 schema errors; installed; Desktop reopened.
 - **Open:** screenshots of Pages 4–5 not yet taken (Raj was using the browser; did not steal focus). Pages 4–5 PNGs → report/figures/ when Raj is away from the PC for a minute.
 - **Next step:** screenshots 4–5 → Day 7 (fresh session).
+
+## 2026-12-07 | Project 01 (L&T) | KPI status colours + action text
+- **Done:** 13 DAX measures via MCP (folder KPI Status): benchmark-based status (good/watch/bad/neutral) for Default rate, Recall, Net value, Model-vs-random; colour hex + ▲●▼ icon action text as card subtitle; Page 0 "Abhi kya karein (live)" detailed action card. build_report.py card() wires them automatically (KPI_STATUS map). 84 files, 0 schema errors; model saved to TMDL; installed.
+- **Decisions + reasons:** colour only where a benchmark exists (Loans/Disbursed/Exposure stay neutral); cyan/amber/coral + icon instead of red/green (colour-blind safe, on-brand). Thresholds ±2 pp, 1.3×, ±₹0.25 cr are Raj-approved choices → must be listed on Page 5 / PDF as assumptions.
+- **Verified:** Base net 2.00 good; Pessimistic −2.20 bad (over random +0.39 good); Optimistic 8.18 good; recall lift 1.51× good.
+- **Open:** screenshots of Pages 0/3/4/5 with colours not taken (Raj was using the PC). Constructive note to Raj: dashboard is now FROZEN — next is Day 7.

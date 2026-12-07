@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "wi_lgd",
   "position": {
     "x": 24,
     "y": 258,
     "z": 4000,
-    "width": 300,
     "height": 146,
+    "width": 300,
     "tabOrder": 4000
   },
   "visual": {
@@ -27,13 +27,13 @@
                 }
               },
               "queryRef": "LGD.LGD",
-              "nativeQueryRef": "LGD"
+              "nativeQueryRef": "LGD",
+              "active": true
             }
           ]
         }
       }
     },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "data": [
         {
@@ -132,6 +132,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

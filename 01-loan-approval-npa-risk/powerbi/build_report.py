@@ -172,16 +172,27 @@ def chart(vtype, roles, objects=None, container=None, sort=None):
     return v
 
 
+# KPI status (benchmark-based): value colour + action subtitle come from DAX measures
+# good = cyan ▲, watch = amber ●, bad = coral ▼, neutral = light grey (no benchmark / = benchmark)
+KPI_STATUS = {"Default Rate": "Default", "Recall at Capacity": "Recall",
+              "Net Value (₹ cr)": "Net", "Model Value over Random (₹ cr)": "Over"}
+
+
 def card(measure, ttl, subtitle=None, font=None, wrap=False):
     labels = {"labelDisplayUnits": {"expr": {"Literal": {"Value": "1D"}}}}
+    st = KPI_STATUS.get(measure)
+    if st:
+        labels["color"] = {"solid": {"color": {"expr": M(f"KPI Color {st}")}}}
     if font:
         labels["fontSize"] = {"expr": {"Literal": {"Value": f"{font}D"}}}
     objects = {"categoryLabels": [{"properties": {"show": lit(False)}}],
                "labels": [{"properties": labels}]}
     if wrap:
         objects["wordWrap"] = [{"properties": {"show": lit(True)}}]
-    return chart("card", {"Values": [proj(M(measure))]}, objects=objects,
-                 container=title(ttl, subtitle=subtitle))
+    container = title(ttl, subtitle=subtitle)
+    if st:
+        container["subTitle"] = [{"properties": {"show": lit(True), "text": {"expr": M(f"KPI Action {st}")}}}]
+    return chart("card", {"Values": [proj(M(measure))]}, objects=objects, container=container)
 
 
 LINEAR = {"lineStyles": [{"properties": {"lineChartType": lit("linear")}}]}
@@ -277,13 +288,14 @@ def build_pages():
     p0.add("kpi_net", 1278, 376, 300, 130, card("Net Value (₹ cr)", "Net value @20%"))
     p0.add("kpi_over", 1596, 376, 300, 130, card("Model Value over Random (₹ cr)", "Model vs random",
                                                   "expected-value benchmark"))
-    p0.add("decision", 1278, 524, 618, 444, textbox([
-        ("Recommendation", 15, CYAN, True),
-        ("2–3 month controlled pilot: review the Red + Amber bands (top 20%) before disbursal.", 13, TEXT, False),
-        ("Risk", 15, CYAN, True),
-        ("LGD and the share of loss a review prevents are unknown. Pessimistic levers → −₹2.20 cr.", 13, TEXT, False),
-        ("Ask", 15, CYAN, True),
-        ("Approve the pilot with a control group; scale only if prevent ≥ 12%.", 13, TEXT, False)]))
+    p0.add("action_now", 1278, 524, 618, 150, card("KPI Action Detail", "Abhi kya karein (live)", font=11, wrap=True))
+    p0.add("decision", 1278, 692, 618, 276, textbox([
+        ("Recommendation", 13, CYAN, True),
+        ("2–3 month controlled pilot: review the Red + Amber bands (top 20%) before disbursal.", 11, TEXT, False),
+        ("Risk", 13, CYAN, True),
+        ("LGD and the share of loss a review prevents are unknown. Pessimistic levers → −₹2.20 cr.", 11, TEXT, False),
+        ("Ask", 13, CYAN, True),
+        ("Approve the pilot with a control group; scale only if prevent ≥ 12%.", 11, TEXT, False)]))
     p0.add("footnote", 24, 986, 1872, 60, textbox([
         ("First-EMI default, not NPA (90+ DPD). Exposure ≠ loss ≠ NPA. Model: XGBoost, out-of-time October 2018 "
          "(98,364 loans). Every number is computed from the data; levers are assumptions.", 10, MUTED, False)]))

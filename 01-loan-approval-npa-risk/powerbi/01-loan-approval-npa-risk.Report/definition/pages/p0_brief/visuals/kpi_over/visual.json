@@ -57,6 +57,22 @@
                   "Value": "1D"
                 }
               }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "KPI Color Over"
+                    }
+                  }
+                }
+              }
             }
           }
         }
@@ -95,8 +111,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'expected-value benchmark'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "KPI Action Over"
                 }
               }
             }

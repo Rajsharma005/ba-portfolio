@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "wi_margin",
   "position": {
     "x": 24,
     "y": 574,
     "z": 6000,
-    "width": 300,
     "height": 146,
+    "width": 300,
     "tabOrder": 6000
   },
   "visual": {
@@ -27,13 +27,13 @@
                 }
               },
               "queryRef": "Margin.Margin",
-              "nativeQueryRef": "Margin"
+              "nativeQueryRef": "Margin",
+              "active": true
             }
           ]
         }
       }
     },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "data": [
         {
@@ -132,6 +132,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

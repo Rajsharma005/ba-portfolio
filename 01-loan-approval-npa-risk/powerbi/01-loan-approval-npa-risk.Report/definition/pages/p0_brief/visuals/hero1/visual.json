@@ -57,6 +57,22 @@
                   "Value": "1D"
                 }
               }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "KPI Color Default"
+                    }
+                  }
+                }
+              }
             }
           }
         }
@@ -95,8 +111,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'har 5 mein se ~1 borrower'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "KPI Action Default"
                 }
               }
             }

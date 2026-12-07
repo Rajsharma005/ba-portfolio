@@ -104,3 +104,13 @@ WF Value (₹ cr) =
         "Good margin lost", - [Good Margin Lost (₹ cr)],
         "Review cost", - [Review Cost (₹ cr)] )
 // Verified 7 Dec (DAX): net @20% Base 2.00 · Pessimistic −2.20 · Optimistic 8.18; waterfall total = net.
+
+// ---------- KPI status (benchmark-based colour + icon + action) — added 7 Dec ----------
+// Thresholds (Raj approved; they are choices, not data facts — listed as assumptions):
+//   Default rate vs overall 21.71%: < −2 pp good · ±2 pp watch · > +2 pp bad · = overall → neutral
+//   Recall lift vs random (= capacity %): ≥ 1.3× good · 1.0–1.3× watch · < 1 bad
+//   Net value vs break-even: > ₹0.25 cr good · ±₹0.25 cr watch · < −₹0.25 cr bad
+//   Model over random: > 0 good · < 0 bad
+// Colours: good #00FBFB ▲ · watch #FFB000 ● · bad #FF6B6B ▼ · neutral #C8CDD3 (icon so colour is never the only cue)
+// Measures (folder "KPI Status"): KPI Status/Color/Action × {Default, Recall, Net, Over} + KPI Action Detail (Page 0).
+// Verified 7 Dec (DAX): Base/Optimistic/Custom net → good; Pessimistic −2.20 → bad; recall lift 1.51× → good.

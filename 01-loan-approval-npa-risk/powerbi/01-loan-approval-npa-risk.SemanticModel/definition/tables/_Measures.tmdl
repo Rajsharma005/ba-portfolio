@@ -143,6 +143,96 @@ table _Measures
 		displayFolder: 05 Labels & Tooltips
 		lineageTag: 105cd404-9bca-44b9-b508-948262c9f66b
 
+	measure 'KPI Status Default' =
+			VAR d = [Default Rate vs Overall (pp)]
+			RETURN IF ( ISBLANK ( [Default Rate] ) || ABS ( d ) < 0.005, "neutral", IF ( d < -2, "good", IF ( d > 2, "bad", "watch" ) ) )
+		displayFolder: KPI Status
+		lineageTag: 6150eefd-9118-400a-9b66-4228f60885e0
+
+	measure 'KPI Status Recall' =
+			VAR cap = 'Capacity'[Capacity Value] / 100
+			VAR lift = DIVIDE ( [Recall at Capacity], cap )
+			RETURN IF ( cap = 0, "neutral", IF ( lift >= 1.3, "good", IF ( lift >= 1, "watch", "bad" ) ) )
+		displayFolder: KPI Status
+		lineageTag: 3136e0aa-0e63-4156-a55a-d5ef75f38f78
+
+	measure 'KPI Status Net' =
+			VAR n = [Net Value (₹ cr)]
+			RETURN IF ( n > 0.25, "good", IF ( n < -0.25, "bad", "watch" ) )
+		displayFolder: KPI Status
+		lineageTag: 99df07fd-7e3d-481f-94ad-db3316f53118
+
+	measure 'KPI Status Over' =
+			VAR n = [Model Value over Random (₹ cr)]
+			RETURN IF ( n > 0, "good", IF ( n < 0, "bad", "watch" ) )
+		displayFolder: KPI Status
+		lineageTag: 644aff9f-0718-418a-9fe6-c18ea63027f9
+
+	measure 'KPI Color Default' = SWITCH ( [KPI Status Default], "good", "#00FBFB", "watch", "#FFB000", "bad", "#FF6B6B", "#C8CDD3" )
+		displayFolder: KPI Status
+		lineageTag: afd5f82d-b3f6-4dc2-8a07-34cee484e504
+
+	measure 'KPI Color Recall' = SWITCH ( [KPI Status Recall], "good", "#00FBFB", "watch", "#FFB000", "bad", "#FF6B6B", "#C8CDD3" )
+		displayFolder: KPI Status
+		lineageTag: 8e921e25-2290-482f-adf1-9f27e0d1662e
+
+	measure 'KPI Color Net' = SWITCH ( [KPI Status Net], "good", "#00FBFB", "watch", "#FFB000", "bad", "#FF6B6B", "#C8CDD3" )
+		displayFolder: KPI Status
+		lineageTag: ac1a2345-c059-4185-8558-57cb3232212f
+
+	measure 'KPI Color Over' = SWITCH ( [KPI Status Over], "good", "#00FBFB", "watch", "#FFB000", "bad", "#FF6B6B", "#C8CDD3" )
+		displayFolder: KPI Status
+		lineageTag: 1587ac17-8126-43bf-a3be-4df8fe472e04
+
+	measure 'KPI Action Default' =
+			VAR dd = FORMAT ( [Default Rate vs Overall (pp)], "+0.0;-0.0" )
+			RETURN SWITCH ( [KPI Status Default],
+			    "good", "▼ " & dd & " pp vs overall — low-risk segment",
+			    "bad", "▲ " & dd & " pp vs overall — Amber review mein daalo",
+			    "watch", "● " & dd & " pp — overall ke ±2 pp andar",
+			    "● Portfolio average = benchmark " & FORMAT ( [Overall Default Rate], "0.00%" ) )
+		displayFolder: KPI Status
+		lineageTag: 466ddf75-87aa-4138-b370-e2cef8574889
+
+	measure 'KPI Action Recall' =
+			VAR lift = FORMAT ( DIVIDE ( [Recall at Capacity], 'Capacity'[Capacity Value] / 100 ), "0.00" )
+			RETURN SWITCH ( [KPI Status Recall],
+			    "good", "▲ Random se " & lift & "× defaulters pakde",
+			    "watch", "● Random se sirf " & lift & "× — model/capacity dekho",
+			    "bad", "▼ Random se bhi kam — model mat use karo",
+			    "● Capacity 0% — koi review nahi" )
+		displayFolder: KPI Status
+		lineageTag: 5c8be3bb-5472-4cb4-b98b-d384f38b7e7a
+
+	measure 'KPI Action Net' =
+			SWITCH ( [KPI Status Net],
+			    "good", "▲ Break-even se upar — pilot chalao",
+			    "watch", "● Break-even ke paas — levers verify karo",
+			    "▼ Loss — scale mat karo, pehle pilot" )
+		displayFolder: KPI Status
+		lineageTag: b0d9e4c7-5831-45e3-975d-f722829399e0
+
+	measure 'KPI Action Over' =
+			SWITCH ( [KPI Status Over],
+			    "good", "▲ Model random review se behtar",
+			    "bad", "▼ Random review se bhi kharab",
+			    "● Random ke barabar" )
+		displayFolder: KPI Status
+		lineageTag: d51af183-b15e-4a82-8f51-7cae7d0b8218
+
+	measure 'KPI Action Detail' =
+			VAR sc = SELECTEDVALUE ( Scenario[Scenario], "Base" )
+			VAR cap = FORMAT ( 'Capacity'[Capacity Value], "0" )
+			VAR net = FORMAT ( [Net Value (₹ cr)], "₹0.00 cr;−₹0.00 cr" )
+			VAR ovr = FORMAT ( [Model Value over Random (₹ cr)], "+₹0.00 cr;−₹0.00 cr" )
+			VAR head = sc & " levers, top " & cap & "% review: net " & net & "/month, random se " & ovr & ". "
+			RETURN SWITCH ( [KPI Status Net],
+			    "good", "▲ " & head & "Kya karein: 2–3 month control-group pilot; asli LGD aur prevent % measure karo; tabhi scale.",
+			    "watch", "● " & head & "Kya karein: scale se pehle pilot mein prevent % aur review cost measure karo; Page 3 curve par chhoti capacity try karo.",
+			    "▼ " & head & "Kya karein: scale mat karo. Review cost ghatao, Page 3 par sirf Red band (top 5%) try karo, pilot mein prevent % measure karo." )
+		displayFolder: KPI Status
+		lineageTag: 285c32f4-340e-4061-abb8-2ee646e5d41e
+
 	column Dummy
 		dataType: int64
 		isHidden
