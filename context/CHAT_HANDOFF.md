@@ -27,3 +27,24 @@ Append-only. Newest entry at the bottom. Claude Code: read this at session start
 - Website hosting: Wix vs Netlify/Vercel (decide before viewer build).
 - Is artcraft MCP connected in Claude Code? (`claude mcp list`)
 - Folder lives in OneDrive — consider moving to C:\Users\rajlo\ba-portfolio (sync locks with .venv).
+
+## 2026-12-07 01:30 — Chat review of Day 1–6 (Project 01)
+Verdict: work quality is senior-level (OOT split, bootstrap CIs, honest "assumptions set the how-much", pilot recommendation). Apply:
+1. **Raj must own every decision.** Before Day 7, create `01-loan-approval-npa-risk/INTERVIEW_PREP.md`: 12 likely interview questions (why OOT split, why PR-AUC not accuracy, why XGB over LR at +0.0109 PR-AUC, why AUC 0.63 is still useful, exposure vs loss vs NPA, why pilot, what LGD means, why age/pincode excluded, calibration drift, band logic, break-even 12%, limitations) with short Hinglish answers grounded in our numbers. Raj will rehearse these.
+2. **Pilot power calculation:** add to impact.md — how many reviewed vs standard files per arm (and months) are needed to detect the break-even prevent rate (12%) on first-EMI default with 80% power, α=0.05. Compute in code; state assumptions.
+3. **Headline discipline:** lead with "XGBoost vs random +₹1.22 cr/month (base, ₹ assumed)" + "review pays only if prevent ≥12%". Do NOT lead with the 76% peak or ₹8.18 cr optimistic number anywhere (case study, PDF, reel, LinkedIn).
+4. **Day 7 must include** the Excel workbook (Raw sample → KPI calc with live formulas → capacity what-if → assumptions) and the 5–6 page PDF — both still missing.
+5. **Context window:** Claude Code is near auto-compact. After writing SESSION_LOG, start a fresh session (/clear) — CLAUDE.md + context/ files carry continuity.
+6. **Schedule:** Project 01 is now AHEAD of plan (Days 1–6 done 7 Dec vs planned 4–10 Dec). No tracker date shift needed.
+
+## 2026-12-07 14:25 — Power BI model script (written by chat Claude)
+- Created `01-loan-approval-npa-risk/powerbi/model_setup.tmdl` (createOrReplace): `_Measures` table (all measures.dax measures, display folders 01–05, format strings), 6 what-if tables (GENERATESERIES + `<Name> Value` measure with defaults), `dim_ltv_band` + `dim_bureau_band` (sort order), relationships (fact_oct_scores↔fact_loans 1:1 both; fact_loans → dims). Existing fact/ref tables NOT touched.
+- Raj loads the 8 CSVs from powerbi/data, pastes this script in TMDL view → Apply. If it errors, fix the script (keep it safe: never createOrReplace an existing fact/ref table). Visual axes must use dim_ltv_band[ltv_band] / dim_bureau_band[bureau_band] for correct sort.
+- Please commit this file + the CHAT_HANDOFF change.
+
+## 2026-12-07 14:30 — Power BI automation decision
+- Raj wants zero manual Power BI modeling. Use Microsoft's **Power BI Modeling MCP server** (public preview) from Claude Code:
+  `claude mcp add powerbi-modeling -- npx -y @microsoft/powerbi-modeling-mcp@latest --start` (Windows: may need `cmd /c npx ...`). Needs Node.js + Power BI Desktop open with the file saved.
+- First tasks via MCP: (1) list relationships, delete every auto-detected relationship involving ref_* tables; keep only fact_oct_scores↔fact_loans (1:1, both) + fact_loans→dim_ltv_band + fact_loans→dim_bureau_band. (2) Run DAX queries to validate expected_values.json (Loans 233154, Default Rate 21.71%, Exposure 284.79, Flagged 19673, Net 2.00 at defaults) and report pass/fail.
+- MCP edits the semantic model only — not visuals. Visual automation later via PBIP/PBIR files.
+- Future projects: Raj turns off File → Options → Current file → Data Load → "Autodetect new relationships" (and in Global options).

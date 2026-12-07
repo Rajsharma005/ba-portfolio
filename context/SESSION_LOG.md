@@ -44,3 +44,10 @@ Append-only. One entry per session: date | project/day | done | decisions + reas
 - **Verified numbers:** see `powerbi/data/expected_values.json` (net 20% base 2.00 cr; flagged 19,673; caught 6,981; recall 30.18%).
 - **Open questions:** no public India two-wheeler LGD found (web search 7 Dec) — ranges stay judgement; Raj to build .pbix in Power BI Desktop.
 - **Next step:** Raj builds .pbix from the spec and checks it against expected_values.json; then Day 7 case study + publish.
+
+## 2026-12-07 | Project 01 (L&T) | Power BI Modeling MCP setup
+- **Done:** verified `@microsoft/powerbi-modeling-mcp` v1.0.1 (Microsoft maintainers, repo microsoft/powerbi-modeling-mcp); Node v26.14.0. Added MCP `powerbi-modeling` (local scope) via PowerShell: `cmd /c npx -y @microsoft/powerbi-modeling-mcp@latest --start` → Connected. Committed `powerbi/model_setup.tmdl` + CHAT_HANDOFF entries.
+- **Decisions + reasons:** add via PowerShell, not Git Bash (Git Bash rewrites `/c` → `C:/`, connection timed out).
+- **Verified numbers:** none new.
+- **Open questions:** .pbix not yet saved inside `01-loan-approval-npa-risk/powerbi/` (PBIDesktop running). dim_ltv_band / dim_bureau_band exist only if model_setup.tmdl was applied.
+- **Next step:** restart Claude Code → MCP tools load → clean relationships + DAX validation vs expected_values.json (pass/fail table).
