@@ -189,3 +189,9 @@ Append-only. One entry per session: date | project/day | done | decisions + reas
 - **Done:** templates/pdf_report.py now uses the dashboard palette (white page, dark text, blue #1F4E79 highlight, green/amber/red by benchmark, grey context); added `status_color()` (±2 pp = amber). Old colour names kept as aliases. build_pdf.py: bureau and enquiries charts coloured vs the 21.71% average with the key written in words; signals grey + one blue; XGBoost = grey, random = light grey dashed. Page 6 now embeds the new light dashboard screenshot.
 - **Verified:** rebuild prints the same numbers (net 20% 1.9522, Red 5% 0.6475, over random 1.1888, recall 29.48%). Plex has no ▲●▼ glyphs in matplotlib, so the charts use words.
 - **Next:** README case study → trackers. Pushes pending Raj's OK (1b119a7 + this commit).
+
+## 2026-12-11 ~23:05 | Project 01 · README case study
+- **Done:** pushed 1b119a7 + 999e1ef. README rewritten as the case study (Business question → Data → Method → Dashboard → Decision → ₹ impact → Limitations → Reproduce), champion numbers throughout. Old Day 1–5 README moved with `git mv` to WORKLOG.md (nothing deleted) + a note that its Section 6 XGBoost numbers are superseded.
+- **Verified:** new `report/check_readme.py` recomputes 62 README numbers from the JSONs and fact_oct_scores.csv → 62/62 match (e.g. net 1.95 = 3.18 − 0.64 − 0.59, +₹1.19 cr vs random, +₹0.47 cr vs rule, Red 4,918 / 40.89%).
+- **Decision:** README carries no "~190 files a working day" figure (no computed source; the dashboard ask text has it, open question whether to back it with a calc).
+- **Next:** trackers (shift dates, Done = Yes) → Project 01 wrap-up (blog day 6–7 drafts, memory update).

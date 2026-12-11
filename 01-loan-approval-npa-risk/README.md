@@ -1,155 +1,127 @@
-# Project 01 — Vehicle Loan Early-Default Risk: which two-wheeler loans should an NBFC flag before disbursal?
+# Vehicle Loan Early-Default Risk: which new two-wheeler loans deserve a second look?
 
-> Status: **Day 5 of 7 — Business translation done (7 Dec 2026).** Model, dashboard and ₹ impact come later.
-> Every number below is computed by `notebooks/01_data_profile.py` (see `data/profile.json`).
+**Flagship project 01** · Credit risk · Logistic regression (champion) vs XGBoost (challenger) · Power BI · ₹ figures assumed (see Data)
 
-## ⚠️ Scope note (read first)
-- **Dataset swap:** The first version used Dream Housing Finance (614 rows, approval label only, no default). It could not support a risk claim, so it was replaced with the L&T vehicle-loan data. Old work: [`../archive/01-loan-approval-dream-housing/`](../archive/01-loan-approval-dream-housing/).
-- **What the target means:** `loan_default` = 1 when the borrower **missed the first EMI on its due date**. This is an *early-default* signal. It is **not** NPA (RBI classifies an asset as NPA when it is overdue for more than 90 days). So we say "first-EMI default risk / NPA early warning", never "NPA prediction".
-- **Licence:** Kaggle lists it as *Other (specified in description)*, but the description (checked 7 Dec 2026) contains **no licence terms**. So the raw data stays out of git, the source is attributed, and the repo is not made public until Raj decides.
-- **Units:** amounts are not labelled in the source. Values fit rupee two-wheeler loans (median disbursed 53,803), so ₹ is used as a **stated assumption**.
+> **Big idea:** a simple, explainable score ranks each month's new loans. Reviewing the riskiest 20% catches **29.48%** of first-EMI defaulters (**1.47×** random checks). Under stated assumptions, that is worth **₹1.19 cr** a month more than random review. Whether review pays at all depends on one number nobody has measured yet, so the ask is a **3-month randomised pilot**, not a rollout.
 
-## 1. Business Understanding
-
-### SCQA
-- **Situation:** L&T Financial Services gives two-wheeler loans through dealers and branches across India. In this sample, **2,33,154 loans** were disbursed between **1 Aug and 31 Oct 2018**, worth **₹1,267.36 crore** in total (assuming ₹).
-- **Complication:** **21.71% of borrowers (50,611) missed their very first EMI.** Those loans account for **₹284.79 crore (22.47%)** of the amount disbursed. This is **exposure**, not loss and not NPA, because recoveries and later repayments are unknown. Risk assessment is hard because **55.66% of applicants (1,29,785) have no usable bureau score**: 50.16% have no bureau history at all and the rest are "Not Scored". A bureau-score-only rule therefore cannot screen most of the book.
-- **Question:** *Using only information available at disbursal, which applicants are most likely to miss their first EMI, and how should the lender act on that (extra checks, lower LTV, or decline) without losing too many good borrowers?*
-- **Answer:** _To be written after EDA + model (Day 2–5). Hypotheses to test: LTV, bureau band, recent delinquencies and enquiry count are associated with first-EMI default; "no bureau history" needs its own treatment._
-
-### Stakeholders
-| Stakeholder | What they need | How this project helps |
-|---|---|---|
-| Chief Risk Officer / credit policy | Fewer early defaults without choking volume | Risk bands + LTV/score cut-off what-if with ₹ trade-off |
-| Credit underwriters | Know which files need extra checks | Pre-disbursal risk score with top reasons per applicant |
-| Collections team | Who to call *before* the first EMI date | Ranked "pre-EMI reminder" list for the highest-risk band |
-| Branch & dealer (supplier) managers | Which branches/dealers bring risky loans | Segment view by branch / dealer (as monitoring, not as a customer score) |
-| Compliance / fair lending | Explainable, non-discriminatory decisions | Age, pincode and employee ID are reported but **not** used as drivers |
-
-### KPI tree
-```
-North-star: ₹ lost to early default ↓ while good-loan volume is protected
-├── Risk
-│   ├── First-EMI default rate (baseline 21.71%)
-│   └── ₹ exposure to first-EMI defaulters (baseline ₹284.79 cr = 22.47% of book, ₹ assumed; exposure ≠ loss ≠ NPA)
-├── Model quality (on out-of-time hold-out, never accuracy as headline)
-│   ├── Recall on defaulters at a chosen review capacity
-│   ├── Precision in the "high-risk" band
-│   └── PR-AUC (baseline = default rate 0.2171) and ROC-AUC / Gini
-├── Business trade-off
-│   ├── % of good borrowers flagged (lost/delayed volume)
-│   └── Net ₹ = avoided default exposure − margin lost on good loans flagged (assumptions stated)
-└── Coverage & fairness
-    ├── Score quality for "no bureau history" applicants (55.66% unscored)
-    └── Default-rate gaps by age band / state (monitored, not used as drivers)
-```
-
-### Success criteria (set before modelling, so we can't move the goalposts)
-1. **Out-of-time test:** train on Aug–Sep 2018, test on Oct 2018. The provided test file (Nov 2018) has no labels, so October stands in for "the future".
-2. Beat two baselines on PR-AUC and on recall at a fixed review capacity: (a) the default rate, i.e. random flagging; (b) a simple rule built from bureau band + LTV.
-3. Driver claims say "associated with", never "causes".
-4. Every ₹ figure lists its assumptions: unit = ₹, recovery rate, margin per good loan.
-
-## 2. Data Understanding
-- Data dictionary (auto-generated): [`data_dictionary.md`](data_dictionary.md)
-- Cleaning decisions + reasons: [`cleaning_log.md`](cleaning_log.md)
-- Raw files: `data/raw/` (not in git; re-create with `tools/fetch_datasets.py --project 1`). Source + SHA-256: [`data/raw/SOURCE.md`](data/raw/SOURCE.md)
-
-| Quick fact | Value |
+| Deliverable | Where |
 |---|---|
-| Rows × columns (train) | 2,33,154 × 41 |
-| First-EMI default | 50,611 (21.71%) |
-| Default % by month (Aug / Sep / Oct 2018) | 21.57% / 19.19% / 23.51% |
-| Missing values | Only `Employment.Type`: 7,661 (3.29%) |
-| No bureau history (score = 0) | 1,16,950 (50.16%) |
-| DOB parsed into the future (2-digit year bug) | 19,866 (8.52%) → fixed by −100 years |
-| Constant column | `MobileNo_Avl_Flag` (always 1) |
+| 6-page PDF report | [`report/Project01_Vehicle_Loan_Early_Default_Report.pdf`](report/Project01_Vehicle_Loan_Early_Default_Report.pdf) |
+| Power BI dashboard (6 pages + drill-through + tooltip) | [`powerbi/`](powerbi/) (PBIP, rebuilt by `build_report.py`) · screenshots in [`report/figures/`](report/figures/) |
+| ₹ impact, sensitivity and pilot design | [`impact.md`](impact.md) |
+| Verified findings with exact answers | [`golden_tests.md`](golden_tests.md) |
+| Interview Q&A | [`INTERVIEW_PREP.md`](INTERVIEW_PREP.md) |
+| Day-by-day work log | [`WORKLOG.md`](WORKLOG.md) |
 
-## 3. EDA — Day 2 findings
-Notebook: [`notebooks/03_eda.ipynb`](notebooks/03_eda.ipynb) · numbers: `data/eda_results.json` · charts: `report/figures/` · clean data: `data/clean/loans_clean.csv` (2,33,154 × 51, not in git; the notebook re-creates it).
-Signals are ranked by **effect size**, because with 2.3 lakh rows almost every gap has p ≈ 0. Only segments with n ≥ 1,000 are counted. All findings are associations, not causes.
+---
 
-| # | Finding | Evidence | Chart |
-|---|---|---|---|
-| 1 | **Half the book has no bureau history, and those borrowers default more than average:** 23.13% vs 21.71% overall. The scored bands climb steadily from Very Low 15.81% to Very High 30.18%. | No history n = 1,16,950 (50.16%); Very Low n = 50,728; Very High n = 9,910 | `01_bureau_band.png` |
-| 2 | **LTV works as a risk lever even without a bureau score.** Default rises from 13.90% at LTV ≤60 to 26.00% at 85–90. For no-history borrowers it rises from 14.28% to 29.69%. | n = 26,089 (≤60) / 35,023 (85–90); the 90–95 band (n = 883) is flagged as small | `02_ltv_band.png` |
-| 3 | **More loan enquiries go with more risk.** Default is 21.07% with 0 enquiries and 34.93% with 4+. | n = 2,01,961 vs 1,732 | `03_enquiries.png` |
-| 4 | **Same product, different state.** State 13 defaults at 30.66% vs State 10 at 17.56%. Across branches with n ≥ 1,000, default ranges 13.34%–34.39% (median 20.80%). | n = 17,884 / 3,605; 59 branches | `04_state.png` |
-| 5 | **No single magic signal.** The largest gaps are bureau band 14.37 pp, enquiries 13.86 pp, state 13.1 pp and LTV 12.1 pp. Employment type (2.42 pp) and PAN (0.32 pp) barely matter. | 13 signals compared | `05_signal_ranking.png` |
+## 1. Business question
 
-**Supporting facts**
-- Larger loans default more: 15.39% in the smallest amount quintile vs 25.87% in the largest. Amount is partly tied to LTV (Spearman 0.42), so the two are not independent signals.
-- Borrowers with an overdue account default at 27.12% vs 20.99% without (n = 27,243). Borrowers delinquent in the last 6 months default at 27.09% vs 21.25% (n = 18,195).
-- KYC: Aadhaar not shared → 25.64% default (n = 37,230). Most of these borrowers shared a Voter ID instead (31,532 rows), so the Aadhaar and Voter ID gaps are largely the same group of people.
-- Month: Aug 21.57%, Sep 19.19%, Oct 23.51%. The October out-of-time test month is harder than the training months, so the test is a fair stress test.
+| SCQA | |
+|---|---|
+| **Situation** | L&T Financial Services lends for two-wheelers through dealers and branches. This sample has **2,33,154 loans** disbursed Aug–Oct 2018, **₹1,267.36 cr** in total. |
+| **Complication** | **21.71%** of borrowers (50,611) missed their very first EMI. Loans to them total **₹284.79 cr**: exposure, not loss and not NPA. **55.66%** of applicants have no usable bureau score, so a bureau-score rule cannot screen most of the book. |
+| **Question** | Using only what is known at disbursal, which loans should underwriting review first, and is that review worth its cost? |
+| **Answer** | Rank every month's loans with the logistic champion. Review the Red band (riskiest 5%) first, then add Amber (next 15%). Run it as a randomised pilot and scale only if the measured benefit clears break-even. |
 
-**Fairness (reported, not modelled):** Default falls with age, from 24.08% (18–25) to 19.84% (45+), a 4.24 pp gap. Age stays out of the driver set (cleaning log #8). State and branch are monitoring views, not customer scores.
+**Who uses it:** the Chief Risk Officer (policy and the go / no-go call), underwriters (which files get extra checks), collections (pre-EMI reminder list) and compliance (explainable score; age, pincode and employee ID are not used as drivers).
 
-**Day 3 implications:** Treat "No history" as its own segment. Candidate features: LTV, bureau band, enquiries, overdue/delinquent flags and amount. Baseline rule to beat: bureau band + LTV band.
+**Target, said precisely:** `loan_default = 1` means the borrower missed the **first EMI**. That is an early-warning signal, not NPA (RBI: more than 90 days overdue).
 
-## 4. Baselines — Day 3 (out-of-time: train Aug–Sep 2018, test Oct 2018)
-Notebook: [`notebooks/04_baseline.ipynb`](notebooks/04_baseline.ipynb) · numbers: `data/baseline_results.json` · chart: `report/figures/06_gains_top20.png`.
-Train has 1,34,790 rows (20.39% default) and test has 98,364 rows (23.51% default). Review capacity = top 20% of files; **this is an assumption**, not a lender fact.
+## 2. Data
 
-| Approach | ROC-AUC | PR-AUC | Recall @ top 20% | Precision @ top 20% | Lift |
-|---|---|---|---|---|---|
-| A. Random flagging | 0.502 | 0.2361 | 20.03% | 23.54% | 1.00 |
-| B. Rule: bureau band × LTV band (learned on Aug–Sep) | 0.5861 | 0.2850 | 25.77% | 30.30% | 1.29 |
-| **C. Logistic Regression** (32 numeric + 3 categorical features) | **0.6217** | **0.3234** | **29.38%** | **34.54%** | **1.47** |
+| Fact | Value |
+|---|---|
+| Source | Kaggle, L&T Vehicle Loan Default Prediction (`mamtadhaker/lt-vehicle-loan-default-prediction`); raw files are not in git |
+| Rows × columns | 2,33,154 × 41, one row per loan |
+| First-EMI default | 50,611 (21.71%); Aug 21.57% · Sep 19.19% · Oct 23.51% |
+| No bureau history (score 0) | 1,16,950 (50.16%): a score of 0 means "no history", not "low score" |
+| Fixed in cleaning | 19,866 birth dates with a 2-digit-year bug (moved back 100 years; ages 18.0–69.1) |
+| Missing values | Only employment type: 7,661 (3.29%) |
 
-**Reading it honestly**
-- In the top 20% list, LR catches **6,796 of 23,130** October defaulters, vs **5,960** for the rule and **4,632** for random flagging.
-- The PR-AUC gain over the rule is real. In 500 bootstrap resamples of October, the mean gain is +0.0384, with a 95% CI of +0.0348 to +0.0418. The interval does not include 0.
-- **The signal is weak overall.** ROC-AUC 0.62 means first-EMI default is hard to predict from these fields. Most defaulters (about 70%) still fall outside the top-20% list. The claim stays "better prioritisation", not "accurate prediction".
-- **No overfitting:** PR-AUC is 0.297 on train and 0.323 on test. Test is higher partly because October has more defaults, and PR-AUC rises with the base rate.
+Every cleaning decision and its reason: [`cleaning_log.md`](cleaning_log.md) · column meanings: [`data_dictionary.md`](data_dictionary.md).
 
-**Leakage check ✅**
-- Train and test date ranges do not overlap, and 0 IDs are shared.
-- The best single feature (LTV) has a train AUC of only 0.573, so no feature "knows the answer".
-- All bureau fields are recorded "at the time of disbursement".
+**Two caveats stated up front.** Amounts carry no unit in the source; values fit rupee two-wheeler loans, so ₹ is an assumption. The Kaggle page states no licence terms, so the repository stays private.
 
-**Coefficients:** LTV, asset cost and disbursed amount are strongly linked (LTV ≈ loan ÷ asset value), so their individual signs must not be read on their own. They are interpreted together on Day 4 (SHAP / grouped importance).
+## 3. Method
 
-## 5. Model tuning — Day 4 (tune Aug → Sep, refit Aug–Sep, test once on Oct)
-Notebook: [`notebooks/05_model_tuning.ipynb`](notebooks/05_model_tuning.ipynb) · numbers: `data/model_results.json` · chart: `report/figures/07_grouped_importance.png` · October scores: `data/clean/oct_scores.csv` (not in git).
+1. **EDA by effect size, not p-values.** With 2.3 lakh rows almost every gap is "significant", so signals are ranked by the default-rate gap between their levels, counting only segments with n ≥ 1,000. The biggest gaps: bureau band 14.37 pp, enquiries 13.86 pp, LTV band 12.1 pp.
+2. **Out-of-time test.** Train on Aug–Sep 2018 (1,34,790 loans), test once on October (98,364 loans, 23,130 defaulters), the way the score would be used. Leakage check: no date overlap, 0 shared IDs, no feature fitted on October rows.
+3. **A ladder of models, judged on PR-AUC and recall at a fixed review capacity** (the target is imbalanced, so accuracy is never the headline):
 
-| Approach (Oct 2018, 98,364 loans) | ROC-AUC | PR-AUC | Recall @ top 20% | Precision @ top 20% | Defaulters caught |
-|---|---|---|---|---|---|
-| A. Random | 0.502 | 0.2361 | 20.03% | 23.54% | 4,632 |
-| B. Rule: bureau band × LTV | 0.5861 | 0.2850 | 25.77% | 30.30% | 5,960 |
-| C. Logistic Regression (C = 0.01) | 0.6216 | 0.3242 | 29.48% | 34.66% | 6,818 |
-| **D. XGBoost (tuned, 24 configs)** | **0.6337** | **0.3352** | **30.18%** | **35.49%** | **6,981** |
-
-**Reading it honestly**
-- **XGBoost wins, but only by a small margin over LR.** In 500 bootstrap resamples, its PR-AUC gain is +0.0109 (95% CI +0.0079 to +0.0137) and its recall@20% gain is +0.68 pp (95% CI +0.29 to +1.12 pp). Both intervals stay above 0, so the gain is real. In practice it means 163 extra defaulters caught in October.
-- **Some overfitting:** XGB PR-AUC is 0.384 on train vs 0.335 on October. Expected for trees; watch it when the model is refreshed.
-- **Tuning barely moves LR:** Sep PR-AUC is 0.2787–0.2793 across C = 0.01 to 10.
-- **Probabilities run low on October.** In every decile, the predicted rate is about 2.5–4 pp below the actual rate (decile 10: predicted 36.66% vs actual 39.25%), because October's default rate (23.51%) is higher than training's (20.39%). **Ranking is fine; raw probabilities must not be used as ₹ expected loss without recalibration.** Brier score 0.1737 vs 0.1808 for "predict the average".
-
-**Operating point = review capacity (XGBoost, October)**
-
-| Review top… | Files flagged | Defaulters caught (recall) | Precision | Good borrowers flagged |
+| October 2018, top 20% reviewed | ROC-AUC | PR-AUC | Recall | Defaulters caught |
 |---|---|---|---|---|
-| 5% | 4,918 | 2,096 (9.06%) | 42.62% | 2,822 |
-| 10% | 9,836 | 3,861 (16.69%) | 39.25% | 5,975 |
-| **20%** | 19,673 | 6,981 (30.18%) | 35.49% | 12,692 |
-| 30% | 29,509 | 9,894 (42.78%) | 33.53% | 19,615 |
-| 40% | 39,346 | 12,549 (54.25%) | 31.89% | 26,797 |
-| 50% | 49,182 | 15,016 (64.92%) | 30.53% | 34,166 |
+| Random review | 0.5020 | 0.2361 | 20.03% | 4,632 |
+| Rule: bureau band × LTV | 0.5861 | 0.2850 | 25.77% | 5,960 |
+| **Logistic regression (champion)** | **0.6216** | **0.3242** | **29.48%** | **6,818** |
+| XGBoost (challenger) | 0.6337 | 0.3352 | 30.18% | 6,981 |
 
-Every step up in capacity catches more defaulters but flags more good borrowers. The ₹ value of that trade-off is Day 5.
+4. **Champion choice.** XGBoost ranks slightly better (PR-AUC +0.0109, bootstrap 95% CI 0.0079–0.0137), but adds only **₹0.05 cr** at 20% review. The logistic scorecard gives reason codes a credit officer can explain. Swap rule: the challenger replaces it only after 3 months in a row of ≥ 10% more net value.
+5. **₹ translation on actual October outcomes**, not model probabilities (October risk was under-predicted by 2.6–4.0 pp per decile because the default rate drifted up). Net = loss avoided − margin lost on good borrowers who walk away − review cost. Five levers, each with low / base / high values, are listed in [`impact.md`](impact.md).
 
-**What drives the ranking** (grouped permutation importance: drop in October PR-AUC when a whole signal group is shuffled)
-- **LTV & loan size** is the largest group: 0.0459, i.e. 32% of the total drop.
-- Next come credit history depth (0.0297), overdue & delinquency (0.0186) and bureau score/band (0.0182).
-- Co-applicant/guarantor loans add almost nothing (0.0001).
-- These are associations, not causes.
+## 4. Dashboard
 
-## 6. Business translation — Day 5
-Full write-up: **[`impact.md`](impact.md)** · notebook: [`notebooks/06_business_impact.ipynb`](notebooks/06_business_impact.ipynb) · chart: `report/figures/08_net_value_by_capacity.png`.
+![Dashboard page 0: executive brief](report/figures/dashboard_p0_brief.png)
 
-- **Decision:** rank each month's loans and review the top 20%. Red = top 5% (default 42.62%), Amber = 5–20% (default 33.11%), Green = the rest (20.52%).
-- **₹ (October backtest, base assumptions, ₹ assumed):** net ₹2.00 cr at 20% review. That is ₹1.22 cr more than random review and ₹0.53 cr more than the bureau × LTV rule.
-- **Big caveat:** LGD and prevent rate decide whether review pays at all. With all levers pessimistic it is −₹2.20 cr; break-even prevent = 12%. Hence the recommendation is a **2–3 month controlled pilot** before scaling.
+| Page | Question it answers |
+|---|---|
+| 0 Brief | What do we ask for, what is it worth, and who misses the first EMI? |
+| 1 What | How big is the problem, by month, bureau band and state (drill-through to branch)? |
+| 2 Why | Which signals separate risk, and what does the model lean on? |
+| 3 What next | Pick a review capacity and the five levers: what is the net ₹ value, and which levers decide it? |
+| 4 How (model) | Model ladder, champion vs challenger, capacity trade-off |
+| 5 Method | Steps, assumptions, checks and limitations |
 
-## Next: Day 6 — Power BI dashboard (What / Why / What next + capacity & assumption what-if)
+**Interactions:** scenario buttons (Base / Pessimistic / Optimistic / Custom) synced across pages, what-if sliders for capacity and the five levers, drill-through from state to branch, a tooltip page on segment charts, and a page navigator.
+
+**Design rules:** light BI theme. Colour carries meaning against a benchmark: red = 2+ pp above the 21.71% average, amber = within 2 pp, green = below. Colour always comes with ▲ ● ▼ and words. Every value is checked against `powerbi/data/expected_values.json`.
+
+## 5. Decision
+
+**Bands (October, ranked by the champion):**
+
+| Band | Loans | Default rate | Action |
+|---|---|---|---|
+| Red · top 5% | 4,918 | 40.89% | Senior underwriter review before disbursal |
+| Amber · next 15% | 14,755 | 32.58% | Document + reference check, pre-EMI reminder call |
+| Green · rest | 78,691 | 20.73% | Standard process |
+
+**The ask: a 3-month phased, randomised pilot.** Month 1 on Red files; months 2–3 on Red + Amber. Each month, half of each band's files are reviewed and half follow today's process.
+
+**GO rule, fixed before the pilot starts:** scale only if the **lower 95% confidence limit** of the measured prevent rate is above break-even: **11.6%** for Red + Amber (**9.4%** for Red alone). If the true prevent rate is 15%, this design has power **0.82** (simulated).
+
+**Timing:** first-EMI outcomes arrive about a month after disbursal (an assumption to confirm with the lender), so the interim read is at the end of month 2 and the decision at the end of month 4.
+
+## 6. ₹ impact (October backtest, base levers, ₹ assumed)
+
+| Step, top 20% reviewed (19,673 files) | ₹ cr / month |
+|---|---|
+| Loss avoided (defaulter exposure × LGD 25% × prevent 30%) | 3.18 |
+| − Margin lost on good borrowers (margin 8% × 10% who walk away) | −0.64 |
+| − Review cost (19,673 files × ₹300) | −0.59 |
+| **= Net value** | **1.95** |
+
+- **₹1.19 cr** more than reviewing the same number of random files, and **₹0.47 cr** more than the bureau × LTV rule.
+- Month 1 alone (Red only): **₹0.65 cr**.
+- **The answer turns on two unmeasured levers.** Moving LGD alone from low to high swings the net from ₹0.04 cr to ₹3.86 cr; moving the prevent rate swings it from ₹0.36 cr to ₹4.07 cr. With every lever pessimistic it is **−₹2.26 cr**. That is why the pilot measures the prevent rate before anyone scales.
+
+Exposure ≠ loss ≠ NPA. These are one-month backtests under labelled assumptions, not forecasts.
+
+## 7. Limitations
+
+- Ranking power is modest (ROC-AUC 0.6216): about 70% of defaulters fall outside a 20% queue. The score prioritises; it does not predict.
+- Only three months of 2018 data: no seasonality and nothing after 2018.
+- All findings are associations. Only the randomised pilot can show what a review actually causes.
+- No public LGD figure for Indian two-wheeler loans was found, so every ₹ range is a judgement until the lender supplies its own.
+
+## 8. Reproduce
+
+```text
+python tools/fetch_datasets.py --project 1                 # raw data (not in git)
+python 01-loan-approval-npa-risk/notebooks/01_data_profile.py
+# run notebooks 03 → 06 (EDA, baselines, tuning, business impact)
+python 01-loan-approval-npa-risk/notebooks/07_export_powerbi.py   # Power BI tables + expected values
+python 01-loan-approval-npa-risk/notebooks/08_pilot_power.py      # pilot sample sizes and power
+python 01-loan-approval-npa-risk/report/build_pdf.py              # PDF report
+python 01-loan-approval-npa-risk/report/check_readme.py           # re-checks every number in this README
+```
