@@ -112,3 +112,11 @@ Append-only. One entry per session: date | project/day | done | decisions + reas
 - **Verified (code, fact_*.csv):** per 100 Oct loans: 23.51 defaulters → 24; caught in top 20 = 7.10 → 7; random 4.70 → 5; missed 17. Precision top 20% 35.49%. Waterfall 3.21 − 0.62 − 0.59 = 2.00. Break-even prevent rate 11.3% (base). Profiles: no history & LTV ≥85 29.60% (n 16,160); any overdue account 27.12% (27,243); no history 23.13% (1,16,950); very-low-risk bureau 15.81% (50,728); self-employed 22.77%, salaried 20.35%.
 - **Decisions:** keep dark brand (CLAUDE.md) over the reference's light theme; borrow its hero + callout + icon-chip + pill ideas, reject smoothed curves / donut / "2K" rounding / decorative photo.
 - **Open:** Raj to run a 10-second stakeholder test on the mockup; then build Page 0 in Power BI (icon array via DAX SVG), then other pages in English. Schedule: redesign ≈ 1–1.5 days; Day 7 shifts.
+
+## 2026-12-11 | Project 01 (L&T) | Stakeholder feedback on concept (VP Risk view)
+- **Feedback (pasted by Raj):** strong, trusted because of honest limits. Pushbacks: (1) ~20k pre-disbursal reviews/month = heavy ops load, dealer speed; (2) 1.51× is modest — why XGBoost over 2–3 simple rules? Nitpick: define Red + Amber on screen.
+- **Changes:** "The ask" is now a phased pilot — month 1 Red only (riskiest 5%, ~190 files per working day), add Amber (next 15%) if reviews don't slow disbursal; Red + Amber defined as riskiest 20%.
+- **Verified (code, October, base assumptions):** per working day (26/month): 5% = 189, 10% = 378, 20% = 757 files. Net ₹ cr: XGB 5% 0.69 · 10% 1.20 · 20% 2.00. Break-even share of flagged good customers walking away: 42.3% at 20%, 59.4% at 5% (assumed 10%).
+  Rules vs model at equal volume: "no history & LTV ≥85" 5,084 loans → 1,552 caught, net 0.39 vs XGB 2,147, net 0.70; "+ overdue account" 16,023 → 4,907, net 1.20 vs XGB 5,875, net 1.73; "+ bureau High/Very High" 17,354 → 5,295, net 1.29 vs XGB 6,287, net 1.83. Rule score top 20% net 1.48.
+  **Honest:** logistic regression at 20% = 6,818 caught, net 1.95 vs XGB 6,981, net 2.00 → the model beats rules clearly, but XGBoost's edge over logistic is small (+163 defaulters, +₹0.05 cr).
+- **Open:** decide whether to recommend logistic (scorecard, explainable, cheaper to maintain) as the deployable model with XGBoost as challenger → goes into INTERVIEW_PREP + Page 4.
