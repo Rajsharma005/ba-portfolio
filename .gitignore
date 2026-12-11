@@ -39,3 +39,6 @@ archive/*/data/raw/*
 # Power BI Project (PBIP) local caches
 **/.pbi/localSettings.json
 **/.pbi/cache.abf
+
+# Power BI binary: contains Kaggle data (licence unclear) — PBIP folders are the source of truth
+*.pbix

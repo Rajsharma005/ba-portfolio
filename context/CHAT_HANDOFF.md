@@ -75,3 +75,27 @@ Raj's goal: CEO-grade, creative, story-led, interactive. Current PBIP report (5 
 5. **Page 3 upgrade:** model vs random vs rule lines on the capacity curve (rule from ref_capacity_table if available), break-even annotation "prevent ≥ 12%".
 6. **Mobile layout** for Page 0 (recruiters open on phones).
 7. Re-validate every number against expected_values.json after changes; screenshot all pages to report/figures/dashboard_*.png for the case study + website.
+
+## 2026-12-07 19:35 — Chat check-in (design sprint)
+- Design sprint timebox (Raj-approved: 1 day) ENDS TONIGHT. Finish steps 2–5 tonight or drop what's left. 8 Dec = Day 7 no matter what: INTERVIEW_PREP.md → pilot power calc → Excel workbook → PDF report → case study.
+- Do NOT commit the .pbix (contains ~36 MB of Kaggle data; licence unclear). Add `*.pbix` to .gitignore — the PBIP folders are the source of truth.
+- 21 local commits unpushed. Before pushing, confirm with Raj that github.com/Rajsharma005/ba-portfolio is PRIVATE (licence "Other"); then push for backup.
+- Template rule: whatever design lands on Project 1 becomes build_report.py defaults for all 25 projects — keep it parameterised (titles, measures, colours from a config), not hard-coded to L&T.
+
+## 2026-12-11 16:40 — Page 0 fixes (spec written by chat Claude; Raj asked chat Claude to handle it)
+Already done by chat Claude: `*.pbix` appended to .gitignore (not committed — commit it). Repo visibility checked: github.com/Rajsharma005/ba-portfolio returns 404 to an unauthenticated request → PRIVATE → OK to push.
+Verified numbers (chat Claude, from powerbi/data/fact_oct_scores.csv, October 98,364 loans, base levers LGD 25 / prevent 30 / margin 8 / lost-good 10 / ₹300):
+| Model | Capacity | Flagged | Caught | Recall | Net ₹ cr |
+|---|---|---|---|---|---|
+| Logistic (champion) | 5% | 4,918 | 2,011 | 8.69% | 0.65 |
+| Logistic (champion) | 20% | 19,673 | 6,818 | 29.48% | 1.95 |
+| XGBoost (challenger) | 5% | 4,918 | 2,096 | 9.06% | 0.69 |
+| XGBoost (challenger) | 20% | 19,673 | 6,981 | 30.18% | 2.00 |
+Per 100 October loans, LR top 20 catches 6.93 → still "7" (picture unchanged).
+Tasks for Claude Code:
+1. Commit .gitignore + push (repo is private).
+2. Page 0 must show the CHAMPION (logistic) — the model we ask to deploy. Add an LR rank (from score_lr, same round(N×cap) rule) and LR versions of Flagged/Caught/Recall/Net/vs-random measures (via MCP); point Page 0 cards, waterfall and hero text at them. Re-verify against the table above (DAX random = expected value, so LR vs random ≈ 1.95 − 0.76 = 1.19).
+3. "What it is worth" card: show both "Month 1 · Red 5%: ₹0.65 cr" and "Full pilot · 20%: ₹1.95 cr" so the value matches The Ask.
+4. Footnote: "Score: logistic champion. XGBoost challenger adds ₹0.05 cr at 20% — below the 10% swap rule."
+5. Lift card: LR recall@20% 29.48% → 1.47× (verify in code). Keep Pages 3–4 showing both models.
+6. Screenshot Page 0 → report/figures, SESSION_LOG, commit, push. Then Day 7 (Excel workbook).
