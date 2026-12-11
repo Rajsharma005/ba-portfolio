@@ -162,3 +162,10 @@ Append-only. One entry per session: date | project/day | done | decisions + reas
 - **Lag:** first-EMI outcome ~1 month after disbursal (assumption; dataset has no due dates — confirm with lender) → interim read end of month 2, GO/no-go end of month 4.
 - **Champion sensitivity @20% (now in pilot_power.json):** base 1.95; LGD 0.04–3.86; prevent 0.36–4.07; all pessimistic −2.26 cr (Day 5 XGB figures were 0.08–3.93 / −2.20).
 - **Next:** 5–6 page PDF → README case study → trackers.
+
+## 2026-12-11 ~21:45 | Project 01 · Day 7 (PDF report)
+- **Done:** 0dadaa1 pushed. 6-page PDF `report/Project01_Vehicle_Loan_Early_Default_Report.pdf` built by `report/build_pdf.py` (every number read from data/*.json or recomputed from powerbi/data CSVs; 6 new English, champion-based charts `report/figures/pdf_c*.png`). Reusable brand kit `templates/pdf_report.py` + fonts `templates/fonts/` (IBM Plex Sans, JetBrains Mono; SIL OFL, licence files included). Dark brand theme (#0A0A0A, cyan).
+- **Found + fixed:** the pilot power calc assumed Red + Amber from month 1, but the locked plan is phased (month 1 Red, months 2–3 Red + Amber). Simulated the phased design (pooled RR, GO rule at 11.6%): power 0.82 at true prevent 15%, 1.00 at 20%+, 0.02 at break-even; 4 months → 0.93 at 15%. Added to 08_pilot_power.py / pilot_power.json, impact.md, INTERVIEW_PREP (timeline now shows Red → Red + Amber), PDF pages 1 and 5.
+- **PDF numbers checked against earlier verified values:** recall 29.48%, lift 1.474, net 20% ₹1.9522 cr, Red ₹0.6475 cr, random EV ₹0.7633 cr, over random ₹1.1888 cr, waterfall 3.18/−0.64/−0.59/1.95, bands as on Page 3.
+- **Tooling:** pypdfium2 installed in .venv (renders PDF pages for visual QA). JetBrains Mono has no ₹ glyph → template draws ₹ in Plex.
+- **Next:** README case study (Business Question → Data → Method → Dashboard → Decision → ₹ Impact) → trackers (shift dates).

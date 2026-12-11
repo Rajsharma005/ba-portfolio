@@ -55,6 +55,26 @@
       }
     }
   },
+  "phased_pilot": {
+    "design": "month 1 Red only; then Red + Amber each month; GO if lower 95% CL of pooled prevent > 20% break-even",
+    "break_even": 0.1158,
+    "files_per_arm_month1_red": 2459,
+    "files_per_arm_per_red_amber_month": 9836,
+    "power_by_true_prevent": {
+      "3_months_total": {
+        "break_even": 0.023,
+        "15pct": 0.822,
+        "20pct": 1.0,
+        "30pct": 1.0
+      },
+      "4_months_total": {
+        "break_even": 0.025,
+        "15pct": 0.932,
+        "20pct": 1.0,
+        "30pct": 1.0
+      }
+    }
+  },
   "champion_sensitivity_20pct_cr": {
     "base": 1.95,
     "all_pessimistic": -2.26,

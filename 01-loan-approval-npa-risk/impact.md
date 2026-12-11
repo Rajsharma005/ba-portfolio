@@ -107,6 +107,7 @@ Design: each month the champion ranks new loans; files in the pilot band are spl
 
 (α = 0.025 one-sided, which equals a two-sided 95% CI; power 80%; log risk-ratio test. Checked by simulating 20,000 pilots per row: power 0.80–0.81; if the true prevent equals break-even, GO happens only 2.4% of the time, as intended.)
 
+- **Phased pilot (the locked plan: month 1 = Red only, months 2–3 = Red + Amber):** simulated power of the GO rule on the pooled estimate (20,000 pilots) is **0.82 if the true prevent is 15%**, 1.00 at 20% or more, and 0.02 if it only equals break-even. A 4th month raises the 15% case to 0.93.
 - **Why 3 months:** only a 3-month Red + Amber pilot can pass GO when the true effect is a modest 15%. A real but small effect is the case that matters most.
 - **Outcome lag (~1 month):** first-EMI default is known only after the first EMI falls due, about a month after disbursal. *Assumption: the dataset has no due dates, so confirm the gap with the lender.* So the month-3 cohort can be read at about the **end of month 4**: an interim read after month 2 (month-1 cohort), and the GO / no-go decision at month 4.
 - **If no-go:** keep the ranked queue for monitoring only, and test a different action (e.g. the LTV cap) instead of more reviews.

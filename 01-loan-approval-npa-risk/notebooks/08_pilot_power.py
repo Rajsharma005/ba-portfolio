@@ -91,6 +91,35 @@ for name, cap in [("Red 5% (month 1)", 0.05), ("Red + Amber 20% (full pilot)", 0
     pr["go_rule_months_of_cohorts"] = {k: round(v / per_arm_month, 2) for k, v in pr["go_rule_n_per_arm"].items()}
     del pr["baseline_default_rate_exact"], pr["break_even_prevent_exact"]
 
+# --- Phased pilot (locked decision): month 1 = Red only, months 2–3 = Red + Amber. GO rule on the pooled estimate --
+# Both arms have the same band mix (randomised within band), so with a common relative effect the pooled risk ratio
+# equals the true one. Power by simulation (20,000 pilots), Katz CI on pooled counts. Break-even = 20% capacity (11.6%).
+import numpy as np
+rng = np.random.default_rng(42)
+red, ra = out["pilots"]["Red 5% (month 1)"], out["pilots"]["Red + Amber 20% (full pilot)"]
+g5, g20b = o[o["risk_rank_lr"] <= round(n * 0.05)], o[o["risk_rank_lr"] <= round(n * 0.20)]
+p_red, p_ra = g5["loan_default"].mean(), g20b["loan_default"].mean()
+n_red, n_ra = len(g5) // 2, len(g20b) // 2
+b20 = break_even(g20b)
+
+
+def phased_power(theta, ra_months, R=20000):
+    def draws(p, m):
+        return rng.binomial(m, p, R)
+    m_ctrl = n_red + ra_months * n_ra
+    x0 = draws(p_red, n_red) + draws(p_ra, ra_months * n_ra)
+    x1 = draws(p_red * (1 - theta), n_red) + draws(p_ra * (1 - theta), ra_months * n_ra)
+    lrr = np.log(x1 / x0); se = np.sqrt(1 / x1 - 1 / m_ctrl + 1 / x0 - 1 / m_ctrl)
+    return float(((1 - np.exp(lrr + za1 * se)) > b20).mean())
+
+
+out["phased_pilot"] = {
+    "design": "month 1 Red only; then Red + Amber each month; GO if lower 95% CL of pooled prevent > 20% break-even",
+    "break_even": round(b20, 4), "files_per_arm_month1_red": n_red, "files_per_arm_per_red_amber_month": n_ra,
+    "power_by_true_prevent": {f"{ra_m + 1}_months_total": {("break_even" if th == b20 else f"{int(th*100)}pct"): round(phased_power(th, ra_m), 3)
+                                                           for th in (b20, 0.15, 0.20, 0.30)} for ra_m in (2, 3)},
+}
+
 # --- Champion (logistic) sensitivity at 20%: one lever at a time + all pessimistic (for INTERVIEW_PREP) -----------
 A = json.loads((ROOT / "data" / "impact_results.json").read_text(encoding="utf-8"))["assumptions"]
 g20 = o[o["risk_rank_lr"] <= round(n * 0.20)]

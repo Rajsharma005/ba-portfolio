@@ -91,6 +91,7 @@ Matlab: "kuch effect hai" kaafi nahi hai. Pilot jo range dikhaye, uske **neeche 
 | 20% | 3,519 | 0.36 |
 | 30% (base) | 721 | 0.07 |
 
+- **Hamara pilot phased hai** (month 1 sirf Red, months 2–3 Red + Amber). Is design ka simulated power: asli prevent 15% → **0.82**, 20% ya zyada → 1.00, aur agar sirf break-even ke barabar → 0.02. 4th mahina jodne se 15% wala case 0.93 ho jaata hai.
 - Ek mahine mein har arm mein ~9,836 files aati hain. Agar effect sirf 15% hai, toh **3 mahine ke cohorts chahiye**, isliye pilot 3 mahine ka hai.
 - Agar asli prevent theek break-even ke barabar hai, toh GO sirf ~2.4% baar aata hai. Yeh jaan-boojh kar strict rakha hai.
 
@@ -98,9 +99,9 @@ Matlab: "kuch effect hai" kaafi nahi hai. Pilot jo range dikhaye, uske **neeche 
 
 | Month | Kya hota hai |
 |---|---|
-| 1 | Cohort 1 randomise |
-| 2 | Cohort 2 randomise · **interim read** of cohort 1 |
-| 3 | Cohort 3 randomise · cohort 2 read |
+| 1 | Cohort 1 randomise (sirf Red) |
+| 2 | Cohort 2 randomise (Red + Amber) · **interim read** of cohort 1 |
+| 3 | Cohort 3 randomise (Red + Amber) · cohort 2 read |
 | 4 (end) | Cohort 3 ka outcome aata hai → **GO / no-go decision** |
 
 **Agar no-go:** queue ko sirf monitoring ke liye rakho, aur review ki jagah doosra action test karo (jaise new-to-credit ke liye LTV cap ≤ 80).
