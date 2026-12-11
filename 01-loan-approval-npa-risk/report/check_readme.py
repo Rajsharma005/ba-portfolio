@@ -1,4 +1,5 @@
-"""Project 01: re-check every headline number in README.md against the result files and the scored October data.
+"""Project 01: re-check every headline number in README.md and golden_tests.md against the result files
+and the scored October data.
 
 Each expected string is computed here (never typed), then searched for in README.md. Exit code 1 if any is missing.
 Run from the repo root:  .venv\\Scripts\\python.exe 01-loan-approval-npa-risk\\report\\check_readme.py
@@ -100,8 +101,30 @@ checks = {
     **{f"month {m}": f"{v:.2f}%" for m, v in zip(["Aug", "Sep", "Oct"], [r["default_pct"] for r in eda["by_month"]])},
 }
 
-missing = {k: v for k, v in checks.items() if v not in readme}
-for k, v in checks.items():
-    print(("OK  " if k not in missing else "MISS"), f"{k:28s} {v}")
-print(f"\n{len(checks) - len(missing)}/{len(checks)} README numbers match the data")
-sys.exit(1 if missing else 0)
+xgb_caught = int(top("risk_rank", .20)["loan_default"].sum())
+golden = {k: checks[k] for k in ["default rate", "no history n", "no history %", "dob fixed", "oct rows", "oct defaulters",
+                                 "champion recall", "lift", "Red loans", "Red rate", "Amber loans", "Amber rate", "Green loans",
+                                 "Green rate", "break-even 20", "break-even 5", "power 15%", "files 20", "net 5"] if k != "net 5"}
+golden.update({
+    "recall rule / random": f"{pct(oot['B']['recall_top20'])} ({inr(oot['B']['defaulters_caught'])}). Random {pct(oot['A']['recall_top20'])} ({inr(oot['A']['defaulters_caught'])})",
+    "xgb recall": f"XGBoost {pct(xgb_caught / D)} ({inr(xgb_caught)})",
+    "champion caught": f"({inr(caught20)} caught",
+    "boot": f"PR-AUC +{boot['mean']:.4f} (95% CI {boot['ci95'][0]:.4f}–{boot['ci95'][1]:.4f})",
+    "xgb vs lr": f"net ₹{xgb20[3]:.2f} cr vs ₹{lr20[3]:.2f} cr = **+₹{xgb20[3] - lr20[3]:.2f} cr (+{(xgb20[3] / lr20[3] - 1) * 100:.1f}%)**, +{xgb_caught - caught20} defaulters",
+    "waterfall": f"₹{lr20[0]:.2f} cr loss avoided − ₹{lr20[1]:.2f} cr good margin lost − ₹{lr20[2]:.2f} cr review cost = **₹{lr20[3]:.2f} cr / month**",
+    "random": f"nets ₹{rand20:.2f} cr, so the score adds **₹{lr20[3] - rand20:.2f} cr**",
+    "lgd": f"**₹{sens['lgd'][0]:.2f} cr → ₹{sens['lgd'][1]:.2f} cr**",
+    "prevent": f"₹{sens['prevent'][0]:.2f} cr → ₹{sens['prevent'][1]:.2f} cr",
+    "pessimistic": f"**−₹{abs(sens['all_pessimistic']):.2f} cr**",
+    "oct base rate": f"({pct(D / n)} default in October)",
+})
+golden_text = (ROOT / "golden_tests.md").read_text(encoding="utf-8")
+
+bad = 0
+for name, text, dct in [("README.md", readme, checks), ("golden_tests.md", golden_text, golden)]:
+    missing = {k: v for k, v in dct.items() if v not in text}
+    for k, v in dct.items():
+        print(("OK  " if k not in missing else "MISS"), f"{k:28s} {v}")
+    print(f"--> {name}: {len(dct) - len(missing)}/{len(dct)} numbers match the data\n")
+    bad += len(missing)
+sys.exit(1 if bad else 0)

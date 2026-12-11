@@ -195,3 +195,9 @@ Append-only. One entry per session: date | project/day | done | decisions + reas
 - **Verified:** new `report/check_readme.py` recomputes 62 README numbers from the JSONs and fact_oct_scores.csv → 62/62 match (e.g. net 1.95 = 3.18 − 0.64 − 0.59, +₹1.19 cr vs random, +₹0.47 cr vs rule, Red 4,918 / 40.89%).
 - **Decision:** README carries no "~190 files a working day" figure (no computed source; the dashboard ask text has it, open question whether to back it with a calc).
 - **Next:** trackers (shift dates, Done = Yes) → Project 01 wrap-up (blog day 6–7 drafts, memory update).
+
+## 2026-12-11 ~23:20 | Project 01 · Golden tests → champion
+- **Done:** golden_tests.md rewritten in 3 sections (data/EDA 1–5 unchanged; model 6–7; ₹ translation 8–11) + traps. Champion numbers: recall 29.48% (6,818), net ₹1.95 cr = 3.18 − 0.64 − 0.59, +₹1.19 cr vs random, LGD swing ₹0.04–3.86 cr, pessimistic −₹2.26 cr, bands, break-even 11.6% / 9.4%, power 0.82. skills/risk-scorer/evals copy re-synced.
+- **Verified:** check_readme.py now also checks golden_tests.md → README 62/62, golden 29/29.
+- **Caught:** XGBoost's gain over the champion is +2.6% (2.0029 vs 1.9522), not "+2.5%" (that came from rounded 2.00/1.95). Fixed in INTERVIEW_PREP and build_report.py (dashboard picks it up at the next rebuild).
+- **Next:** top-notch gaps: reason codes for Red files, model fairness by age band, review-capacity calc ("~190 files/day").

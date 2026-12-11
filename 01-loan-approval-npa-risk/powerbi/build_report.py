@@ -610,7 +610,7 @@ def build_pages():
     p4.add("why_xgb", 942, 100, 954, 430, textbox(spaced([
         ("Why the simpler model is deployed", 16, HL, True),
         ("• XGBoost ranks slightly better: PR-AUC +0.0109 (95% CI 0.0079–0.0137).", 14, TEXT, False),
-        ("• The money gap is small: ₹2.00 cr vs ₹1.95 cr at 20% review (+2.5%, +163 defaulters).", 14, TEXT, False),
+        ("• The money gap is small: ₹2.00 cr vs ₹1.95 cr at 20% review (+2.6%, +163 defaulters).", 14, TEXT, False),
         ("• Logistic gives reason codes a credit officer can explain, and is simpler to maintain.", 14, TEXT, False),
         ("Swap rule", 16, HL, True),
         ("XGBoost replaces the champion only after 3 months in a row of ≥ 10% more net value.", 14, TEXT, False)], 9)))

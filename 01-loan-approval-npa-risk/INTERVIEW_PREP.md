@@ -26,7 +26,7 @@
 - Imaandari wali baat: zyada tar defaulters (70%+) phir bhi queue ke bahar rehte hain. Yeh limitation maine report mein likhi hai.
 
 ### 4. XGBoost behtar tha, phir logistic champion kyun?
-- Gap chhota hai. PR-AUC mein +0.0109 (bootstrap 95% CI 0.0079–0.0137, toh asli hai par chhota). 20% par net ₹2.00 cr vs ₹1.95 cr, yaani sirf +₹0.05 cr (+2.5%).
+- Gap chhota hai. PR-AUC mein +0.0109 (bootstrap 95% CI 0.0079–0.0137, toh asli hai par chhota). 20% par net ₹2.00 cr vs ₹1.95 cr, yaani sirf +₹0.05 cr (+2.6%).
 - Application scoring mein industry practice explainable scorecard hai: reason codes, model-risk review, aur aasaan maintenance. EBA ki Dec 2026 innovation factsheet bhi kehti hai ki creditworthiness assessment abhi mainly traditional/supervised models par hai.
 - XGBoost **challenger** hai. Swap rule (yeh hamari policy hai): challenger tab hi champion banega jab operating point par **≥10% zyada net value, 3 consecutive months** tak de.
 
