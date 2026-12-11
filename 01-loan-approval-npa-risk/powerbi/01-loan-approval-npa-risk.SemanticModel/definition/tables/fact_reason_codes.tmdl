@@ -1,0 +1,60 @@
+table fact_reason_codes
+	lineageTag: 17da8274-85df-4522-9d03-c8c5dcb1c7a6
+
+	column uniqueid
+		dataType: int64
+		formatString: 0
+		lineageTag: ce84d683-ae5e-45f8-b29f-29145cdc8366
+		summarizeBy: none
+		sourceColumn: uniqueid
+
+	column band
+		dataType: string
+		lineageTag: 132b5956-d9d0-4a87-afae-c79617f78b0a
+		summarizeBy: none
+		sourceColumn: band
+
+	column risk_rank_lr
+		dataType: int64
+		formatString: 0
+		lineageTag: cff3e464-988f-4617-8be5-c8ffff9db562
+		summarizeBy: none
+		sourceColumn: risk_rank_lr
+
+	column reason_rank
+		dataType: int64
+		formatString: 0
+		lineageTag: 36df4135-3a61-46fe-a092-7fdd1279c2fe
+		summarizeBy: none
+		sourceColumn: reason_rank
+
+	column reason_group
+		dataType: string
+		lineageTag: 7b1ec3b3-4e67-4a77-b0e6-742d9db347ae
+		summarizeBy: none
+		sourceColumn: reason_group
+
+	column evidence
+		dataType: string
+		lineageTag: e60fae41-3a59-4f34-8e50-68c01e43f428
+		summarizeBy: none
+		sourceColumn: evidence
+
+	column log_odds_points
+		dataType: double
+		lineageTag: 134f77ed-0080-491b-bdaa-50a4bc6c49ad
+		summarizeBy: sum
+		sourceColumn: log_odds_points
+
+	partition fact_reason_codes = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\rajlo\OneDrive\Desktop\ba-portfolio\01-loan-approval-npa-risk\powerbi\data\fact_reason_codes.csv"),[Delimiter=",", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"uniqueid", Int64.Type}, {"band", type text}, {"risk_rank_lr", Int64.Type}, {"reason_rank", Int64.Type}, {"reason_group", type text}, {"evidence", type text}, {"log_odds_points", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -263,6 +263,21 @@ SWITCH ( [KPI Status NetLR],
     "watch", "● Near break-even: verify the levers first",
     "▼ Loses money: do not scale, pilot first" )''', "KPI Status")
 
+# trust page (P5): reason codes + fairness by age band, from notebooks/09_reason_codes_fairness.py
+TR = "09 Trust"
+add("Reason Top3 %", "DIVIDE ( SUM ( ref_reason_summary[pct_top3] ), 100 )", TR, fmt="0%")
+add("Fair Loans", "SUM ( ref_fairness_age[loans] )", TR, fmt="#,##0")
+for nm, col in [("Fair Default %", "default_rate_pct"), ("Fair Flagged %", "flag_rate_pct"), ("Fair Recall %", "recall_pct"),
+                ("Fair Precision %", "precision_pct")]:
+    add(nm, f"DIVIDE ( SUM ( ref_fairness_age[{col}] ), 100 )", TR, fmt="0.0%")
+add("Fair Pass Ratio", "SUM ( ref_fairness_age[pass_rate_ratio] )", TR, fmt="0.00")
+add("Fair Status", '''
+SWITCH ( SELECTEDVALUE ( ref_fairness_age[status] ),
+    "ok", "● Within rules",
+    "review", "▼ Review",
+    "small sample", "● Small sample", "" )''', TR)
+
+
 def block(name, expr, folder, fmt, category):
     lines = [f"\tmeasure '{name}' ="]
     lines += ["\t\t\t" + ln for ln in expr.split("\n") if ln.strip()]
@@ -320,6 +335,46 @@ def ensure_tables():
     _ensure_model_ref()
 
 
+NEW_CSV_TABLES = ["ref_reason_summary", "ref_fairness_age", "fact_reason_codes"]
+
+
+def ensure_csv_tables():
+    """TMDL import tables for the trust-page CSVs (idempotent; Desktop adds lineageTags on first save)."""
+    import pandas as pd
+    data = TMDL.parents[3] / "data"
+    m = DEF.parent / "model.tmdl"
+    mt = m.read_bytes().decode("utf-8")
+    nl = "\r\n" if "\r\n" in mt else "\n"
+    for name in NEW_CSV_TABLES:
+        csv = data / f"{name}.csv"
+        if not (DEF / f"{name}.tmdl").exists():
+            df = pd.read_csv(csv)
+            cols, types = [], []
+            for c, dt in df.dtypes.items():
+                if dt.kind == "i":
+                    cols.append(f"\tcolumn {c}\n\t\tdataType: int64\n\t\tformatString: 0\n\t\tsummarizeBy: none\n\t\tsourceColumn: {c}\n")
+                    types.append(f'{{"{c}", Int64.Type}}')
+                elif dt.kind == "f":
+                    cols.append(f"\tcolumn {c}\n\t\tdataType: double\n\t\tsummarizeBy: sum\n\t\tsourceColumn: {c}\n")
+                    types.append(f'{{"{c}", type number}}')
+                else:
+                    cols.append(f"\tcolumn {c}\n\t\tdataType: string\n\t\tsummarizeBy: none\n\t\tsourceColumn: {c}\n")
+                    types.append(f'{{"{c}", type text}}')
+            path = str(csv).replace("/", "\\")
+            src = (f"\tpartition {name} = m\n\t\tmode: import\n\t\tsource =\n\t\t\t\tlet\n"
+                   f'\t\t\t\t    Source = Csv.Document(File.Contents("{path}"),[Delimiter=",", Columns={len(df.columns)}, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),\n'
+                   f'\t\t\t\t    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\n'
+                   f'\t\t\t\t    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{{", ".join(types)}}})\n'
+                   f'\t\t\t\tin\n\t\t\t\t    #"Changed Type"\n')
+            body = f"table {name}\n\n" + "\n".join(cols) + "\n" + src + "\n\tannotation PBI_ResultType = Table\n"
+            (DEF / f"{name}.tmdl").write_bytes(body.replace("\n", "\r\n").encode("utf-8"))
+        if f"ref table {name}{nl}" not in mt and not mt.rstrip().endswith(f"ref table {name}"):
+            anchor = f"ref table cap_curve_lr{nl}"
+            assert anchor in mt
+            mt = mt.replace(anchor, anchor + f"ref table {name}{nl}", 1)
+    m.write_bytes(mt.encode("utf-8"))
+
+
 def _ensure_model_ref():
     m = DEF.parent / "model.tmdl"
     mt = m.read_bytes().decode("utf-8")
@@ -341,6 +396,7 @@ def ensure_utf8():
 if __name__ == "__main__":
     ensure_tables()
     ensure_utf8()
+    ensure_csv_tables()
     src = TMDL.read_text(encoding="utf-8")
     TMDL.write_bytes(upsert(src).encode("utf-8"))  # bytes: avoid Windows \r\r\n
     print(f"upserted {len(MEASURES)} measures into {TMDL.name}")

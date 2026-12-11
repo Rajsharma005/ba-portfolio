@@ -679,6 +679,49 @@ table _Measures
 		displayFolder: KPI Status
 		lineageTag: a1615751-13d3-437c-a613-271968c5da87
 
+	measure 'Reason Top3 %' = DIVIDE ( SUM ( ref_reason_summary[pct_top3] ), 100 )
+		formatString: 0%
+		displayFolder: 09 Trust
+		lineageTag: 1777e1aa-84c2-44b5-be4e-458a5d029bd7
+
+	measure 'Fair Loans' = SUM ( ref_fairness_age[loans] )
+		formatString: #,##0
+		displayFolder: 09 Trust
+		lineageTag: 3662c221-2b00-42dd-93b2-fc0a356efa35
+
+	measure 'Fair Default %' = DIVIDE ( SUM ( ref_fairness_age[default_rate_pct] ), 100 )
+		formatString: 0.0%
+		displayFolder: 09 Trust
+		lineageTag: c62e2633-169e-4dd8-85e4-9411ef74cdf5
+
+	measure 'Fair Flagged %' = DIVIDE ( SUM ( ref_fairness_age[flag_rate_pct] ), 100 )
+		formatString: 0.0%
+		displayFolder: 09 Trust
+		lineageTag: b00c0f52-bf89-4d33-a499-2725581c76d1
+
+	measure 'Fair Recall %' = DIVIDE ( SUM ( ref_fairness_age[recall_pct] ), 100 )
+		formatString: 0.0%
+		displayFolder: 09 Trust
+		lineageTag: 41ea2251-f120-45a5-b3ac-9b7d6dfd66f0
+
+	measure 'Fair Precision %' = DIVIDE ( SUM ( ref_fairness_age[precision_pct] ), 100 )
+		formatString: 0.0%
+		displayFolder: 09 Trust
+		lineageTag: d39ea766-d3fa-4a60-a3bb-e15a08e75036
+
+	measure 'Fair Pass Ratio' = SUM ( ref_fairness_age[pass_rate_ratio] )
+		formatString: 0.00
+		displayFolder: 09 Trust
+		lineageTag: fa60a1c9-6be2-4bfd-a527-256c3e60f100
+
+	measure 'Fair Status' =
+			SWITCH ( SELECTEDVALUE ( ref_fairness_age[status] ),
+			    "ok", "● Within rules",
+			    "review", "▼ Review",
+			    "small sample", "● Small sample", "" )
+		displayFolder: 09 Trust
+		lineageTag: de156f21-523b-4cf1-9bea-599dde50a6e1
+
 	column Dummy
 		dataType: int64
 		isHidden

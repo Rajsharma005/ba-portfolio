@@ -1,4 +1,4 @@
-<!-- risk-scorer eval set. Copied from 01-loan-approval-npa-risk/golden_tests.md (L&T, 2,33,154 rows). First copy 2026-12-07; re-synced 2026-12-11 to the logistic champion (tests 6–11). Answers verified by report/check_readme.py. -->
+<!-- risk-scorer eval set. Copied from 01-loan-approval-npa-risk/golden_tests.md (L&T, 2,33,154 rows). First copy 2026-12-07; re-synced 2026-12-11 to the logistic champion (tests 6–14). Answers verified by report/check_readme.py. -->
 # Golden Tests — Project 01 (L&T Vehicle Loan Early-Default)
 
 Verified findings with exact answers. Source: `data/raw/train.csv` (2,33,154 rows, Kaggle `mamtadhaker/lt-vehicle-loan-default-prediction`).
@@ -31,9 +31,19 @@ Deployed score = **logistic regression (champion)**; XGBoost is the challenger. 
 | 10 | Red / Amber / Green bands (champion rank)? | Red top 5%: **4,918 loans, 40.89%** default · Amber next 15%: 14,755, 32.58% · Green: 78,691, 20.73% |
 | 11 | Pilot break-even and decision rule? | A review must prevent ≥ **11.6%** of a defaulter's loss at 20% (≥ 9.4% for Red alone). GO only if the lower 95% limit of the measured prevent rate beats break-even. Phased 3-month design: power **0.82** if the true prevent rate is 15% |
 
+## Trust: explainability, fairness, calibration (champion, October; `notebooks/09_reason_codes_fairness.py`)
+
+| # | Question | Exact answer |
+|---|---|---|
+| 12 | Why are Red files flagged (reason codes)? | LTV & loan size is a top-3 reason for **69.87%** of the 4,918 Red files, bureau score / band **52.79%**, overdue & delinquency **46.32%**. Amber is different: thin credit history **74.54%**. Reasons = signal groups adding ≥ 0.05 log-odds vs the average Aug–Sep applicant |
+| 13 | Does the flag treat age bands alike? (age is not a model input) | Flag precision **32.84–36.40%** in all five bands; lowest pass ratio **0.969** (35–45) vs a 0.80 review line. Gap: 18–25 default most (**25.58%**) but recall is **27.20%** vs **32.16%** for 45+ |
+| 14 | Is the champion over-fit or mis-calibrated? | Not over-fit: PR-AUC train **0.2971** vs October **0.3242**. Under-predicts October by **2.29–3.40 pp** per decile (default rate 20.39% → 23.51%), so scores rank only. (2.6–4.0 pp and 0.384 vs 0.335 are XGBoost's numbers) |
+
 ## Traps (a wrong answer here fails the test)
 - A bureau score of 0 is **not** a low score: it means no bureau history.
 - Exposure ≠ loss ≠ NPA. The target is a missed **first** EMI, not 90+ days past due.
 - ₹ figures are one-month backtests under labelled assumptions, not forecasts; the unit itself (₹) is assumed.
 - Quote champion numbers for the decision. XGBoost figures (₹2.00 cr, recall 30.18%) describe the challenger only.
 - Never headline accuracy: the target is imbalanced (23.51% default in October).
+- Reason codes are associations, not causes. KYC documents and vehicle make are reasons to verify, never to decline on their own.
+- "Age is excluded, so the model is fair" is not an answer: fairness is measured on outcomes by age band (test 13).

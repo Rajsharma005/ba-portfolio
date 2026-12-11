@@ -1,0 +1,237 @@
+{
+  "refit_max_score_diff": 0.0,
+  "oct_loans": 98364,
+  "oct_defaulters": 23130,
+  "champion_calibration": {
+    "deciles": [
+      {
+        "decile": 1,
+        "n": 9837,
+        "mean_pred_pct": 8.06,
+        "actual_pct": 11.39
+      },
+      {
+        "decile": 2,
+        "n": 9836,
+        "mean_pred_pct": 12.3,
+        "actual_pct": 14.59
+      },
+      {
+        "decile": 3,
+        "n": 9836,
+        "mean_pred_pct": 14.95,
+        "actual_pct": 18.11
+      },
+      {
+        "decile": 4,
+        "n": 9837,
+        "mean_pred_pct": 17.25,
+        "actual_pct": 19.88
+      },
+      {
+        "decile": 5,
+        "n": 9836,
+        "mean_pred_pct": 19.34,
+        "actual_pct": 22.74
+      },
+      {
+        "decile": 6,
+        "n": 9836,
+        "mean_pred_pct": 21.33,
+        "actual_pct": 24.02
+      },
+      {
+        "decile": 7,
+        "n": 9837,
+        "mean_pred_pct": 23.27,
+        "actual_pct": 26.45
+      },
+      {
+        "decile": 8,
+        "n": 9836,
+        "mean_pred_pct": 25.44,
+        "actual_pct": 28.65
+      },
+      {
+        "decile": 9,
+        "n": 9836,
+        "mean_pred_pct": 28.3,
+        "actual_pct": 31.05
+      },
+      {
+        "decile": 10,
+        "n": 9837,
+        "mean_pred_pct": 35.07,
+        "actual_pct": 38.26
+      }
+    ],
+    "under_prediction_pp_min": 2.29,
+    "under_prediction_pp_max": 3.4,
+    "train_default_pct": 20.39,
+    "oct_default_pct": 23.51,
+    "brier": 0.1748
+  },
+  "roc_auc_champion": 0.6216,
+  "xgb_train_vs_oct_pr_auc": {
+    "train": 0.3839,
+    "test": 0.3352
+  },
+  "champion_train_vs_oct_pr_auc": {
+    "train": 0.2971,
+    "oct": 0.3242
+  },
+  "champion_grouped_importance_pr_auc_drop": {
+    "LTV & loan size": 0.0437,
+    "Credit history depth": 0.0236,
+    "Bureau score / band": 0.0192,
+    "Overdue & delinquency": 0.017,
+    "Manufacturer": 0.0122,
+    "Credit hunger (enquiries, new loans)": 0.0105,
+    "KYC documents": 0.0093,
+    "Employment type": 0.0025,
+    "Co-applicant / guarantor loans": -0.0002
+  },
+  "champion_top_group": {
+    "group": "LTV & loan size",
+    "share_of_total_drop": 0.3167
+  },
+  "reason_codes": {
+    "method": "log-odds contribution vs the average Aug–Sep applicant, summed per signal group; top 3 groups adding >= 0.05 log-odds",
+    "loans_with_codes": 19673,
+    "flagged_loans": 19673,
+    "red_loans": 4918,
+    "amber_loans": 14755,
+    "min_log_odds_points": 0.05,
+    "loans_with_fewer_than_3_reasons": 180,
+    "loans_with_no_reason": 0,
+    "red_top3_pct": {
+      "LTV & loan size": 69.87,
+      "Bureau score / band": 52.79,
+      "Overdue & delinquency": 46.32,
+      "KYC documents": 42.82,
+      "Credit history depth": 41.83,
+      "Credit hunger (enquiries, new loans)": 21.59,
+      "Manufacturer": 20.21,
+      "Employment type": 3.7,
+      "Co-applicant / guarantor loans": 0.14
+    },
+    "red_top1_pct": {
+      "LTV & loan size": 30.66,
+      "Bureau score / band": 14.82,
+      "Overdue & delinquency": 22.33,
+      "KYC documents": 10.92,
+      "Credit history depth": 0.45,
+      "Credit hunger (enquiries, new loans)": 8.76,
+      "Manufacturer": 12.04,
+      "Employment type": 0.0,
+      "Co-applicant / guarantor loans": 0.02
+    },
+    "amber_top3_pct": {
+      "Credit history depth": 74.54,
+      "LTV & loan size": 71.46,
+      "Employment type": 36.53,
+      "KYC documents": 29.33,
+      "Bureau score / band": 29.29,
+      "Manufacturer": 22.88,
+      "Overdue & delinquency": 19.32,
+      "Credit hunger (enquiries, new loans)": 15.57,
+      "Co-applicant / guarantor loans": 0.09
+    },
+    "example_riskiest": [
+      {
+        "reason_rank": 1,
+        "reason_group": "Credit hunger (enquiries, new loans)",
+        "evidence": "36 credit enquiries · 1 new loan in 6 months",
+        "log_odds_points": 5.1302
+      },
+      {
+        "reason_rank": 2,
+        "reason_group": "LTV & loan size",
+        "evidence": "LTV 89% (typical 77%) · vehicle cost ₹72,409 (typical ₹68,877)",
+        "log_odds_points": 0.469
+      }
+    ]
+  },
+  "fairness_age": {
+    "rules": {
+      "pass_rate_ratio_min": 0.8,
+      "precision_gap_max_pp": 5.0,
+      "min_segment_n": 1000
+    },
+    "overall_flag_rate_pct": 20.0,
+    "overall_precision_pct": 34.66,
+    "by_band": [
+      {
+        "age_band": "18–25",
+        "loans": 19001,
+        "default_rate_pct": 25.578,
+        "flag_rate_pct": 19.146,
+        "red_rate_pct": 3.868,
+        "recall_pct": 27.202,
+        "precision_pct": 36.339,
+        "false_flag_rate_pct": 16.378,
+        "pass_rate_ratio": 0.994,
+        "precision_gap_pp": 1.682,
+        "flag_vs_default_ratio": 0.88,
+        "status": "ok"
+      },
+      {
+        "age_band": "25–30",
+        "loans": 19990,
+        "default_rate_pct": 24.212,
+        "flag_rate_pct": 18.649,
+        "red_rate_pct": 4.317,
+        "recall_pct": 27.087,
+        "precision_pct": 35.166,
+        "false_flag_rate_pct": 15.954,
+        "pass_rate_ratio": 1.0,
+        "precision_gap_pp": 0.509,
+        "flag_vs_default_ratio": 0.906,
+        "status": "ok"
+      },
+      {
+        "age_band": "30–35",
+        "loans": 17194,
+        "default_rate_pct": 24.276,
+        "flag_rate_pct": 19.926,
+        "red_rate_pct": 5.327,
+        "recall_pct": 29.875,
+        "precision_pct": 36.398,
+        "false_flag_rate_pct": 16.736,
+        "pass_rate_ratio": 0.984,
+        "precision_gap_pp": 1.741,
+        "flag_vs_default_ratio": 0.965,
+        "status": "ok"
+      },
+      {
+        "age_band": "35–45",
+        "loans": 25374,
+        "default_rate_pct": 22.129,
+        "flag_rate_pct": 21.207,
+        "red_rate_pct": 5.774,
+        "recall_pct": 31.469,
+        "precision_pct": 32.838,
+        "false_flag_rate_pct": 18.29,
+        "pass_rate_ratio": 0.969,
+        "precision_gap_pp": -1.819,
+        "flag_vs_default_ratio": 1.127,
+        "status": "ok"
+      },
+      {
+        "age_band": "45+",
+        "loans": 16805,
+        "default_rate_pct": 21.666,
+        "flag_rate_pct": 20.827,
+        "red_rate_pct": 5.588,
+        "recall_pct": 32.161,
+        "precision_pct": 33.457,
+        "false_flag_rate_pct": 17.692,
+        "pass_rate_ratio": 0.973,
+        "precision_gap_pp": -1.2,
+        "flag_vs_default_ratio": 1.13,
+        "status": "ok"
+      }
+    ],
+    "any_review": false
+  }
+}

@@ -85,6 +85,37 @@ Amber is mostly **new-to-credit** (66.34% without bureau history) with high LTV.
 
 The pilot needs half the reviewers that a rollout would. Before month 2, check that the credit team can absorb ~378 reviews a day without slowing disbursal; if not, review a random sample of Amber files and re-check the power below.
 
+<!-- trust:start -->
+## Trust: reason codes and fairness (champion, October)
+
+**Why a file is flagged (reason codes).** Each of the 19,673 Red + Amber files carries up to three reasons: the signal groups that raise its log-odds most versus the average Aug–Sep applicant (each adds ≥ 0.05). The logistic score is additive, so the reasons add up exactly to the score ([`notebooks/09_reason_codes_fairness.py`](notebooks/09_reason_codes_fairness.py)).
+
+| Top-3 reason (share of files) | Red | Amber |
+|---|---|---|
+| LTV & loan size | 70% | 71% |
+| Bureau score / band | 53% | 29% |
+| Overdue & delinquency | 46% | 19% |
+| KYC documents | 43% | 29% |
+| Credit history depth | 42% | 75% |
+| Credit hunger (enquiries, new loans) | 22% | 16% |
+
+Red files are flagged mostly for LTV / loan size and an adverse bureau or repayment record; Amber files mostly for a thin credit history (75%) and LTV. The riskiest October file: Credit hunger (enquiries, new loans) (36 credit enquiries · 1 new loan in 6 months); LTV & loan size (LTV 89% (typical 77%) · vehicle cost ₹72,409 (typical ₹68,877)). KYC and vehicle make are reasons to verify, never reasons to decline on their own.
+
+**Is a flag fair across ages?** Age is not a model input, so this is checked from outside (report-only, every month):
+
+| Age band | Loans | Default rate | Flagged | Defaulters caught | Flag precision | Pass ratio |
+|---|---|---|---|---|---|---|
+| 18–25 | 19,001 | 25.6% | 19.1% | 27.2% | 36.3% | 0.99 |
+| 25–30 | 19,990 | 24.2% | 18.6% | 27.1% | 35.2% | 1.00 |
+| 30–35 | 17,194 | 24.3% | 19.9% | 29.9% | 36.4% | 0.98 |
+| 35–45 | 25,374 | 22.1% | 21.2% | 31.5% | 32.8% | 0.97 |
+| 45+ | 16,805 | 21.7% | 20.8% | 32.2% | 33.5% | 0.97 |
+
+- **A flag means similar risk at every age:** flag precision is 33–36% in all five bands.
+- **No band is singled out:** the lowest pass ratio (not-flagged rate vs the best band) is 0.97 (35–45). The review line is 0.80, borrowed from the US four-fifths rule of thumb as a trigger, not a legal test; a second trigger is flag precision 5+ pp off the 34.7% average.
+- **Gap to watch:** 18–25 default the most (25.6%) but the score catches only 27.2% of their defaulters, vs 32.2% for 45+. Age stays out of the model on purpose; track this gap monthly.
+<!-- trust:end -->
+
 ## Pilot power: is one month enough? (`notebooks/08_pilot_power.py` → `data/pilot_power.json`)
 Design: each month the champion ranks new loans; files in the pilot band are split **50/50 at random** into *reviewed* vs *standard*. Outcome = first-EMI default, counted for every randomised file (intention-to-treat). Test: two-sided two-proportion z-test, α = 0.05, power = 80%. Volumes are October 2018 in this dataset; the lender's real volume will differ.
 
@@ -119,8 +150,8 @@ Design: each month the champion ranks new loans; files in the pilot band are spl
 1. **Deploy a monthly ranked queue** from the champion. Score each month's applications; Red + Amber = riskiest 20%. A rank-based queue keeps the workload fixed even when the default rate drifts (Day 4).
 2. **Run the 3-month phased, randomised pilot** above: month 1 Red, months 2–3 Red + Amber, 50/50 split inside each band. GO only if the lower 95% limit of the measured prevent rate beats break-even (11.6% at 20%).
 3. **Test an LTV cap for new-to-credit applicants inside the pilot**, e.g. a maximum LTV of 80 for "No bureau history". It is association-based, so test it before making it policy.
-4. **Monitor and refresh.** Track the monthly default rate, score drift and calibration (October was under-predicted by 2.6–4.0 pp per decile). Retrain quarterly. Keep the state/branch views as monitoring only.
-5. **Fairness guardrail.** Age, pincode and employee code stay out of the model. Report default and flag rates by age band monthly.
+4. **Monitor and refresh.** Track the monthly default rate, score drift and calibration (the champion under-predicts October by 2.3–3.4 pp per decile). Retrain quarterly. Keep the state/branch views as monitoring only.
+5. **Fairness guardrail.** Age, pincode and employee code stay out of the model. Report flag rate, flag precision and defaulters caught by age band monthly (rules and October baseline in *Trust* above).
 
 ## Limitations
 - Only 3 months of disbursals (Aug–Oct 2018). The target is **first-EMI default**, not NPA or lifetime loss.

@@ -28,6 +28,7 @@
 ### 4. XGBoost behtar tha, phir logistic champion kyun?
 - Gap chhota hai. PR-AUC mein +0.0109 (bootstrap 95% CI 0.0079–0.0137, toh asli hai par chhota). 20% par net ₹2.00 cr vs ₹1.95 cr, yaani sirf +₹0.05 cr (+2.6%).
 - Application scoring mein industry practice explainable scorecard hai: reason codes, model-risk review, aur aasaan maintenance. EBA ki Dec 2026 innovation factsheet bhi kehti hai ki creditworthiness assessment abhi mainly traditional/supervised models par hai.
+- Champion overfit bhi nahi karta: PR-AUC train 0.297 vs October 0.324 (XGBoost: 0.384 vs 0.335).
 - XGBoost **challenger** hai. Swap rule (yeh hamari policy hai): challenger tab hi champion banega jab operating point par **≥10% zyada net value, 3 consecutive months** tak de.
 
 ### 5. Exposure, loss aur NPA mein kya fark hai?
@@ -42,11 +43,11 @@
 
 ### 7. Age, pincode, employee code model mein kyun nahi?
 - **Age:** fairness-sensitive hai. **Pincode:** geographic redlining ka risk. **Employee code:** process attribute hai, customer ki khoobi nahi.
-- Yeh sirf monitoring aur fairness reporting ke liye hain (har mahine age band ke hisaab se default rate aur flag rate).
+- Yeh sirf monitoring aur fairness reporting ke liye hain (har mahine age band ke hisaab se flag rate, flag precision aur defaulters caught). October ka result Q14 mein.
 - Model mein sirf pre-disbursal information hai: 32 numeric + 3 categorical features, aur har exclusion code mein assert kiya gaya hai.
 
 ### 8. Calibration drift kya hai aur kya fark padta hai?
-- Train default rate 20.39% tha, October 23.51%. Model October ko **har decile mein ~2.5–4 pp under-predict** karta hai.
+- Train default rate 20.39% tha, October 23.51%. Champion October ko **har decile mein 2.3–3.4 pp under-predict** karta hai (XGBoost: 2.6–4.0 pp).
 - Isliye score sirf **ranking** ke liye use hota hai, probability ko expected loss maan kar nahi.
 - ₹ impact October ke **actual outcomes** par backtest kiya, model probabilities par nahi.
 - Deploy ke baad: monthly default rate, score drift aur calibration track karo; quarterly retrain.
@@ -117,3 +118,16 @@ Matlab: "kuch effect hai" kaafi nahi hai. Pilot jo range dikhaye, uske **neeche 
 - "Bureau score 0 = bura score" ❌ → "0 = no bureau history (1,16,950 rows)" ✅
 - "LTV default cause karta hai" ❌ → "high LTV is associated with higher default" ✅
 - "Accuracy X%" ❌ → recall@capacity, PR-AUC ✅
+
+### 13. Credit officer ko kaise pata chalega ki file kyun flag hui? (reason codes)
+- Logistic score log-odds mein additive hai. Har file ke liye har feature ka contribution = coefficient × (file ki value − average Aug–Sep applicant ki value). Features ko 9 signal groups mein jod kar top 3 groups dikhate hain, jo ≥ 0.05 log-odds add karein.
+- Saare 19,673 Red + Amber files ke paas reasons hain. Red mein LTV & loan size **70%**, bureau **53%**, overdue **46%** files mein top-3 mein hai. Amber mein thin credit history **75%**.
+- Sabse risky October file: Credit hunger (enquiries, new loans) (36 credit enquiries · 1 new loan in 6 months); LTV & loan size (LTV 89% (typical 77%) · vehicle cost ₹72,409 (typical ₹68,877)).
+- Caveat: reasons association hain, cause nahi. KYC aur vehicle make sirf verify karne ke reasons hain, decline ke nahi.
+- Champion ka refit purane scores ko exactly reproduce karta hai (max difference 0.0), toh reasons usi model ke hain jo deploy hoga.
+
+### 14. Model age ke saath fair hai? Age toh model mein hai hi nahi.
+- "Age bahar hai, toh fair hai" kaafi nahi: proxies (jaise thin credit history) age se jude ho sakte hain. Isliye outcome par check kiya.
+- Flag precision har age band mein **32.8–36.4%**: flag ka matlab har umar mein lagbhag same risk.
+- Sabse kam pass ratio **0.97** (35–45); review line 0.80 (US four-fifths rule of thumb, trigger ki tarah, legal test nahi).
+- Gap: 18–25 sabse zyada default karte hain (**25.6%**) par score unke sirf **27.2%** defaulters pakadta hai, 45+ ke **32.2%**. Isko monthly track karenge; age model mein nahi daalenge.

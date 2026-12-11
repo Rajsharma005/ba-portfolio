@@ -3,7 +3,7 @@
 > **The dashboard is code-generated; nothing is built by hand.** This file describes what the code produces (updated 11 Dec 2026).
 > - Report pages and visuals: `build_report.py` (PBIR) → `01-loan-approval-npa-risk.Report/`
 > - Measures: `model_brief_measures.py` upserts DAX into `01-loan-approval-npa-risk.SemanticModel/` (run only while Desktop is closed)
-> - Data: `notebooks/07_export_powerbi.py` → `powerbi/data/*.csv` + `expected_values.json`; workload and pilot numbers from `notebooks/08_pilot_power.py`
+> - Data: `notebooks/07_export_powerbi.py` → `powerbi/data/*.csv` + `expected_values.json`; workload and pilot numbers from `notebooks/08_pilot_power.py`; reason codes, fairness and champion importance from `notebooks/09_reason_codes_fairness.py`
 > - Theme: `templates/powerbi_theme_light.json` (light BI theme; the dark website theme is not used here)
 > - `measures.dax` is the Day 6 hand-build reference and is kept for history only; the TMDL is the source of truth.
 
@@ -11,9 +11,10 @@
 ```text
 # Power BI Desktop closed
 python 01-loan-approval-npa-risk/notebooks/07_export_powerbi.py
+python 01-loan-approval-npa-risk/notebooks/09_reason_codes_fairness.py   # rewrites ref_grouped_importance (champion)
 python 01-loan-approval-npa-risk/powerbi/model_brief_measures.py
 python 01-loan-approval-npa-risk/powerbi/build_report.py --out <stage folder> --install
-# open 01-loan-approval-npa-risk.pbip; if a ref_* table shows empty, refresh it once
+# open 01-loan-approval-npa-risk.pbip and press Refresh once (Desktop does not reload changed CSVs on open)
 ```
 
 ## Design rules
@@ -30,8 +31,9 @@ python 01-loan-approval-npa-risk/powerbi/build_report.py --out <stage folder> --
 | 1 What | Size of the problem | 4 KPI cards; default by month, bureau band, state (benchmark colours); slicers month / employment / manufacturer |
 | 2 Why | What separates risk | LTV × bureau history lines, enquiries (benchmark colours), top 8 signals by gap, grouped importance |
 | 3 What next | Capacity and ₹ what-if | Scenario buttons, 6 what-if sliders, 5 champion KPI cards, net curve (champion / challenger / random), band table, champion sensitivity table |
-| 4 How (model) | Model ladder, champion vs challenger | PR-AUC bars, model table, champion capacity table, limits |
-| 5 Method | Steps, assumptions, checks | 7 step cards, leakage guard, assumptions table, checks, limitations |
+| 4 How (model) | Model ladder, champion vs challenger | PR-AUC bars, model table, champion capacity table, limits (champion calibration, no overfit) |
+| 5 Trust | Why a file is flagged; is it fair by age | Red reason-frequency bar, 5 riskiest files with reasons (fact_reason_codes), fairness table by age band, how-to-read, fairness rules |
+| 6 Method | Steps, assumptions, checks | 7 step cards, leakage guard, assumptions table, checks, limitations |
 | Branch detail (hidden) | Drill-through from state | Branch default bars + 2 cards |
 | Tooltip — segment (hidden) | Report-page tooltip | Segment n and default rate |
 
@@ -52,3 +54,4 @@ python 01-loan-approval-npa-risk/powerbi/build_report.py --out <stage folder> --
 | Page 3 net (champion) · random (expected value) | ₹1.95 cr · ₹0.76 cr |
 | Page 3 bands Red / Amber / Green | 4,918 · 40.89% / 14,755 · 32.58% / 78,691 · 20.73% |
 | Page 3 challenger caught (comparison only) | 6,981 |
+| Page 5 reason rows · Red LTV top-3 share · 18–25 flag precision | 58,838 · 70% · 36.3% |

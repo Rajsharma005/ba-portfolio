@@ -86,7 +86,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "• Logistic gives reason codes a credit officer can explain, and is simpler to maintain.",
+                    "value": "• Logistic gives every flagged file its top-3 reasons (see 5 Trust) and is simpler to maintain.",
                     "textStyle": {
                       "fontSize": "14pt",
                       "color": "#1F2937"

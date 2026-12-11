@@ -1,4 +1,4 @@
-"""Project 01 — Day 7: 6-page PDF report (Exec summary → Problem & KPIs → Insights → Model & ₹ → Action plan → Method).
+"""Project 01 — Day 7: 6-page PDF report (Exec summary → Problem & KPIs → Insights → Model & ₹ → Action plan → Trust & method).
 
 Every number is read from the project's result files or recomputed here from powerbi/data/*.csv; nothing is typed in.
 Run from the repo root:  .venv\\Scripts\\python.exe 01-loan-approval-npa-risk\\report\\build_pdf.py
@@ -20,6 +20,7 @@ FIG = ROOT / "report" / "figures"
 OUT = ROOT / "report" / "Project01_Vehicle_Loan_Early_Default_Report.pdf"
 J = lambda n: json.loads((ROOT / "data" / n).read_text(encoding="utf-8"))
 prof, eda, model, imp, pilot = J("profile.json"), J("eda_results.json"), J("model_results.json"), J("impact_results.json"), J("pilot_power.json")
+ex = J("explain_results.json")   # notebooks/09_reason_codes_fairness.py
 A = imp["assumptions"]; a = {k: v["base"] for k, v in A.items()}
 
 
@@ -97,8 +98,7 @@ boot = model["bootstrap_xgb_minus_lr"]["pr_auc"]
 sens = pilot["champion_sensitivity_20pct_cr"]
 pp = pilot["pilots"]
 ph = pilot["phased_pilot"]["power_by_true_prevent"]["3_months_total"]
-cal = model["calibration_deciles"]
-cal_gap = [r["actual_pct"] - r["mean_pred_pct"] for r in cal]
+cal_gap = [J("explain_results.json")["champion_calibration"][k] for k in ("under_prediction_pp_min", "under_prediction_pp_max")]  # champion
 
 # ---------------- charts ----------------
 R.mpl_style()
@@ -180,6 +180,19 @@ ax.set_yticks(range(len(lev)), [names[k] for k in lev]); ax.set_xlim(-0.2, 5.4)
 ax.set_xlabel("Net ₹ cr at top 20% (low ↔ high lever)"); ax.grid(axis="y", visible=False)
 ax.set_title("LGD and prevent decide the answer")
 c4 = R.save_fig(fig, FIG / "pdf_c4_tornado.png")
+
+# C7 why Red files are flagged (reason codes, champion)
+rc, fa = ex["reason_codes"], ex["fairness_age"]
+red = sorted(rc["red_top3_pct"].items(), key=lambda kv: kv[1])
+red = [(g, v) for g, v in red if v >= 1]
+fig, ax = plt.subplots(figsize=(3.9, 2.6))
+ax.barh([g for g, _ in red], [v for _, v in red], height=0.6, color=[R.HL if i == len(red) - 1 else R.GREY for i in range(len(red))])
+for i, (g, v) in enumerate(red):
+    ax.text(v + 1, i, f"{v:.0f}%", va="center", fontsize=7, color=R.TEXT)
+ax.set_xlim(0, 85); ax.tick_params(axis="y", labelsize=7); ax.grid(axis="y", visible=False)
+ax.set_xlabel(f"% of the {inr(rc['red_loans'])} Red files with the group in their top 3 reasons", fontsize=7)
+ax.set_title(f"{red[-1][0]} is a top-3 reason\nfor {red[-1][1]:.0f}% of Red files")
+c7 = R.save_fig(fig, FIG / "pdf_c7_reasons.png")
 
 # ---------------- document ----------------
 doc = R.Doc(OUT, title="Vehicle Loan Early-Default Risk — Project 01",
@@ -344,7 +357,29 @@ st += [R.kicker("4 · Recommendations and action plan"), R.h1("A monthly ranked 
        R.PageBreak()]
 
 # Page 6 — Method, assumptions, limitations
-st += [R.kicker("5 · Methodology, assumptions and limitations"), R.h1("How the numbers were made, and where they can be wrong"),
+bands_f = fa["by_band"]
+prec = [b["precision_pct"] for b in bands_f]
+worst = min(bands_f, key=lambda b: b["pass_rate_ratio"])
+ex1 = rc["example_riskiest"]
+st += [R.kicker("5 · Trust, methodology and limitations"), R.h1("Every flagged file has its reasons, and a flag means similar risk at every age"),
+       R.side_by_side(
+           [R.fig(c7, width_mm=78)],
+           [R.h2("Why a file is flagged"),
+            R.small(f"For each of the {inr(rc['flagged_loans'])} Red + Amber files, the signal groups that raise its log-odds most "
+                    f"versus the average Aug–Sep applicant (each ≥ {rc['min_log_odds_points']}). The logistic score is additive, so the reasons "
+                    "sum exactly to the score: the credit officer sees what drove the flag, not a black box."),
+            R.small("<b>Riskiest October file:</b> " + "; ".join(f"{r['reason_group']} ({r['evidence']})" for r in ex1) + "."),
+            R.small("KYC and vehicle make are reasons to verify, never reasons to decline on their own.")], left_frac=0.46),
+       R.h2("Fairness by age band (report-only; age is not a model input)"),
+       R.table([["Age band", "Loans", "Default rate", "Flagged (top 20%)", "Defaulters caught", "Flag precision", "Pass ratio"]] +
+               [[b["age_band"], inr(b["loans"]), f"{b['default_rate_pct']:.1f}%", f"{b['flag_rate_pct']:.1f}%",
+                 f"{b['recall_pct']:.1f}%", f"{b['precision_pct']:.1f}%", f"{b['pass_rate_ratio']:.2f}"] for b in bands_f],
+               col_widths_mm=[20, 20, 24, 30, 30, 26, 20]),
+       R.small(f"Flag precision is {min(prec):.0f}–{max(prec):.0f}% in every band, so a flag means similar risk at every age. The lowest pass ratio "
+               f"(not-flagged rate vs the best band) is {worst['pass_rate_ratio']:.2f} ({worst['age_band']}), above a "
+               f"{fa['rules']['pass_rate_ratio_min']:.2f} review line (the US four-fifths rule of thumb, used as a trigger, not a legal test). "
+               f"<b>Gap to watch:</b> {bands_f[0]['age_band']} default most ({bands_f[0]['default_rate_pct']:.1f}%) but only "
+               f"{bands_f[0]['recall_pct']:.1f}% of their defaulters are caught, vs {bands_f[-1]['recall_pct']:.1f}% for {bands_f[-1]['age_band']}."),
        R.side_by_side(
            [R.h2("Method"),
             *R.bullets([
@@ -367,10 +402,8 @@ st += [R.kicker("5 · Methodology, assumptions and limitations"), R.h1("How the 
            "The target is a missed first EMI, not NPA. Some of these borrowers catch up later.",
            "All findings are associations. Only the randomised pilot can show the causal effect of a review.",
            "The data licence is unclear, so raw data stays out of the repository."], "small"),
-       R.h2("Dashboard (Power BI, 6 pages)"),
-       R.fig(ROOT / "report" / "figures" / "dashboard_p0_brief.png", width_mm=150,
-             caption="Page 0 \"Brief\": the champion's 20% queue, ₹ value, break-even and the ask. Pages: What · Why · What next · Model · Method."),
-       R.small("Reproduce: notebooks 01–08 → data/*.json; report/build_pdf.py builds this PDF. Every number is read from those files or recomputed from the scored October data.")]
+       R.small("Dashboard (Power BI, 7 pages): Brief · What · Why · What next · Model · Trust · Method. "
+               "Reproduce: notebooks 01–09 → data/*.json; report/build_pdf.py builds this PDF. Every number is read from those files or recomputed from the scored October data.")]
 
 doc.build(st)
 print("PDF →", OUT)

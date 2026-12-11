@@ -1,0 +1,19 @@
+band,reason_group,band_loans,pct_top1,pct_top3
+Red,LTV & loan size,4918,30.66,69.87
+Red,Bureau score / band,4918,14.82,52.79
+Red,Overdue & delinquency,4918,22.33,46.32
+Red,KYC documents,4918,10.92,42.82
+Red,Credit history depth,4918,0.45,41.83
+Red,"Credit hunger (enquiries, new loans)",4918,8.76,21.59
+Red,Manufacturer,4918,12.04,20.21
+Red,Employment type,4918,0.0,3.7
+Red,Co-applicant / guarantor loans,4918,0.02,0.14
+Amber,Credit history depth,14755,2.67,74.54
+Amber,LTV & loan size,14755,43.1,71.46
+Amber,Employment type,14755,0.0,36.53
+Amber,KYC documents,14755,21.79,29.33
+Amber,Bureau score / band,14755,7.54,29.29
+Amber,Manufacturer,14755,14.44,22.88
+Amber,Overdue & delinquency,14755,7.05,19.32
+Amber,"Credit hunger (enquiries, new loans)",14755,3.39,15.57
+Amber,Co-applicant / guarantor loans,14755,0.02,0.09

@@ -52,7 +52,8 @@ pp = pilot["pilots"]
 bands = {b: o[o["band"] == b] for b in ["Red", "Amber", "Green"]}
 gap = {r["signal"]: r["gap_pp"] for r in eda["signal_ranking"]}
 boot = model["bootstrap_xgb_minus_lr"]["pr_auc"]
-cal = [r["actual_pct"] - r["mean_pred_pct"] for r in model["calibration_deciles"]]
+ex = json.loads((ROOT / "data" / "explain_results.json").read_text(encoding="utf-8"))
+cal = [ex["champion_calibration"]["under_prediction_pp_min"], ex["champion_calibration"]["under_prediction_pp_max"]]
 
 checks = {
     "loans": inr(prof["train_shape"][0]),
@@ -117,6 +118,24 @@ golden.update({
     "prevent": f"₹{sens['prevent'][0]:.2f} cr → ₹{sens['prevent'][1]:.2f} cr",
     "pessimistic": f"**−₹{abs(sens['all_pessimistic']):.2f} cr**",
     "oct base rate": f"({pct(D / n)} default in October)",
+})
+rcx, fax = ex["reason_codes"], ex["fairness_age"]
+fb = {r["age_band"]: r for r in fax["by_band"]}
+precs = [r["precision_pct"] for r in fax["by_band"]]
+worst = min(fax["by_band"], key=lambda r: r["pass_rate_ratio"])
+cc, tv = ex["champion_calibration"], ex["champion_train_vs_oct_pr_auc"]
+golden.update({
+    "red ltv": f"**{rcx['red_top3_pct']['LTV & loan size']:.2f}%** of the {inr(rcx['red_loans'])} Red files",
+    "red bureau": f"bureau score / band **{rcx['red_top3_pct']['Bureau score / band']:.2f}%**",
+    "red overdue": f"overdue & delinquency **{rcx['red_top3_pct']['Overdue & delinquency']:.2f}%**",
+    "amber history": f"thin credit history **{rcx['amber_top3_pct']['Credit history depth']:.2f}%**",
+    "min points": f"≥ {rcx['min_log_odds_points']} log-odds",
+    "precision range": f"**{min(precs):.2f}–{max(precs):.2f}%**",
+    "pass ratio": f"**{worst['pass_rate_ratio']:.3f}** ({worst['age_band']})",
+    "young": f"(**{fb['18–25']['default_rate_pct']:.2f}%**) but recall is **{fb['18–25']['recall_pct']:.2f}%** vs **{fb['45+']['recall_pct']:.2f}%**",
+    "train vs oct": f"train **{tv['train']:.4f}** vs October **{tv['oct']:.4f}**",
+    "calibration lr": f"**{cc['under_prediction_pp_min']:.2f}–{cc['under_prediction_pp_max']:.2f} pp**",
+    "rates": f"default rate {cc['train_default_pct']:.2f}% → {cc['oct_default_pct']:.2f}%",
 })
 golden_text = (ROOT / "golden_tests.md").read_text(encoding="utf-8")
 

@@ -386,6 +386,8 @@ def build_pages():
     FL, OS = "fact_loans", "fact_oct_scores"
     # review workload from notebooks/08_pilot_power.py (26 working days a month is a stated assumption)
     wl = json.loads((Path(__file__).resolve().parents[1] / "data" / "pilot_power.json").read_text(encoding="utf-8"))["workload"]
+    # reason codes, fairness and champion importance from notebooks/09_reason_codes_fairness.py
+    ex = json.loads((Path(__file__).resolve().parents[1] / "data" / "explain_results.json").read_text(encoding="utf-8"))
     pages = []
 
     # Page 0 — EXECUTIVE BRIEF (redesign 11 Dec: humanised, English; concept in design/concept_p0.html)
@@ -533,9 +535,10 @@ def build_pages():
     p2.add("bar_importance", 969, 588, 927, 468, chart(
         "clusteredBarChart", {"Category": [proj(grp, "Signal group")],
                               "Y": [proj(SUM("ref_grouped_importance", "pr_auc_drop"), "PR-AUC drop")]},
-        objects={**highlight(grp, "LTV & loan size"), "labels": [{"properties": {"show": lit(True)}}]},
-        container=title("The model leans most on LTV & loan size (32%)",
-                        subtitle="Grouped permutation importance · October out-of-time"),
+        objects={**highlight(grp, ex["champion_top_group"]["group"]), "labels": [{"properties": {"show": lit(True)}}]},
+        container=title(f"The champion leans most on {ex['champion_top_group']['group']} "
+                        f"({ex['champion_top_group']['share_of_total_drop'] * 100:.0f}%)",
+                        subtitle="Logistic champion · drop in PR-AUC when the group is shuffled · October out-of-time"),
         sort=sort_by(SUM("ref_grouped_importance", "pr_auc_drop"))))
     pages.append(p2)
 
@@ -616,7 +619,7 @@ def build_pages():
         ("Why the simpler model is deployed", 16, HL, True),
         ("• XGBoost ranks slightly better: PR-AUC +0.0109 (95% CI 0.0079–0.0137).", 14, TEXT, False),
         ("• The money gap is small: ₹2.00 cr vs ₹1.95 cr at 20% review (+2.6%, +163 defaulters).", 14, TEXT, False),
-        ("• Logistic gives reason codes a credit officer can explain, and is simpler to maintain.", 14, TEXT, False),
+        ("• Logistic gives every flagged file its top-3 reasons (see 5 Trust) and is simpler to maintain.", 14, TEXT, False),
         ("Swap rule", 16, HL, True),
         ("XGBoost replaces the champion only after 3 months in a row of ≥ 10% more net value.", 14, TEXT, False)], 9)))
     p4.add("tbl_models", 24, 548, 1100, 272, chart(
@@ -629,9 +632,12 @@ def build_pages():
         sort=sort_by(mdl, desc=False)))
     p4.add("limits", 24, 838, 1100, 218, textbox(spaced([
         ("Honest limits", 16, HL, True),
-        ("• ROC-AUC 0.63 is modest: the score ranks risk, it does not predict who will default.", 13, TEXT, False),
-        ("• October risk was under-predicted by 2.5–4 pp per decile, so scores are used for ranking only.", 13, TEXT, False),
-        ("• Train PR-AUC 0.384 vs October 0.335: mild overfit, measured on a later month.", 13, TEXT, False)], 5)))
+        (f"• ROC-AUC {ex['roc_auc_champion']:.2f} is modest: the score ranks risk, it does not predict who will default.", 13, TEXT, False),
+        (f"• The champion under-predicts October by {ex['champion_calibration']['under_prediction_pp_min']:.1f}–"
+         f"{ex['champion_calibration']['under_prediction_pp_max']:.1f} pp per decile (default rate drifted up), so scores rank only.", 13, TEXT, False),
+        (f"• No overfit: champion PR-AUC train {ex['champion_train_vs_oct_pr_auc']['train']:.3f} vs October "
+         f"{ex['champion_train_vs_oct_pr_auc']['oct']:.3f} (XGBoost: {ex['xgb_train_vs_oct_pr_auc']['train']:.3f} vs "
+         f"{ex['xgb_train_vs_oct_pr_auc']['test']:.3f}).", 13, TEXT, False)], 5)))
     CL = "cap_curve_lr"
     p4.add("tbl_capacity", 1142, 548, 754, 330, chart(
         "tableEx", {"Values": [proj(C(CL, "Capacity"), "Review %"), proj(M("Cap Reviewed LR"), "Reviewed"),
@@ -648,10 +654,12 @@ def build_pages():
          "the pilot starts with Red, where 41% default.", 14, TEXT, False)])))
     pages.append(p4)
 
-    # Page 5 — METHOD: how the work was done
-    p5 = Page("p5_method", "5 Method")
+    pages.append(trust_page(ex))
+
+    # Page 6 — METHOD: how the work was done
+    p5 = Page("p5_method", "6 Method")
     header(p5, "From data to decision: 7 steps, every number from code",
-           "Notebooks 01–07 · every figure on this dashboard is re-computed from the data, nothing typed by hand")
+           "Notebooks 01–09 · every figure on this dashboard is re-computed from the data, nothing typed by hand")
     nav(p5)
     steps = [
         ("1 Business", "First-EMI default (not NPA = 90+ DPD). KPI: defaulters caught per review."),
@@ -659,7 +667,7 @@ def build_pages():
         ("3 EDA", "Signals ranked by effect size with n ≥ 1,000 (p ≈ 0 at this size). Age, pincode, employee ID not used as drivers."),
         ("4 Model", "Train Aug–Sep, test October only (out-of-time). Random → rule → logistic → XGBoost; bootstrap CIs."),
         ("5 ₹ translation", "October backtest on actual outcomes; 5 labelled assumptions with low/base/high; break-even prevent 11.6% (logistic champion, top 20%)."),
-        ("6 Dashboard", "Brief → What → Why → What next; scenario buttons; every value checked against expected_values.json."),
+        ("6 Dashboard", "Brief → What → Why → What next → Trust; scenario buttons; every value checked against expected_values.json."),
         ("7 Publish", "Case study, PDF, website page, reel — headline +₹1.19 cr vs random (logistic champion, October test month), never the optimistic case."),
     ]
     for i, (h, t) in enumerate(steps):
@@ -717,6 +725,71 @@ def build_pages():
     tt.add("tt_flag", 8, 156, 304, 76, card("Small Segment Flag", "Sample size", font=11, wrap=True))
     pages.append(tt)
     return pages
+
+
+def trust_page(ex):
+    """Page 5 — TRUST: why a file is flagged (reason codes) and whether flags treat age bands alike."""
+    rc, fa = ex["reason_codes"], ex["fairness_age"]
+    bands = fa["by_band"]
+    red = sorted(rc["red_top3_pct"].items(), key=lambda kv: -kv[1])
+    prec = [b["precision_pct"] for b in bands]
+    worst_pass = min(bands, key=lambda b: b["pass_rate_ratio"])
+    young, old = bands[0], bands[-1]
+    p = Page("p6_trust", "5 Trust")
+    header(p, f"Every flagged file comes with its reasons; a flag means similar risk at every age",
+           "Logistic champion · October 2018 · reasons = signal groups that raise the file's risk vs the average applicant "
+           "· age is not a model input")
+    nav(p)
+    RS = "ref_reason_summary"
+    grp = C(RS, "reason_group")
+    p.add("bar_reasons", 24, 100, 900, 470, chart(
+        "clusteredBarChart", {"Category": [proj(grp, "Reason")], "Y": [proj(M("Reason Top3 %"), "Red files with this reason")]},
+        objects={**highlight(grp, red[0][0]), "labels": [{"properties": {"show": lit(True)}}]},
+        container=title(f"{red[0][0]} is a top-3 reason for {red[0][1]:.0f}% of Red files",
+                        subtitle=f"Share of the {rc['red_loans']:,} Red files (riskiest 5%) where the group is among the top 3 reasons"),
+        sort=sort_by(M("Reason Top3 %"))),
+        filter_config=in_filter("f_p6_red", RS, "band", ["Red"]))
+    RC = "fact_reason_codes"
+    p.add("tbl_reasons", 942, 100, 954, 560, chart(
+        "tableEx", {"Values": [proj(C(RC, "risk_rank_lr"), "Risk rank"), proj(C(RC, "reason_rank"), "#"),
+                               proj(C(RC, "reason_group"), "Reason"), proj(C(RC, "evidence"), "What the file shows")]},
+        objects={"total": [{"properties": {"totals": lit(False)}}],
+                 "columnHeaders": [{"properties": {"wordWrap": lit(True)}}],
+                 "values": [{"properties": {"wordWrap": lit(True)}}]},
+        container=title("What a credit officer sees: the 5 riskiest October files",
+                        subtitle=f"Reasons add ≥ {rc['min_log_odds_points']} log-odds each · "
+                                 f"{rc['loans_with_codes']:,} flagged files carry codes · associated with risk, not proof of cause"),
+        sort={"sort": [{"field": C(RC, "risk_rank_lr"), "direction": "Ascending"},
+                       {"field": C(RC, "reason_rank"), "direction": "Ascending"}], "isDefaultSort": False}),
+        filter_config=in_filter("f_p6_top5", RC, "risk_rank_lr", [1, 2, 3, 4, 5]))
+    FA = "ref_fairness_age"
+    p.add("tbl_fair", 24, 588, 900, 290, chart(
+        "tableEx", {"Values": [proj(C(FA, "age_band"), "Age band"), proj(M("Fair Loans"), "Loans"),
+                               proj(M("Fair Default %"), "Default rate"), proj(M("Fair Flagged %"), "Flagged"),
+                               proj(M("Fair Recall %"), "Defaulters caught"), proj(M("Fair Precision %"), "Flag precision"),
+                               proj(M("Fair Pass Ratio"), "Pass ratio"), proj(M("Fair Status"), "Status")]},
+        objects={"total": [{"properties": {"totals": lit(False)}}]},
+        container=title(f"Flag precision stays between {min(prec):.0f}% and {max(prec):.0f}% in every age band",
+                        subtitle=f"Flagged = Red + Amber (top 20%) · precision = share of flagged who default · "
+                                 f"pass ratio = not-flagged rate vs the best band"),
+        sort=sort_by(C(FA, "age_band"), desc=False)))
+    top3 = ", ".join(f"{g} {v:.0f}%" for g, v in red[:3])
+    p.add("read", 942, 678, 954, 378, textbox(spaced([
+        ("How to read it", 16, HL, True),
+        (f"• Red files are mostly flagged for {top3}.", 13, TEXT, False),
+        (f"• No age band is singled out: the lowest pass ratio is {worst_pass['pass_rate_ratio']:.2f} "
+         f"({worst_pass['age_band']}), above the {fa['rules']['pass_rate_ratio_min']:.2f} review line.", 13, TEXT, False),
+        (f"• Gap to watch: {young['age_band']} default the most ({young['default_rate_pct']:.1f}%) but the score catches "
+         f"{young['recall_pct']:.1f}% of their defaulters vs {old['recall_pct']:.1f}% for {old['age_band']}. "
+         "Age stays out of the model on purpose; track this monthly.", 13, TEXT, False),
+        ("• KYC and vehicle make are reasons to verify, never reasons to decline on their own.", 13, TEXT, False)], 6)))
+    p.add("rules", 24, 896, 900, 160, textbox(spaced([
+        ("Fairness rules (report-only, checked every month)", 15, HL, True),
+        (f"• Pass ratio below {fa['rules']['pass_rate_ratio_min']:.2f}: a band is flagged far more than the best band. "
+         "0.80 is the US 'four-fifths' rule of thumb, used here as a trigger, not a legal test.", 12, TEXT, False),
+        (f"• Flag precision {fa['rules']['precision_gap_max_pp']:.0f}+ pp off average: a flag means a different risk for that band. "
+         f"Bands under {fa['rules']['min_segment_n']:,} loans are shown as small samples.", 12, TEXT, False)], 4)))
+    return p
 
 
 def write(out: Path):

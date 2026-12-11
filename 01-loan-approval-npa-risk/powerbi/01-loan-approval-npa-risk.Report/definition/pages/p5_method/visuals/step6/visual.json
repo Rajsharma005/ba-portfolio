@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Brief → What → Why → What next; scenario buttons; every value checked against expected_values.json.",
+                    "value": "Brief → What → Why → What next → Trust; scenario buttons; every value checked against expected_values.json.",
                     "textStyle": {
                       "fontSize": "14pt",
                       "color": "#1F2937"

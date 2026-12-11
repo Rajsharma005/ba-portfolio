@@ -42,7 +42,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "• ROC-AUC 0.63 is modest: the score ranks risk, it does not predict who will default.",
+                    "value": "• ROC-AUC 0.62 is modest: the score ranks risk, it does not predict who will default.",
                     "textStyle": {
                       "fontSize": "13pt",
                       "color": "#1F2937"
@@ -64,7 +64,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "• October risk was under-predicted by 2.5–4 pp per decile, so scores are used for ranking only.",
+                    "value": "• The champion under-predicts October by 2.3–3.4 pp per decile (default rate drifted up), so scores rank only.",
                     "textStyle": {
                       "fontSize": "13pt",
                       "color": "#1F2937"
@@ -86,7 +86,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "• Train PR-AUC 0.384 vs October 0.335: mild overfit, measured on a later month.",
+                    "value": "• No overfit: champion PR-AUC train 0.297 vs October 0.324 (XGBoost: 0.384 vs 0.335).",
                     "textStyle": {
                       "fontSize": "13pt",
                       "color": "#1F2937"

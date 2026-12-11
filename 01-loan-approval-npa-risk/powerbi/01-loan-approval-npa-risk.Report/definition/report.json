@@ -95,6 +95,11 @@
           "type": "Image"
         },
         {
+          "name": "bg_p6_trust.png",
+          "path": "bg_p6_trust.png",
+          "type": "Image"
+        },
+        {
           "name": "bg_p5_method.png",
           "path": "bg_p5_method.png",
           "type": "Image"

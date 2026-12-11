@@ -56,8 +56,8 @@ Every cleaning decision and its reason: [`cleaning_log.md`](cleaning_log.md) · 
 | **Logistic regression (champion)** | **0.6216** | **0.3242** | **29.48%** | **6,818** |
 | XGBoost (challenger) | 0.6337 | 0.3352 | 30.18% | 6,981 |
 
-4. **Champion choice.** XGBoost ranks slightly better (PR-AUC +0.0109, bootstrap 95% CI 0.0079–0.0137), but adds only **₹0.05 cr** at 20% review. The logistic scorecard gives reason codes a credit officer can explain. Swap rule: the challenger replaces it only after 3 months in a row of ≥ 10% more net value.
-5. **₹ translation on actual October outcomes**, not model probabilities (October risk was under-predicted by 2.6–4.0 pp per decile because the default rate drifted up). Net = loss avoided − margin lost on good borrowers who walk away − review cost. Five levers, each with low / base / high values, are listed in [`impact.md`](impact.md).
+4. **Champion choice.** XGBoost ranks slightly better (PR-AUC +0.0109, bootstrap 95% CI 0.0079–0.0137), but adds only **₹0.05 cr** at 20% review. The logistic scorecard gives every flagged file its top-3 reasons (Section 5) and shows no overfit (train PR-AUC 0.297 vs October 0.324). Swap rule: the challenger replaces it only after 3 months in a row of ≥ 10% more net value.
+5. **₹ translation on actual October outcomes**, not model probabilities (the champion under-predicts October by 2.3–3.4 pp per decile because the default rate drifted up). Net = loss avoided − margin lost on good borrowers who walk away − review cost. Five levers, each with low / base / high values, are listed in [`impact.md`](impact.md).
 
 ## 4. Dashboard
 
@@ -70,7 +70,8 @@ Every cleaning decision and its reason: [`cleaning_log.md`](cleaning_log.md) · 
 | 2 Why | Which signals separate risk, and what does the model lean on? |
 | 3 What next | Pick a review capacity and the five levers: what is the net ₹ value, and which levers decide it? |
 | 4 How (model) | Model ladder, champion vs challenger, capacity trade-off |
-| 5 Method | Steps, assumptions, checks and limitations |
+| 5 Trust | Why each flagged file is flagged (reason codes) and whether flags treat age bands alike |
+| 6 Method | Steps, assumptions, checks and limitations |
 
 **Interactions:** scenario buttons (Base / Pessimistic / Optimistic / Custom) synced across pages, what-if sliders for capacity and the five levers, drill-through from state to branch, a tooltip page on segment charts, and a page navigator.
 
@@ -91,6 +92,35 @@ Every cleaning decision and its reason: [`cleaning_log.md`](cleaning_log.md) · 
 **GO rule, fixed before the pilot starts:** scale only if the **lower 95% confidence limit** of the measured prevent rate is above break-even: **11.6%** for Red + Amber (**9.4%** for Red alone). If the true prevent rate is 15%, this design has power **0.82** (simulated).
 
 **Timing:** first-EMI outcomes arrive about a month after disbursal (an assumption to confirm with the lender), so the interim read is at the end of month 2 and the decision at the end of month 4.
+
+<!-- trust:start -->
+**Why a file is flagged (reason codes).** Each of the 19,673 Red + Amber files carries up to three reasons: the signal groups that raise its log-odds most versus the average Aug–Sep applicant (each adds ≥ 0.05). The logistic score is additive, so the reasons add up exactly to the score ([`notebooks/09_reason_codes_fairness.py`](notebooks/09_reason_codes_fairness.py)).
+
+| Top-3 reason (share of files) | Red | Amber |
+|---|---|---|
+| LTV & loan size | 70% | 71% |
+| Bureau score / band | 53% | 29% |
+| Overdue & delinquency | 46% | 19% |
+| KYC documents | 43% | 29% |
+| Credit history depth | 42% | 75% |
+| Credit hunger (enquiries, new loans) | 22% | 16% |
+
+Red files are flagged mostly for LTV / loan size and an adverse bureau or repayment record; Amber files mostly for a thin credit history (75%) and LTV. The riskiest October file: Credit hunger (enquiries, new loans) (36 credit enquiries · 1 new loan in 6 months); LTV & loan size (LTV 89% (typical 77%) · vehicle cost ₹72,409 (typical ₹68,877)). KYC and vehicle make are reasons to verify, never reasons to decline on their own.
+
+**Is a flag fair across ages?** Age is not a model input, so this is checked from outside (report-only, every month):
+
+| Age band | Loans | Default rate | Flagged | Defaulters caught | Flag precision | Pass ratio |
+|---|---|---|---|---|---|---|
+| 18–25 | 19,001 | 25.6% | 19.1% | 27.2% | 36.3% | 0.99 |
+| 25–30 | 19,990 | 24.2% | 18.6% | 27.1% | 35.2% | 1.00 |
+| 30–35 | 17,194 | 24.3% | 19.9% | 29.9% | 36.4% | 0.98 |
+| 35–45 | 25,374 | 22.1% | 21.2% | 31.5% | 32.8% | 0.97 |
+| 45+ | 16,805 | 21.7% | 20.8% | 32.2% | 33.5% | 0.97 |
+
+- **A flag means similar risk at every age:** flag precision is 33–36% in all five bands.
+- **No band is singled out:** the lowest pass ratio (not-flagged rate vs the best band) is 0.97 (35–45). The review line is 0.80, borrowed from the US four-fifths rule of thumb as a trigger, not a legal test; a second trigger is flag precision 5+ pp off the 34.7% average.
+- **Gap to watch:** 18–25 default the most (25.6%) but the score catches only 27.2% of their defaulters, vs 32.2% for 45+. Age stays out of the model on purpose; track this gap monthly.
+<!-- trust:end -->
 
 ## 6. ₹ impact (October backtest, base levers, ₹ assumed)
 
@@ -122,6 +152,7 @@ python 01-loan-approval-npa-risk/notebooks/01_data_profile.py
 # run notebooks 03 → 06 (EDA, baselines, tuning, business impact)
 python 01-loan-approval-npa-risk/notebooks/07_export_powerbi.py   # Power BI tables + expected values
 python 01-loan-approval-npa-risk/notebooks/08_pilot_power.py      # pilot sample sizes and power
+python 01-loan-approval-npa-risk/notebooks/09_reason_codes_fairness.py  # reason codes, fairness by age, champion calibration
 python 01-loan-approval-npa-risk/report/build_pdf.py              # PDF report
 python 01-loan-approval-npa-risk/report/check_readme.py           # re-checks every number in this README
 ```

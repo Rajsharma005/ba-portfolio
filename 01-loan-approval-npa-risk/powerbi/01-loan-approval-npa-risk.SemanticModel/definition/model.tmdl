@@ -9,7 +9,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_QueryOrder = ["fact_loans","fact_oct_scores","ref_assumptions","ref_capacity_table","ref_grouped_importance","ref_model_comparison","ref_sensitivity","ref_signal_ranking"]
+annotation PBI_QueryOrder = ["fact_loans","fact_oct_scores","ref_assumptions","ref_capacity_table","ref_grouped_importance","ref_model_comparison","ref_sensitivity","ref_signal_ranking","fact_reason_codes","ref_fairness_age","ref_reason_summary"]
 
 annotation PBI_ProTooling = ["TMDLView_Desktop","MCP-PBIModeling","DevMode"]
 
@@ -36,6 +36,9 @@ ref table cap_curve
 ref table Scenario
 ref table WF_Step
 ref table cap_curve_lr
+ref table fact_reason_codes
+ref table ref_fairness_age
+ref table ref_reason_summary
 
 ref cultureInfo en-IN
 

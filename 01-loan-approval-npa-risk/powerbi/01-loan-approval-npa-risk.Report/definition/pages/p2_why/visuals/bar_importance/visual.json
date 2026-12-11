@@ -169,7 +169,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'The model leans most on LTV & loan size (32%)'"
+                  "Value": "'The champion leans most on LTV & loan size (32%)'"
                 }
               }
             }
@@ -189,7 +189,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Grouped permutation importance · October out-of-time'"
+                  "Value": "'Logistic champion · drop in PR-AUC when the group is shuffled · October out-of-time'"
                 }
               }
             }
