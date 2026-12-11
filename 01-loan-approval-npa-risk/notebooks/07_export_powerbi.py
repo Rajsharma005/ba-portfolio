@@ -51,8 +51,30 @@ pd.DataFrame(model["capacity_table"]).to_csv(OUT / "ref_capacity_table.csv", ind
 pd.Series(model["grouped_permutation_importance_pr_auc_drop"], name="pr_auc_drop").rename_axis("signal_group").reset_index() \
     .to_csv(OUT / "ref_grouped_importance.csv", index=False)
 pd.DataFrame(eda["signal_ranking"]).to_csv(OUT / "ref_signal_ranking.csv", index=False)
-pd.DataFrame(impact["sensitivity"]).to_csv(OUT / "ref_sensitivity.csv", index=False)
-pd.DataFrame([{"lever": k, **v} for k, v in impact["assumptions"].items()]).to_csv(OUT / "ref_assumptions.csv", index=False)
+# Dashboard tables show readable lever names (no measure or table depends on the raw keys)
+LEVER_NAME = {"lgd": "Loss given default (LGD)", "prevent": "Loss a review prevents", "margin": "Margin on a good loan",
+              "lost_good": "Good borrowers lost to friction", "review_cost": "Cost per review (₹)"}
+pd.DataFrame([{"lever": LEVER_NAME[k], **v} for k, v in impact["assumptions"].items()]).to_csv(OUT / "ref_assumptions.csv", index=False)
+# Sensitivity table = deployed champion (logistic), top 20%, one lever at a time (Day 5 table was XGBoost)
+_A = impact["assumptions"]; _b = {k: v["base"] for k, v in _A.items()}
+_def = (sc["disbursed_amount"] * sc["loan_default"]).values; _good = (sc["disbursed_amount"] * (1 - sc["loan_default"])).values
+_ord = np.argsort(sc["risk_rank_lr"].values)
+_cdef, _cgood = np.concatenate([[0], np.cumsum(_def[_ord])]), np.concatenate([[0], np.cumsum(_good[_ord])])
+
+
+def _net(lv, cap):
+    k = int(round(n * cap / 100))
+    return (_cdef[k] * lv["lgd"] * lv["prevent"] - _cgood[k] * lv["margin"] * lv["lost_good"] - k * lv["review_cost"]) / 1e7
+
+
+rows = []
+for key in _A:
+    lo, hi = {**_b, key: _A[key]["low"]}, {**_b, key: _A[key]["high"]}
+    rows.append({"lever": LEVER_NAME[key], "net_cr_low": round(_net(lo, 20), 2), "net_cr_high": round(_net(hi, 20), 2),
+                 "swing_cr": round(abs(_net(hi, 20) - _net(lo, 20)), 2),
+                 "best_cap_pct_if_low": int(max(range(101), key=lambda c: _net(lo, c))),
+                 "best_cap_pct_if_high": int(max(range(101), key=lambda c: _net(hi, c)))})
+pd.DataFrame(rows).sort_values("swing_cr", ascending=False).to_csv(OUT / "ref_sensitivity.csv", index=False)
 
 # --- expected values: recompute independently from the exported files -----------------
 f = pd.read_csv(OUT / "fact_loans.csv")

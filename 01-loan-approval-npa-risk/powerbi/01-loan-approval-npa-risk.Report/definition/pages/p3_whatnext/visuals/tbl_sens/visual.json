@@ -32,63 +32,48 @@
             },
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "ref_sensitivity"
-                        }
-                      },
-                      "Property": "net_cr_low"
+                    "SourceRef": {
+                      "Entity": "_Measures"
                     }
                   },
-                  "Function": 0
+                  "Property": "Sens Net Low"
                 }
               },
-              "queryRef": "Sum(ref_sensitivity.net_cr_low)",
-              "nativeQueryRef": "net_cr_low",
-              "displayName": "Net ₹ cr (low)"
+              "queryRef": "_Measures.Sens Net Low",
+              "nativeQueryRef": "Sens Net Low",
+              "displayName": "Net if low"
             },
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "ref_sensitivity"
-                        }
-                      },
-                      "Property": "net_cr_high"
+                    "SourceRef": {
+                      "Entity": "_Measures"
                     }
                   },
-                  "Function": 0
+                  "Property": "Sens Net High"
                 }
               },
-              "queryRef": "Sum(ref_sensitivity.net_cr_high)",
-              "nativeQueryRef": "net_cr_high",
-              "displayName": "Net ₹ cr (high)"
+              "queryRef": "_Measures.Sens Net High",
+              "nativeQueryRef": "Sens Net High",
+              "displayName": "Net if high"
             },
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "ref_sensitivity"
-                        }
-                      },
-                      "Property": "swing_cr"
+                    "SourceRef": {
+                      "Entity": "_Measures"
                     }
                   },
-                  "Function": 0
+                  "Property": "Sens Swing"
                 }
               },
-              "queryRef": "Sum(ref_sensitivity.swing_cr)",
-              "nativeQueryRef": "swing_cr",
-              "displayName": "Swing ₹ cr"
+              "queryRef": "_Measures.Sens Swing",
+              "nativeQueryRef": "Sens Swing",
+              "displayName": "Swing"
             }
           ]
         }
@@ -97,18 +82,13 @@
         "sort": [
           {
             "field": {
-              "Aggregation": {
+              "Measure": {
                 "Expression": {
-                  "Column": {
-                    "Expression": {
-                      "SourceRef": {
-                        "Entity": "ref_sensitivity"
-                      }
-                    },
-                    "Property": "swing_cr"
+                  "SourceRef": {
+                    "Entity": "_Measures"
                   }
                 },
-                "Function": 0
+                "Property": "Sens Swing"
               }
             },
             "direction": "Descending"
@@ -161,6 +141,26 @@
               "expr": {
                 "Literal": {
                   "Value": "'LGD and prevent rate decide whether it pays'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Net value at top 20% (base ₹1.95 cr) · one lever moved at a time, others at base'"
                 }
               }
             }

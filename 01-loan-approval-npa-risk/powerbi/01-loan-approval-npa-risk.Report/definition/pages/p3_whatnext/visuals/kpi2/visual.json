@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Defaulters Caught"
+                  "Property": "Defaulters Caught LR"
                 }
               },
-              "queryRef": "_Measures.Defaulters Caught",
-              "nativeQueryRef": "Defaulters Caught"
+              "queryRef": "_Measures.Defaulters Caught LR",
+              "nativeQueryRef": "Defaulters Caught LR"
             }
           ]
         }

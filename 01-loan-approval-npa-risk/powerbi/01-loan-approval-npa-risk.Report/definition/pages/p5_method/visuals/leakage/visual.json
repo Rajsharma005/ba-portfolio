@@ -3,10 +3,10 @@
   "name": "leakage",
   "position": {
     "x": 1428,
-    "y": 300,
+    "y": 272,
     "z": 9000,
     "width": 468,
-    "height": 182,
+    "height": 156,
     "tabOrder": 9000
   },
   "visual": {
@@ -33,7 +33,7 @@
                   {
                     "value": "No binning, encoding, threshold or tuning fitted on October rows. ID encodings only inside training folds.",
                     "textStyle": {
-                      "fontSize": "13pt",
+                      "fontSize": "14pt",
                       "color": "#1F2937"
                     }
                   }

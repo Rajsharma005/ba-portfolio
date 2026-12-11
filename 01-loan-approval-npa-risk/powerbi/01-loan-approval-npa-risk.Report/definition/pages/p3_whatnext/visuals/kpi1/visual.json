@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Flagged Loans"
+                  "Property": "Flagged Loans LR"
                 }
               },
-              "queryRef": "_Measures.Flagged Loans",
-              "nativeQueryRef": "Flagged Loans"
+              "queryRef": "_Measures.Flagged Loans LR",
+              "nativeQueryRef": "Flagged Loans LR"
             }
           ]
         }

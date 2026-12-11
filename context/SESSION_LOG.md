@@ -177,3 +177,10 @@ Append-only. One entry per session: date | project/day | done | decisions + reas
 - **Caught:** (1) global label size 12 shrank card values → card-specific theme style. (2) model script rewrote cap_curve_lr.tmdl without lineageTags → restored from git, script now skips an existing table.
 - **Open:** (a) 1920×1080 canvas on a 1366×768 laptop renders at ~56% (same as these screenshots), so 12 pt labels show at ~7 pt → recommend 1280×720 canvas in the template for Project 2+. (b) PDF report is still dark; CLAUDE.md now says PDF = light BI theme → switch templates/pdf_report.py next. (c) "Levers in use" text truncates at 11 pt.
 - **Next:** PDF to light theme → README case study → trackers.
+
+## 2026-12-11 ~22:20 | Project 01 · Dashboard polish sprint (after "is it professional?" → honest 7/10)
+- **Done:** (1) tables formatted via display measures (2,33,154 · 40.89% · ₹0.04 cr), readable lever names (07_export now writes them; ref CSVs read as UTF-8). (2) P3 = champion everywhere (cards, title, band table + defaulters column); XGBoost only as the grey comparison line. (3) Sensitivity table recomputed for the champion in 07_export (LGD ₹0.04–3.86 cr, prevent ₹0.36–4.07 cr: matches pilot_power.json). (4) P2 LTV legend in words ("No bureau history" / "Has a bureau score"), signal chart = Top 8 filter. (5) P4/P5 paragraphs → short headed bullets; P4 capacity table now champion + "How to read it" (12,855 of 19,673 flagged repay ≈ 2 in 3). (6) P1 month chart uses the same benchmark colours as the rest of the page. (7) P0 waterfall shows step names; levers line fits.
+- **Verified (DAX):** net 20% 1.9522, over random 1.1888, champion capacity 20% = 19,673 reviewed / 6,818 caught / recall 29.48%; Red 4,918 / 2,011 / 40.89%. Validator 97 files, 0 errors.
+- **Caught:** "19.673" on cards looked like a locale bug; real cause = added subtitle pushed the value down and clipped the comma's tail. Removed the subtitle, no extra measures.
+- **Open:** 1366×768 laptop scale (template canvas 1280×720 for Project 2+); PDF still dark + embeds the old dashboard screenshots.
+- **Next:** PDF → light theme (re-embed new figures) → README case study → trackers.

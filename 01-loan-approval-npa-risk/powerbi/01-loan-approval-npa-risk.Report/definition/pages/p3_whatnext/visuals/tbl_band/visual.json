@@ -32,23 +32,33 @@
             },
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "fact_oct_scores"
-                        }
-                      },
-                      "Property": "uniqueid"
+                    "SourceRef": {
+                      "Entity": "_Measures"
                     }
                   },
-                  "Function": 2
+                  "Property": "Band Loans"
                 }
               },
-              "queryRef": "Count(fact_oct_scores.uniqueid)",
-              "nativeQueryRef": "uniqueid",
+              "queryRef": "_Measures.Band Loans",
+              "nativeQueryRef": "Band Loans",
               "displayName": "Loans"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Band Defaulters"
+                }
+              },
+              "queryRef": "_Measures.Band Defaulters",
+              "nativeQueryRef": "Band Defaulters",
+              "displayName": "Defaulters"
             },
             {
               "field": {

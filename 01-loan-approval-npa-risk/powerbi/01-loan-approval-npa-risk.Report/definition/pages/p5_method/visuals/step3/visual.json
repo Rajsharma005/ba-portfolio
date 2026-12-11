@@ -6,7 +6,7 @@
     "y": 100,
     "z": 4000,
     "width": 450,
-    "height": 182,
+    "height": 156,
     "tabOrder": 4000
   },
   "visual": {
@@ -33,7 +33,7 @@
                   {
                     "value": "Signals ranked by effect size with n ≥ 1,000 (p ≈ 0 at this size). Age, pincode, employee ID not used as drivers.",
                     "textStyle": {
-                      "fontSize": "13pt",
+                      "fontSize": "14pt",
                       "color": "#1F2937"
                     }
                   }

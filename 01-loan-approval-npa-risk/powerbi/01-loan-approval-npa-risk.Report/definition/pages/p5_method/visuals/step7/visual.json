@@ -3,10 +3,10 @@
   "name": "step7",
   "position": {
     "x": 960,
-    "y": 300,
+    "y": 272,
     "z": 8000,
     "width": 450,
-    "height": 182,
+    "height": 156,
     "tabOrder": 8000
   },
   "visual": {
@@ -33,7 +33,7 @@
                   {
                     "value": "Case study, PDF, website page, reel — headline +₹1.19 cr vs random (logistic champion, October test month), never the optimistic case.",
                     "textStyle": {
-                      "fontSize": "13pt",
+                      "fontSize": "14pt",
                       "color": "#1F2937"
                     }
                   }

@@ -146,6 +146,30 @@ def min_loans_filter(name):
     }]}
 
 
+def top_n_filter(name, table, col, value_col, n):
+    """Visual-level Top N on a static ref table (keeps charts to the signals that matter)."""
+    def c(src, prop):
+        return {"Column": {"Expression": {"SourceRef": {"Source": src}}, "Property": prop}}
+    return {"filters": [{"name": name, "field": C(table, col), "type": "TopN", "filter": {
+        "Version": 2,
+        "From": [{"Name": "subquery", "Expression": {"Subquery": {"Query": {
+                     "Version": 2, "From": [{"Name": "r", "Entity": table, "Type": 0}],
+                     "Select": [{**c("r", col), "Name": "field"}],
+                     "OrderBy": [{"Direction": 2, "Expression": {"Aggregation": {"Expression": c("r", value_col), "Function": 0}}}],
+                     "Top": n}}}, "Type": 2},
+                 {"Name": "r", "Entity": table, "Type": 0}],
+        "Where": [{"Condition": {"In": {"Expressions": [c("r", col)], "Table": {"SourceRef": {"Source": "subquery"}}}}}]}}]}
+
+
+def in_filter(name, table, col, values):
+    """Visual-level 'is one of' filter (e.g. show only the review levels worth comparing)."""
+    return {"filters": [{"name": name, "field": C(table, col), "type": "Categorical", "filter": {
+        "Version": 2, "From": [{"Name": "r", "Entity": table, "Type": 0}],
+        "Where": [{"Condition": {"In": {
+            "Expressions": [{"Column": {"Expression": {"SourceRef": {"Source": "r"}}, "Property": col}}],
+            "Values": [[lit(v)["expr"]] for v in values]}}}]}}]}
+
+
 def sort_by(field, desc=True):
     return {"sort": [{"field": field, "direction": "Descending" if desc else "Ascending"}], "isDefaultSort": False}
 
@@ -193,7 +217,8 @@ def chart(vtype, roles, objects=None, container=None, sort=None):
 KPI_STATUS = {"Default Rate": "Default", "Recall at Capacity": "Recall",
               "Net Value (₹ cr)": "Net", "Model Value over Random (₹ cr)": "Over",
               "Net Value LR Red 5% (₹ cr)": "Net5", "Net Value LR Pilot 20% (₹ cr)": "Net20",
-              "Model Value over Random LR (₹ cr)": "OverLR"}
+              "Model Value over Random LR (₹ cr)": "OverLR",
+              "Recall at Capacity LR": "RecallLR", "Net Value LR (₹ cr)": "NetLR"}
 
 
 def card(measure, ttl, subtitle=None, font=None, wrap=False, status=True, label_color=None):
@@ -291,6 +316,18 @@ def textbox(lines):
             "visualContainerObjects": {"background": [{"properties": {"show": lit(False)}}]}}
 
 
+def spaced(lines, gap=7):
+    """Blank thin paragraph between lines so short text blocks breathe instead of leaving a void below."""
+    out = []
+    for i, ln in enumerate(lines):
+        if i and not ln[3]:
+            out.append(("", gap, ln[2], False))
+        elif i:
+            out.append(("", gap + 3, ln[2], False))
+        out.append(ln)
+    return out
+
+
 def svg_image(measure):
     """Image visual fed by a DAX SVG measure (dataCategory ImageUrl). sourceType must be 'imageData'."""
     return {"visualType": "image", "drillFilterOtherVisuals": True,
@@ -386,8 +423,8 @@ def build_pages():
                  "valueAxis": [{"properties": {"show": lit(False)}}],
                  "categoryAxis": [{"properties": {"show": lit(True), "showAxisTitle": lit(False),
                                                   "fontSize": {"expr": {"Literal": {"Value": "11D"}}}}}]},
-        container=title("How the full-pilot ₹ adds up (October test month)",
-                        subtitle="Left to right: loss avoided · good margin lost · review cost · net")))
+        container={**title("How the full pilot adds up (₹ cr)"),
+                   "subTitle": [{"properties": {"show": lit(False)}}]}))
     p0.add("vs_random", 1408, 490, 488, 120, card("Model Value over Random LR (₹ cr)",
                                                     "Extra vs random checks of the same loans (₹ cr)", font=22))
     p0.add("breakeven", 1408, 622, 488, 118, card("Break-even Prevent % LR", "Break-even: a review must prevent at least",
@@ -399,11 +436,13 @@ def build_pages():
          "● amber = within 2 pp, ▼ green = below. Associated with, not caused by.", 11, MUTED, False)]))
     for i in range(4):
         p0.add(f"profile{i+1}", 24 + i * 472, 806, 456, 160, svg_image(f"Profile {i+1} SVG"))
-    p0.add("footnote", 24, 980, 1236, 80, textbox([
+    p0.add("footnote", 24, 980, 1100, 80, textbox([
         ("First-EMI default, not NPA (90+ DPD). Exposure ≠ loss ≠ NPA. Score: logistic champion, tested out-of-time "
          "on October 2018 (98,364 loans). XGBoost challenger adds ₹0.05 cr at 20% — below the 10% swap rule (see Model). "
          "Every number is computed from the data; levers are assumptions.", 11, MUTED, False)]))
-    p0.add("assumptions", 1278, 980, 618, 80, card("Active Assumptions", "Levers in use", font=11, wrap=True, label_color=MUTED))
+    lev = card("Active Assumptions", "Levers in use", font=11, wrap=True, label_color=MUTED)
+    lev["visualContainerObjects"]["title"] = [{"properties": {"show": lit(False)}}]
+    p0.add("assumptions", 1142, 980, 754, 80, lev)
     pages.append(p0)
 
     # Page 1 — WHAT (reuses the empty page Desktop created, so nothing is deleted)
@@ -417,18 +456,14 @@ def build_pages():
         ("Disbursed (₹ cr)", "Disbursed", "₹ assumed"),
         ("Exposure to Defaulters (₹ cr)", "Exposure to defaulters", "exposure, not loss · ₹ assumed"),
     ]):
-        p1.add(f"kpi{i+1}", 24 + i * 372, 100, 354, 140, card(m, t, sub))
+        p1.add(f"kpi{i+1}", 24 + i * 472, 100, 456, 140, card(m, t, sub))
     month = C(FL, "disbursal_month")
     p1.add("line_month", 24, 258, 724, 390, chart(
         "clusteredColumnChart", {"Category": [proj(month, "Month")], "Y": [proj(M("Default Rate"))]},
-        objects={"dataPoint": [
-                     {"properties": {"fill": color(GREY)}},
-                     {"properties": {"fill": color(HL)}, "selector": {"data": [{"scopeId": {"Comparison": {
-                         "ComparisonKind": 0, "Left": month,
-                         "Right": {"Literal": {"Value": "datetime'2018-10-01T00:00:00'"}}}}}]}}],
-                 "labels": [{"properties": {"show": lit(True)}}]},
+        objects={**semantic_bars(), "labels": [{"properties": {"show": lit(True)}}]},
         container={**title("Default Aug 21.57% → Sep 19.19% → Oct 23.51%",
-                           subtitle="October (the out-of-time test month) is the highest"), **tooltip_page()},
+                           subtitle="October, the out-of-time test month, is the highest · colour = vs the 21.71% average"),
+                   **tooltip_page()},
         sort=sort_by(month, desc=False)))
     bureau = C("dim_bureau_band", "bureau_band")
     p1.add("bar_bureau", 766, 258, 738, 390, chart(
@@ -446,12 +481,12 @@ def build_pages():
         filter_config=min_loans_filter("f_p1_state_n"))
     for i, (col, t) in enumerate([("disbursal_month", "Month"), ("employment_type", "Employment type"),
                                   ("manufacturer_id", "Manufacturer")]):
-        p1.add(f"slc{i+1}", 1522, 100 + i * 130, 374, 112, slicer(C(FL, col), t))
-    p1.add("legend", 1522, 668, 374, 150, kpi_legend(11))
-    p1.add("note", 1522, 500, 374, 150, textbox([
-        ("Exposure ≠ loss ≠ NPA", 12, HL, True),
-        ("Target = first-EMI default. Amounts are assumed to be ₹. Segments with n < 1,000 are flagged.",
-         11, MUTED, False)]))
+        p1.add(f"slc{i+1}", 1522, 258 + i * 132, 374, 114, slicer(C(FL, col), t))
+    p1.add("note", 1522, 666, 374, 180, textbox([
+        ("Exposure ≠ loss ≠ NPA", 13, HL, True),
+        ("Target = first-EMI default, not NPA (90+ days past due).", 12, TEXT, False),
+        ("Amounts are assumed to be ₹. Segments with fewer than 1,000 loans are hidden.", 12, MUTED, False)]))
+    p1.add("legend", 1522, 864, 374, 192, kpi_legend(12))
     pages.append(p1)
 
     # Page 2 — WHY
@@ -461,16 +496,19 @@ def build_pages():
     nav(p2)
     ltv = C("dim_ltv_band", "ltv_band")
     p2.add("line_ltv", 24, 100, 927, 470, chart(
-        "lineChart", {"Category": [proj(ltv)], "Y": [proj(M("Default Rate"))],
-                      "Series": [proj(C(FL, "has_bureau_score"), "Has bureau score (1 = yes)")]},
-        objects={"labels": [{"properties": {"show": lit(True)}}], **LINEAR,
-                 "legend": [{"properties": {"show": lit(True), "showTitle": lit(True),
-                                            "titleText": lit("0 = no bureau history · 1 = has score")}}],
+        "lineChart", {"Category": [proj(ltv, "LTV band (%)")],
+                      "Y": [proj(M("Default Rate No History"), "No bureau history"),
+                            proj(M("Default Rate Has Score"), "Has a bureau score")]},
+        objects={**LINEAR,
+                 "labels": [{"properties": {"show": lit(True)}},
+                            {"properties": {"labelPosition": lit("Above")},
+                             "selector": {"metadata": f"{M_TBL}.Default Rate No History"}},
+                            {"properties": {"labelPosition": lit("Under")},
+                             "selector": {"metadata": f"{M_TBL}.Default Rate Has Score"}}],
+                 "legend": [{"properties": {"show": lit(True), "showTitle": lit(False), "position": lit("Top")}}],
                  "dataPoint": [
-                     {"properties": {"fill": color(HL)}, "selector": {"data": [{"scopeId": {"Comparison": {
-                         "ComparisonKind": 0, "Left": C(FL, "has_bureau_score"), "Right": {"Literal": {"Value": "0L"}}}}}]}},
-                     {"properties": {"fill": color(GREY)}, "selector": {"data": [{"scopeId": {"Comparison": {
-                         "ComparisonKind": 0, "Left": C(FL, "has_bureau_score"), "Right": {"Literal": {"Value": "1L"}}}}}]}}]},
+                     {"properties": {"fill": color(HL)}, "selector": {"metadata": f"{M_TBL}.Default Rate No History"}},
+                     {"properties": {"fill": color(GREY)}, "selector": {"metadata": f"{M_TBL}.Default Rate Has Score"}}]},
         container={**title("LTV ≤60 → 85–90: 13.90% → 26.00%",
                            subtitle="90–95 band n = 883 (< 1,000) — small sample"), **tooltip_page()}))
     enq = C(FL, "enquiries_capped")
@@ -485,8 +523,9 @@ def build_pages():
                               "Y": [proj(SUM("ref_signal_ranking", "gap_pp"), "Default gap (pp)")]},
         objects={**highlight(sig, "Bureau band"), "labels": [{"properties": {"show": lit(True)}}]},
         container=title("Bureau, enquiries and LTV each open a 12–14 pp default gap",
-                        subtitle="* Age: not used (fairness) · † State: monitoring only"),
-        sort=sort_by(SUM("ref_signal_ranking", "gap_pp"))))
+                        subtitle="Top 8 signals · gap = highest minus lowest default rate across its levels · † State: monitoring only"),
+        sort=sort_by(SUM("ref_signal_ranking", "gap_pp"))),
+        filter_config=top_n_filter("f_p2_top8", "ref_signal_ranking", "signal", "gap_pp", 8))
     grp = C("ref_grouped_importance", "signal_group")
     p2.add("bar_importance", 969, 588, 927, 468, chart(
         "clusteredBarChart", {"Category": [proj(grp, "Signal group")],
@@ -499,8 +538,8 @@ def build_pages():
 
     # Page 3 — WHAT NEXT
     p3 = Page("p3_whatnext", "3 What next")
-    header(p3, "Top 20% review beats random checks by ₹1.19 cr (logistic) to ₹1.24 cr (XGBoost)",
-           "Base levers, ₹ assumed · pays only if a review prevents ≥ 11.6% (logistic) / 11.3% (XGBoost) of the loss · backtest on actual October outcomes")
+    header(p3, "Reviewing the riskiest 20% beats random checks by ₹1.19 cr",
+           "Logistic champion · base levers, ₹ assumed · pays only if a review prevents ≥ 11.6% of the loss · backtest on actual October outcomes")
     nav(p3)
     p3.add("scenario", 342, 100, 1554, 76, scenario_slicer())
     levers = [("Capacity", "Review capacity (% of loans)", 20), ("LGD", "LGD % — ASSUMPTION (Custom)", 25),
@@ -510,10 +549,10 @@ def build_pages():
               ("ReviewCost", "Cost per review ₹ — ASSUMPTION (Custom)", 300)]
     for i, (t, label, base) in enumerate(levers):
         p3.add(f"wi_{t.lower()}", 24, 100 + i * 158, 300, 146, slicer(C(t, t), label, mode="Single", default=base))
-    for i, (m, t) in enumerate([("Flagged Loans", "Loans reviewed"), ("Defaulters Caught", "Defaulters caught"),
-                                ("Recall at Capacity", "Recall"), ("Net Value (₹ cr)", "Net value · XGBoost"),
-                                ("Model Value over Random (₹ cr)", "XGBoost vs random")]):
-        sub = "vs expected-value random" if m.startswith("Model Value") else None
+    for i, (m, t, sub) in enumerate([("Flagged Loans LR", "Loans reviewed", None),
+                                     ("Defaulters Caught LR", "Defaulters caught", None),
+                                     ("Recall at Capacity LR", "Recall", None), ("Net Value LR (₹ cr)", "Net value", None),
+                                     ("Model Value over Random LR (₹ cr)", "Extra vs random checks", None)]):
         p3.add(f"kpi{i+1}", 342 + i * 313, 192, 299, 120, card(m, t, subtitle=sub))
     p3.add("line_net", 342, 328, 1554, 350, chart(
         "lineChart", {"Category": [proj(C("Capacity", "Capacity"), "Review capacity %")],
@@ -531,8 +570,8 @@ def build_pages():
                         subtitle="Curve shape is assumption-driven — use it to compare, not to pick a peak")))
     band = C(OS, "band")
     p3.add("tbl_band", 342, 694, 540, 362, chart(
-        "tableEx", {"Values": [proj(band, "Risk band"), proj(COUNT(OS, "uniqueid"), "Loans"),
-                               proj(M("Band Default Rate"), "Default rate")]},
+        "tableEx", {"Values": [proj(band, "Risk band"), proj(M("Band Loans"), "Loans"),
+                               proj(M("Band Defaulters"), "Defaulters"), proj(M("Band Default Rate"), "Default rate")]},
         container=title("Red = top 5%, Amber = next 15% (October)",
                         subtitle="Ranked by the logistic champion: the score the pilot uses"),
         sort=sort_by(M("Band Default Rate"))))
@@ -545,12 +584,12 @@ def build_pages():
         ("Start with Red only (~190 files a working day); add Amber if disbursal does not slow", 11, MUTED, False)]))
     SEN = "ref_sensitivity"
     p3.add("tbl_sens", 1218, 694, 678, 362, chart(
-        "tableEx", {"Values": [proj(C(SEN, "lever"), "Lever"), proj(SUM(SEN, "net_cr_low"), "Net ₹ cr (low)"),
-                               proj(SUM(SEN, "net_cr_high"), "Net ₹ cr (high)"),
-                               proj(SUM(SEN, "swing_cr"), "Swing ₹ cr")]},
+        "tableEx", {"Values": [proj(C(SEN, "lever"), "Lever"), proj(M("Sens Net Low"), "Net if low"),
+                               proj(M("Sens Net High"), "Net if high"), proj(M("Sens Swing"), "Swing")]},
         objects={"total": [{"properties": {"totals": lit(False)}}]},
-        container=title("LGD and prevent rate decide whether it pays"),
-        sort=sort_by(SUM(SEN, "swing_cr"))))
+        container=title("LGD and prevent rate decide whether it pays",
+                        subtitle="Net value at top 20% (base ₹1.95 cr) · one lever moved at a time, others at base"),
+        sort=sort_by(M("Sens Swing"))))
     # what-if slicers must not filter the capacity curve
     p3.extra["visualInteractions"] = [{"source": f"wi_capacity", "target": "line_net", "type": "NoFilter"}]
     pages.append(p3)
@@ -568,37 +607,40 @@ def build_pages():
         container=title("PR-AUC ladder: random 0.236 → rule 0.285 → logistic 0.324 → XGBoost 0.335",
                         subtitle="Higher = better ranking of defaulters · base rate 23.5% in October"),
         sort=sort_by(mdl, desc=False)))
-    p4.add("why_xgb", 942, 100, 954, 430, textbox([
-        ("Champion: logistic scorecard · Challenger: XGBoost", 15, HL, True),
-        ("XGBoost is statistically better: PR-AUC +0.0109 (95% CI 0.0079–0.0137), recall@20% +0.68 pp "
-         "(CI 0.29–1.12).", 13, TEXT, False),
-        ("But the money gap is small: at 20% review XGBoost nets ₹2.00 cr vs logistic ₹1.95 cr (+2.5%, "
-         "+163 defaulters). Explainable reason codes and simpler upkeep outweigh that.", 13, TEXT, False),
-        ("Industry practice: creditworthiness decisions still rely mainly on traditional supervised models "
-         "(EBA, Dec 2026). Swap rule: the challenger replaces the champion only after 3 months of ≥10% more "
-         "net value. Brief (page 0) uses the champion; What next shows both models.", 13, TEXT, False),
-        ("Honest limits", 15, HL, True),
-        ("ROC-AUC 0.63 is modest: the model ranks risk, it does not predict who will default.", 13, TEXT, False),
-        ("October scores were under-predicted by 2.5–4 pp per decile (base-rate drift) → scores are used "
-         "for ranking only; ₹ impact comes from the backtest on actual outcomes.", 13, TEXT, False),
-        ("Train PR-AUC 0.384 vs October 0.335 → mild overfit, checked on a later month.", 13, TEXT, False)]))
-    p4.add("tbl_models", 24, 548, 1100, 508, chart(
-        "tableEx", {"Values": [proj(mdl, "Model"), proj(SUM(MC, "roc_auc"), "ROC-AUC"),
-                               proj(SUM(MC, "pr_auc"), "PR-AUC"), proj(SUM(MC, "recall_top20"), "Recall @20%"),
-                               proj(SUM(MC, "precision_top20"), "Precision @20%"), proj(SUM(MC, "lift_top20"), "Lift @20%"),
-                               proj(SUM(MC, "defaulters_caught"), "Defaulters caught")]},
+    p4.add("why_xgb", 942, 100, 954, 430, textbox(spaced([
+        ("Why the simpler model is deployed", 16, HL, True),
+        ("• XGBoost ranks slightly better: PR-AUC +0.0109 (95% CI 0.0079–0.0137).", 14, TEXT, False),
+        ("• The money gap is small: ₹2.00 cr vs ₹1.95 cr at 20% review (+2.5%, +163 defaulters).", 14, TEXT, False),
+        ("• Logistic gives reason codes a credit officer can explain, and is simpler to maintain.", 14, TEXT, False),
+        ("Swap rule", 16, HL, True),
+        ("XGBoost replaces the champion only after 3 months in a row of ≥ 10% more net value.", 14, TEXT, False)], 9)))
+    p4.add("tbl_models", 24, 548, 1100, 272, chart(
+        "tableEx", {"Values": [proj(mdl, "Model"), proj(M("MC PR-AUC"), "PR-AUC"), proj(M("MC ROC-AUC"), "ROC-AUC"),
+                               proj(M("MC Recall"), "Recall"), proj(M("MC Precision"), "Precision"),
+                               proj(M("MC Lift"), "Lift"), proj(M("MC Defaulters Caught"), "Caught")]},
         objects={"total": [{"properties": {"totals": lit(False)}}]},
-        container=title("Same 19,673 loans reviewed (top 20%) — only the ranking changes"),
+        container=title("Same 19,673 loans reviewed (top 20%): only the ranking changes",
+                        subtitle="Recall, precision, lift and caught are at 20% review · October out-of-time"),
         sort=sort_by(mdl, desc=False)))
-    p4.add("tbl_capacity", 1142, 548, 754, 508, chart(
-        "tableEx", {"Values": [proj(C(CT, "capacity_pct"), "Review %"), proj(SUM(CT, "flagged"), "Reviewed"),
-                               proj(SUM(CT, "defaulters_caught"), "Caught"), proj(SUM(CT, "recall_pct"), "Recall %"),
-                               proj(SUM(CT, "precision_pct"), "Precision %"),
-                               proj(SUM(CT, "good_borrowers_flagged"), "Good borrowers flagged")]},
+    p4.add("limits", 24, 838, 1100, 218, textbox(spaced([
+        ("Honest limits", 16, HL, True),
+        ("• ROC-AUC 0.63 is modest: the score ranks risk, it does not predict who will default.", 13, TEXT, False),
+        ("• October risk was under-predicted by 2.5–4 pp per decile, so scores are used for ranking only.", 13, TEXT, False),
+        ("• Train PR-AUC 0.384 vs October 0.335: mild overfit, measured on a later month.", 13, TEXT, False)], 5)))
+    CL = "cap_curve_lr"
+    p4.add("tbl_capacity", 1142, 548, 754, 330, chart(
+        "tableEx", {"Values": [proj(C(CL, "Capacity"), "Review %"), proj(M("Cap Reviewed LR"), "Reviewed"),
+                               proj(M("Cap Caught LR"), "Caught"), proj(M("Cap Recall LR"), "Recall"),
+                               proj(M("Cap Precision LR"), "Precision"), proj(M("Cap Good Flagged LR"), "Good flagged")]},
         objects={"total": [{"properties": {"totals": lit(False)}}]},
-        container=title("More review = more defaulters caught, but precision falls",
-                        subtitle="XGBoost · October · good borrowers flagged = friction cost"),
-        sort=sort_by(C(CT, "capacity_pct"), desc=False)))
+        container=title("More review catches more defaulters, but precision falls",
+                        subtitle="Logistic champion · October · good flagged = good borrowers who face friction"),
+        sort=sort_by(C(CL, "Capacity"), desc=False)),
+        filter_config=in_filter("f_p4_caps", CL, "Capacity", [5, 10, 20, 30, 40, 50]))
+    p4.add("cap_note", 1142, 896, 754, 160, textbox(spaced([
+        ("How to read it", 16, HL, True),
+        ("At 20% review, about 2 in 3 flagged borrowers repay (12,855 of 19,673). That friction is why "
+         "the pilot starts with Red, where 41% default.", 14, TEXT, False)])))
     pages.append(p4)
 
     # Page 5 — METHOD: how the work was done
@@ -616,27 +658,32 @@ def build_pages():
         ("7 Publish", "Case study, PDF, website page, reel — headline +₹1.19 cr vs random (logistic champion, October test month), never the optimistic case."),
     ]
     for i, (h, t) in enumerate(steps):
-        p5.add(f"step{i+1}", 24 + (i % 4) * 468, 100 + (i // 4) * 200, 450, 182, textbox([
-            (h, 16, HL, True), (t, 13, TEXT, False)]))
-    p5.add("leakage", 1428, 300, 468, 182, textbox([
+        p5.add(f"step{i+1}", 24 + (i % 4) * 468, 100 + (i // 4) * 172, 450, 156, textbox([
+            (h, 16, HL, True), (t, 14, TEXT, False)]))
+    p5.add("leakage", 1428, 272, 468, 156, textbox([
         ("Leakage guard", 16, HL, True),
         ("No binning, encoding, threshold or tuning fitted on October rows. ID encodings only inside training folds.",
-         13, TEXT, False)]))
+         14, TEXT, False)]))
     AS = "ref_assumptions"
-    p5.add("tbl_assump", 24, 500, 900, 556, chart(
-        "tableEx", {"Values": [proj(C(AS, "lever"), "Lever"), proj(SUM(AS, "low"), "Low"),
-                               proj(SUM(AS, "base"), "Base"), proj(SUM(AS, "high"), "High")]},
+    p5.add("tbl_assump", 24, 446, 900, 330, chart(
+        "tableEx", {"Values": [proj(C(AS, "lever"), "Lever"), proj(M("Assumption Low"), "Low"),
+                               proj(M("Assumption Base"), "Base"), proj(M("Assumption High"), "High")]},
         objects={"total": [{"properties": {"totals": lit(False)}}]},
         container=title("Assumptions behind every ₹ number",
-                        subtitle="Shares as fractions (0.25 = 25%) · review_cost in ₹ per file · no public India two-wheeler LGD found")))
-    p5.add("limits", 942, 500, 954, 556, textbox([
+                        subtitle="Base is used everywhere unless a scenario is picked · no public India two-wheeler LGD found")))
+    p5.add("checks", 24, 794, 900, 262, textbox(spaced([
+        ("How the numbers were checked", 16, HL, True),
+        ("• Every dashboard value is compared with expected_values.json, written by the notebooks.", 14, TEXT, False),
+        ("• Model tested only on October, a month it never saw (out-of-time).", 14, TEXT, False),
+        ("• Bootstrap 95% intervals for the champion vs challenger gap.", 14, TEXT, False)], 6)))
+    p5.add("limits", 942, 446, 954, 610, textbox(spaced([
         ("Limitations", 17, HL, True),
-        ("Amounts are assumed to be ₹; the dataset does not say.", 14, TEXT, False),
-        ("Exposure ≠ loss ≠ NPA: ₹284.79 cr is money lent to first-EMI defaulters, not money lost.", 14, TEXT, False),
-        ("Only 3 months (Aug–Oct 2018); November file has no target.", 14, TEXT, False),
-        ("LGD and the share of loss a review prevents are unknown → a controlled pilot decides the sign.", 14, TEXT, False),
-        ("Associations, not causes: a high-LTV loan is riskier on average, not because of LTV alone.", 14, TEXT, False),
-        ("Licence of the Kaggle data unclear → repo stays private until checked.", 14, TEXT, False)]))
+        ("• Amounts are assumed to be ₹; the dataset does not say.", 15, TEXT, False),
+        ("• Exposure ≠ loss ≠ NPA: ₹284.79 cr is money lent to first-EMI defaulters, not money lost.", 15, TEXT, False),
+        ("• Only 3 months (Aug–Oct 2018); November file has no target.", 15, TEXT, False),
+        ("• LGD and the share of loss a review prevents are unknown → a controlled pilot decides the sign.", 15, TEXT, False),
+        ("• Associations, not causes: a high-LTV loan is riskier on average, not because of LTV alone.", 15, TEXT, False),
+        ("• Licence of the Kaggle data unclear → repo stays private until checked.", 15, TEXT, False)], 10)))
     pages.append(p5)
 
     # Drill-through — Branch detail (hidden)

@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "assumptions",
   "position": {
-    "x": 1278,
+    "x": 1142,
     "y": 980,
     "z": 20000,
-    "width": 618,
+    "width": 754,
     "height": 80,
     "tabOrder": 20000
   },
@@ -100,14 +100,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Levers in use'"
+                  "Value": "false"
                 }
               }
             }

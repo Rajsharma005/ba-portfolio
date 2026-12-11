@@ -6,7 +6,7 @@
     "y": 548,
     "z": 4000,
     "width": 1100,
-    "height": 508,
+    "height": 272,
     "tabOrder": 4000
   },
   "visual": {
@@ -32,123 +32,93 @@
             },
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "ref_model_comparison"
-                        }
-                      },
-                      "Property": "roc_auc"
+                    "SourceRef": {
+                      "Entity": "_Measures"
                     }
                   },
-                  "Function": 0
+                  "Property": "MC PR-AUC"
                 }
               },
-              "queryRef": "Sum(ref_model_comparison.roc_auc)",
-              "nativeQueryRef": "roc_auc",
-              "displayName": "ROC-AUC"
-            },
-            {
-              "field": {
-                "Aggregation": {
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "ref_model_comparison"
-                        }
-                      },
-                      "Property": "pr_auc"
-                    }
-                  },
-                  "Function": 0
-                }
-              },
-              "queryRef": "Sum(ref_model_comparison.pr_auc)",
-              "nativeQueryRef": "pr_auc",
+              "queryRef": "_Measures.MC PR-AUC",
+              "nativeQueryRef": "MC PR-AUC",
               "displayName": "PR-AUC"
             },
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "ref_model_comparison"
-                        }
-                      },
-                      "Property": "recall_top20"
+                    "SourceRef": {
+                      "Entity": "_Measures"
                     }
                   },
-                  "Function": 0
+                  "Property": "MC ROC-AUC"
                 }
               },
-              "queryRef": "Sum(ref_model_comparison.recall_top20)",
-              "nativeQueryRef": "recall_top20",
-              "displayName": "Recall @20%"
+              "queryRef": "_Measures.MC ROC-AUC",
+              "nativeQueryRef": "MC ROC-AUC",
+              "displayName": "ROC-AUC"
             },
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "ref_model_comparison"
-                        }
-                      },
-                      "Property": "precision_top20"
+                    "SourceRef": {
+                      "Entity": "_Measures"
                     }
                   },
-                  "Function": 0
+                  "Property": "MC Recall"
                 }
               },
-              "queryRef": "Sum(ref_model_comparison.precision_top20)",
-              "nativeQueryRef": "precision_top20",
-              "displayName": "Precision @20%"
+              "queryRef": "_Measures.MC Recall",
+              "nativeQueryRef": "MC Recall",
+              "displayName": "Recall"
             },
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "ref_model_comparison"
-                        }
-                      },
-                      "Property": "lift_top20"
+                    "SourceRef": {
+                      "Entity": "_Measures"
                     }
                   },
-                  "Function": 0
+                  "Property": "MC Precision"
                 }
               },
-              "queryRef": "Sum(ref_model_comparison.lift_top20)",
-              "nativeQueryRef": "lift_top20",
-              "displayName": "Lift @20%"
+              "queryRef": "_Measures.MC Precision",
+              "nativeQueryRef": "MC Precision",
+              "displayName": "Precision"
             },
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "ref_model_comparison"
-                        }
-                      },
-                      "Property": "defaulters_caught"
+                    "SourceRef": {
+                      "Entity": "_Measures"
                     }
                   },
-                  "Function": 0
+                  "Property": "MC Lift"
                 }
               },
-              "queryRef": "Sum(ref_model_comparison.defaulters_caught)",
-              "nativeQueryRef": "defaulters_caught",
-              "displayName": "Defaulters caught"
+              "queryRef": "_Measures.MC Lift",
+              "nativeQueryRef": "MC Lift",
+              "displayName": "Lift"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "MC Defaulters Caught"
+                }
+              },
+              "queryRef": "_Measures.MC Defaulters Caught",
+              "nativeQueryRef": "MC Defaulters Caught",
+              "displayName": "Caught"
             }
           ]
         }
@@ -215,7 +185,27 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Same 19,673 loans reviewed (top 20%) — only the ranking changes'"
+                  "Value": "'Same 19,673 loans reviewed (top 20%): only the ranking changes'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Recall, precision, lift and caught are at 20% review · October out-of-time'"
                 }
               }
             }

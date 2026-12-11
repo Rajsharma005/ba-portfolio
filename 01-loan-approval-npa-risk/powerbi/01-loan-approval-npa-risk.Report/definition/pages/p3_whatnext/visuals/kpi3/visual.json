@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Recall at Capacity"
+                  "Property": "Recall at Capacity LR"
                 }
               },
-              "queryRef": "_Measures.Recall at Capacity",
-              "nativeQueryRef": "Recall at Capacity"
+              "queryRef": "_Measures.Recall at Capacity LR",
+              "nativeQueryRef": "Recall at Capacity LR"
             }
           ]
         }
@@ -68,7 +68,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "KPI Color Recall"
+                      "Property": "KPI Color RecallLR"
                     }
                   }
                 }
@@ -117,7 +117,7 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "KPI Action Recall"
+                  "Property": "KPI Action RecallLR"
                 }
               }
             }

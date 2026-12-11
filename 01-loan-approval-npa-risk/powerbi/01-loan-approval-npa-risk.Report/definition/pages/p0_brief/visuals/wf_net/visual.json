@@ -181,7 +181,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'How the full-pilot ₹ adds up (October test month)'"
+                  "Value": "'How the full pilot adds up (₹ cr)'"
                 }
               }
             }
@@ -194,14 +194,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Left to right: loss avoided · good margin lost · review cost · net'"
+                  "Value": "false"
                 }
               }
             }

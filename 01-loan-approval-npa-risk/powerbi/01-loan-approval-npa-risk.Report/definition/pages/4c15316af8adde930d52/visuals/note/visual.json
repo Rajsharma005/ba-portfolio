@@ -3,11 +3,11 @@
   "name": "note",
   "position": {
     "x": 1522,
-    "y": 500,
-    "z": 13000,
+    "y": 666,
+    "z": 12000,
     "width": 374,
-    "height": 150,
-    "tabOrder": 13000
+    "height": 180,
+    "tabOrder": 12000
   },
   "visual": {
     "visualType": "textbox",
@@ -21,7 +21,7 @@
                   {
                     "value": "Exposure ≠ loss ≠ NPA",
                     "textStyle": {
-                      "fontSize": "12pt",
+                      "fontSize": "13pt",
                       "color": "#1F4E79",
                       "fontWeight": "bold"
                     }
@@ -31,9 +31,20 @@
               {
                 "textRuns": [
                   {
-                    "value": "Target = first-EMI default. Amounts are assumed to be ₹. Segments with n < 1,000 are flagged.",
+                    "value": "Target = first-EMI default, not NPA (90+ days past due).",
                     "textStyle": {
-                      "fontSize": "11pt",
+                      "fontSize": "12pt",
+                      "color": "#1F2937"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Amounts are assumed to be ₹. Segments with fewer than 1,000 loans are hidden.",
+                    "textStyle": {
+                      "fontSize": "12pt",
                       "color": "#4B5563"
                     }
                   }

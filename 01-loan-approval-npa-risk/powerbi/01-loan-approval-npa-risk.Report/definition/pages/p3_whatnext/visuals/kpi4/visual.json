@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Net Value (₹ cr)"
+                  "Property": "Net Value LR (₹ cr)"
                 }
               },
-              "queryRef": "_Measures.Net Value (₹ cr)",
-              "nativeQueryRef": "Net Value (₹ cr"
+              "queryRef": "_Measures.Net Value LR (₹ cr)",
+              "nativeQueryRef": "Net Value LR (₹ cr"
             }
           ]
         }
@@ -68,7 +68,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "KPI Color Net"
+                      "Property": "KPI Color NetLR"
                     }
                   }
                 }
@@ -92,7 +92,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Net value · XGBoost'"
+                  "Value": "'Net value'"
                 }
               }
             }
@@ -117,7 +117,7 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "KPI Action Net"
+                  "Property": "KPI Action NetLR"
                 }
               }
             }

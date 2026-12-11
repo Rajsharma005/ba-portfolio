@@ -4,10 +4,10 @@
   "position": {
     "x": 1142,
     "y": 548,
-    "z": 5000,
+    "z": 6000,
     "width": 754,
-    "height": 508,
-    "tabOrder": 5000
+    "height": 330,
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "tableEx",
@@ -20,115 +20,90 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "ref_capacity_table"
+                      "Entity": "cap_curve_lr"
                     }
                   },
-                  "Property": "capacity_pct"
+                  "Property": "Capacity"
                 }
               },
-              "queryRef": "ref_capacity_table.capacity_pct",
-              "nativeQueryRef": "capacity_pct",
+              "queryRef": "cap_curve_lr.Capacity",
+              "nativeQueryRef": "Capacity",
               "displayName": "Review %"
             },
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "ref_capacity_table"
-                        }
-                      },
-                      "Property": "flagged"
+                    "SourceRef": {
+                      "Entity": "_Measures"
                     }
                   },
-                  "Function": 0
+                  "Property": "Cap Reviewed LR"
                 }
               },
-              "queryRef": "Sum(ref_capacity_table.flagged)",
-              "nativeQueryRef": "flagged",
+              "queryRef": "_Measures.Cap Reviewed LR",
+              "nativeQueryRef": "Cap Reviewed LR",
               "displayName": "Reviewed"
             },
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "ref_capacity_table"
-                        }
-                      },
-                      "Property": "defaulters_caught"
+                    "SourceRef": {
+                      "Entity": "_Measures"
                     }
                   },
-                  "Function": 0
+                  "Property": "Cap Caught LR"
                 }
               },
-              "queryRef": "Sum(ref_capacity_table.defaulters_caught)",
-              "nativeQueryRef": "defaulters_caught",
+              "queryRef": "_Measures.Cap Caught LR",
+              "nativeQueryRef": "Cap Caught LR",
               "displayName": "Caught"
             },
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "ref_capacity_table"
-                        }
-                      },
-                      "Property": "recall_pct"
+                    "SourceRef": {
+                      "Entity": "_Measures"
                     }
                   },
-                  "Function": 0
+                  "Property": "Cap Recall LR"
                 }
               },
-              "queryRef": "Sum(ref_capacity_table.recall_pct)",
-              "nativeQueryRef": "recall_pct",
-              "displayName": "Recall %"
+              "queryRef": "_Measures.Cap Recall LR",
+              "nativeQueryRef": "Cap Recall LR",
+              "displayName": "Recall"
             },
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "ref_capacity_table"
-                        }
-                      },
-                      "Property": "precision_pct"
+                    "SourceRef": {
+                      "Entity": "_Measures"
                     }
                   },
-                  "Function": 0
+                  "Property": "Cap Precision LR"
                 }
               },
-              "queryRef": "Sum(ref_capacity_table.precision_pct)",
-              "nativeQueryRef": "precision_pct",
-              "displayName": "Precision %"
+              "queryRef": "_Measures.Cap Precision LR",
+              "nativeQueryRef": "Cap Precision LR",
+              "displayName": "Precision"
             },
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "ref_capacity_table"
-                        }
-                      },
-                      "Property": "good_borrowers_flagged"
+                    "SourceRef": {
+                      "Entity": "_Measures"
                     }
                   },
-                  "Function": 0
+                  "Property": "Cap Good Flagged LR"
                 }
               },
-              "queryRef": "Sum(ref_capacity_table.good_borrowers_flagged)",
-              "nativeQueryRef": "good_borrowers_flagged",
-              "displayName": "Good borrowers flagged"
+              "queryRef": "_Measures.Cap Good Flagged LR",
+              "nativeQueryRef": "Cap Good Flagged LR",
+              "displayName": "Good flagged"
             }
           ]
         }
@@ -140,10 +115,10 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "ref_capacity_table"
+                    "Entity": "cap_curve_lr"
                   }
                 },
-                "Property": "capacity_pct"
+                "Property": "Capacity"
               }
             },
             "direction": "Ascending"
@@ -195,7 +170,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'More review = more defaulters caught, but precision falls'"
+                  "Value": "'More review catches more defaulters, but precision falls'"
                 }
               }
             }
@@ -215,7 +190,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'XGBoost · October · good borrowers flagged = friction cost'"
+                  "Value": "'Logistic champion · October · good flagged = good borrowers who face friction'"
                 }
               }
             }
@@ -262,5 +237,97 @@
         }
       ]
     }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "f_p4_caps",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "cap_curve_lr"
+              }
+            },
+            "Property": "Capacity"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "r",
+              "Entity": "cap_curve_lr",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "r"
+                          }
+                        },
+                        "Property": "Capacity"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "5L"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "10L"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "20L"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "30L"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "40L"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "50L"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
   }
 }

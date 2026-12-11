@@ -43,7 +43,7 @@ table ref_assumptions
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents("C:\Users\rajlo\OneDrive\Desktop\ba-portfolio\01-loan-approval-npa-risk\powerbi\data\ref_assumptions.csv"),[Delimiter=",", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    Source = Csv.Document(File.Contents("C:\Users\rajlo\OneDrive\Desktop\ba-portfolio\01-loan-approval-npa-risk\powerbi\data\ref_assumptions.csv"),[Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.None]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"lever", type text}, {"low", type number}, {"base", type number}, {"high", type number}})
 				in

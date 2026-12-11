@@ -3,10 +3,10 @@
   "name": "tbl_assump",
   "position": {
     "x": 24,
-    "y": 500,
+    "y": 446,
     "z": 10000,
     "width": 900,
-    "height": 556,
+    "height": 330,
     "tabOrder": 10000
   },
   "visual": {
@@ -32,62 +32,47 @@
             },
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "ref_assumptions"
-                        }
-                      },
-                      "Property": "low"
+                    "SourceRef": {
+                      "Entity": "_Measures"
                     }
                   },
-                  "Function": 0
+                  "Property": "Assumption Low"
                 }
               },
-              "queryRef": "Sum(ref_assumptions.low)",
-              "nativeQueryRef": "low",
+              "queryRef": "_Measures.Assumption Low",
+              "nativeQueryRef": "Assumption Low",
               "displayName": "Low"
             },
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "ref_assumptions"
-                        }
-                      },
-                      "Property": "base"
+                    "SourceRef": {
+                      "Entity": "_Measures"
                     }
                   },
-                  "Function": 0
+                  "Property": "Assumption Base"
                 }
               },
-              "queryRef": "Sum(ref_assumptions.base)",
-              "nativeQueryRef": "base",
+              "queryRef": "_Measures.Assumption Base",
+              "nativeQueryRef": "Assumption Base",
               "displayName": "Base"
             },
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "ref_assumptions"
-                        }
-                      },
-                      "Property": "high"
+                    "SourceRef": {
+                      "Entity": "_Measures"
                     }
                   },
-                  "Function": 0
+                  "Property": "Assumption High"
                 }
               },
-              "queryRef": "Sum(ref_assumptions.high)",
-              "nativeQueryRef": "high",
+              "queryRef": "_Measures.Assumption High",
+              "nativeQueryRef": "Assumption High",
               "displayName": "High"
             }
           ]
@@ -157,7 +142,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Shares as fractions (0.25 = 25%) · review_cost in ₹ per file · no public India two-wheeler LGD found'"
+                  "Value": "'Base is used everywhere unless a scenario is picked · no public India two-wheeler LGD found'"
                 }
               }
             }

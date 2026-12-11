@@ -3,11 +3,11 @@
   "name": "limits",
   "position": {
     "x": 942,
-    "y": 500,
-    "z": 11000,
+    "y": 446,
+    "z": 12000,
     "width": 954,
-    "height": 556,
-    "tabOrder": 11000
+    "height": 610,
+    "tabOrder": 12000
   },
   "visual": {
     "visualType": "textbox",
@@ -31,9 +31,9 @@
               {
                 "textRuns": [
                   {
-                    "value": "Amounts are assumed to be ₹; the dataset does not say.",
+                    "value": "",
                     "textStyle": {
-                      "fontSize": "14pt",
+                      "fontSize": "10pt",
                       "color": "#1F2937"
                     }
                   }
@@ -42,9 +42,9 @@
               {
                 "textRuns": [
                   {
-                    "value": "Exposure ≠ loss ≠ NPA: ₹284.79 cr is money lent to first-EMI defaulters, not money lost.",
+                    "value": "• Amounts are assumed to be ₹; the dataset does not say.",
                     "textStyle": {
-                      "fontSize": "14pt",
+                      "fontSize": "15pt",
                       "color": "#1F2937"
                     }
                   }
@@ -53,9 +53,9 @@
               {
                 "textRuns": [
                   {
-                    "value": "Only 3 months (Aug–Oct 2018); November file has no target.",
+                    "value": "",
                     "textStyle": {
-                      "fontSize": "14pt",
+                      "fontSize": "10pt",
                       "color": "#1F2937"
                     }
                   }
@@ -64,9 +64,9 @@
               {
                 "textRuns": [
                   {
-                    "value": "LGD and the share of loss a review prevents are unknown → a controlled pilot decides the sign.",
+                    "value": "• Exposure ≠ loss ≠ NPA: ₹284.79 cr is money lent to first-EMI defaulters, not money lost.",
                     "textStyle": {
-                      "fontSize": "14pt",
+                      "fontSize": "15pt",
                       "color": "#1F2937"
                     }
                   }
@@ -75,9 +75,9 @@
               {
                 "textRuns": [
                   {
-                    "value": "Associations, not causes: a high-LTV loan is riskier on average, not because of LTV alone.",
+                    "value": "",
                     "textStyle": {
-                      "fontSize": "14pt",
+                      "fontSize": "10pt",
                       "color": "#1F2937"
                     }
                   }
@@ -86,9 +86,75 @@
               {
                 "textRuns": [
                   {
-                    "value": "Licence of the Kaggle data unclear → repo stays private until checked.",
+                    "value": "• Only 3 months (Aug–Oct 2018); November file has no target.",
                     "textStyle": {
-                      "fontSize": "14pt",
+                      "fontSize": "15pt",
+                      "color": "#1F2937"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1F2937"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• LGD and the share of loss a review prevents are unknown → a controlled pilot decides the sign.",
+                    "textStyle": {
+                      "fontSize": "15pt",
+                      "color": "#1F2937"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1F2937"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Associations, not causes: a high-LTV loan is riskier on average, not because of LTV alone.",
+                    "textStyle": {
+                      "fontSize": "15pt",
+                      "color": "#1F2937"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1F2937"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Licence of the Kaggle data unclear → repo stays private until checked.",
+                    "textStyle": {
+                      "fontSize": "15pt",
                       "color": "#1F2937"
                     }
                   }

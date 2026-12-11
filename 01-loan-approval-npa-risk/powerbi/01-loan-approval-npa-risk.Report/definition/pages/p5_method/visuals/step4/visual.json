@@ -6,7 +6,7 @@
     "y": 100,
     "z": 5000,
     "width": 450,
-    "height": 182,
+    "height": 156,
     "tabOrder": 5000
   },
   "visual": {
@@ -33,7 +33,7 @@
                   {
                     "value": "Train Aug–Sep, test October only (out-of-time). Random → rule → logistic → XGBoost; bootstrap CIs.",
                     "textStyle": {
-                      "fontSize": "13pt",
+                      "fontSize": "14pt",
                       "color": "#1F2937"
                     }
                   }

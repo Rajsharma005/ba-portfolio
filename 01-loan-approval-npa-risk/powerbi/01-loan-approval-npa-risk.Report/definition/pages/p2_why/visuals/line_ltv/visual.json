@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "dim_ltv_band.ltv_band",
-              "nativeQueryRef": "ltv_band"
+              "nativeQueryRef": "ltv_band",
+              "displayName": "LTV band (%)"
             }
           ]
         },
@@ -41,30 +42,27 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Default Rate"
+                  "Property": "Default Rate No History"
                 }
               },
-              "queryRef": "_Measures.Default Rate",
-              "nativeQueryRef": "Default Rate"
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
+              "queryRef": "_Measures.Default Rate No History",
+              "nativeQueryRef": "Default Rate No History",
+              "displayName": "No bureau history"
+            },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fact_loans"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "has_bureau_score"
+                  "Property": "Default Rate Has Score"
                 }
               },
-              "queryRef": "fact_loans.has_bureau_score",
-              "nativeQueryRef": "has_bureau_score",
-              "displayName": "Has bureau score (1 = yes)"
+              "queryRef": "_Measures.Default Rate Has Score",
+              "nativeQueryRef": "Default Rate Has Score",
+              "displayName": "Has a bureau score"
             }
           ]
         }
@@ -72,19 +70,6 @@
     },
     "drillFilterOtherVisuals": true,
     "objects": {
-      "labels": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ],
       "lineStyles": [
         {
           "properties": {
@@ -105,6 +90,47 @@
           }
         }
       ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "labelPosition": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Above'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Default Rate No History"
+          }
+        },
+        {
+          "properties": {
+            "labelPosition": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Under'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Default Rate Has Score"
+          }
+        }
+      ],
       "legend": [
         {
           "properties": {
@@ -118,14 +144,14 @@
             "showTitle": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
-            "titleText": {
+            "position": {
               "expr": {
                 "Literal": {
-                  "Value": "'0 = no bureau history · 1 = has score'"
+                  "Value": "'Top'"
                 }
               }
             }
@@ -148,30 +174,7 @@
             }
           },
           "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "fact_loans"
-                          }
-                        },
-                        "Property": "has_bureau_score"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "0L"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
+            "metadata": "_Measures.Default Rate No History"
           }
         },
         {
@@ -189,30 +192,7 @@
             }
           },
           "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "fact_loans"
-                          }
-                        },
-                        "Property": "has_bureau_score"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "1L"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
+            "metadata": "_Measures.Default Rate Has Score"
           }
         }
       ]

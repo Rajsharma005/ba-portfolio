@@ -212,6 +212,57 @@ for st in ("Default", "Recall", "Net", "Over"):
 add("KPI Action OverLR", 'SWITCH ( [KPI Status OverLR], "good", "▲ Beats random review", "bad", "▼ Worse than random review", "● Same as random review" )', "KPI Status")
 
 
+# ---------- Polish sprint (11 Dec 2026): readable tables + champion everywhere on What next ----------
+PT = "08 Table display"
+CR = '"""₹""0.00"" cr"";""−₹""0.00"" cr"""'
+add("Band Loans", "COUNTROWS ( fact_oct_scores )", PT, fmt="#,##0")
+add("Band Defaulters", "SUM ( fact_oct_scores[loan_default] )", PT, fmt="#,##0")
+add("Default Rate No History", "CALCULATE ( [Default Rate], fact_loans[has_bureau_score] = 0 )", PT, fmt="0.00%")
+add("Default Rate Has Score", "CALCULATE ( [Default Rate], fact_loans[has_bureau_score] = 1 )", PT, fmt="0.00%")
+# model comparison (P4)
+for nm, col, f in [("MC ROC-AUC", "roc_auc", "0.000"), ("MC PR-AUC", "pr_auc", "0.000"), ("MC Recall", "recall_top20", "0.0%"),
+                   ("MC Precision", "precision_top20", "0.0%"), ("MC Lift", "lift_top20", '0.00"×"'),
+                   ("MC Defaulters Caught", "defaulters_caught", "#,##0")]:
+    add(nm, f"SUM ( ref_model_comparison[{col}] )", PT, fmt=f)
+# capacity table, champion (P4) — rows = cap_curve_lr capacities
+add("Cap Reviewed LR", "SUM ( cap_curve_lr[n_flagged] )", PT, fmt="#,##0")
+add("Cap Caught LR", "SUM ( cap_curve_lr[caught] )", PT, fmt="#,##0")
+add("Cap Recall LR", "DIVIDE ( [Cap Caught LR], CALCULATE ( [Oct Defaulters], REMOVEFILTERS () ) )", PT, fmt="0.0%")
+add("Cap Precision LR", "DIVIDE ( [Cap Caught LR], [Cap Reviewed LR] )", PT, fmt="0.0%")
+add("Cap Good Flagged LR", "[Cap Reviewed LR] - [Cap Caught LR]", PT, fmt="#,##0")
+# sensitivity (champion, from ref_sensitivity) and assumptions (P3, P5)
+add("Sens Net Low", "SUM ( ref_sensitivity[net_cr_low] )", PT, fmt=CR)
+add("Sens Net High", "SUM ( ref_sensitivity[net_cr_high] )", PT, fmt=CR)
+add("Sens Swing", "SUM ( ref_sensitivity[swing_cr] )", PT, fmt=CR)
+for lvl in ("Low", "Base", "High"):
+    add(f"Assumption {lvl}", f'''
+VAR v = SUM ( ref_assumptions[{lvl.lower()}] )
+RETURN IF ( SELECTEDVALUE ( ref_assumptions[lever] ) = "Cost per review (₹)", FORMAT ( v, "₹#,##0" ), FORMAT ( v, "0%" ) )''', PT)
+add("Active Assumptions", '''
+"Levers (" & SELECTEDVALUE ( Scenario[Scenario], "Base" ) & "): LGD " & 'LGD'[LGD Value] & "% · prevent " & 'Prevent'[Prevent Value]
+    & "% · margin " & 'Margin'[Margin Value] & "% · good lost " & 'LostGood'[LostGood Value] & "% · ₹" & 'ReviewCost'[ReviewCost Value]
+    & "/review · top " & 'Capacity'[Capacity Value] & "%"''', "05 Labels & Tooltips")
+# champion KPI status for the dynamic What-next cards (same rules as the XGBoost versions)
+add("KPI Status RecallLR", '''
+VAR cap = 'Capacity'[Capacity Value] / 100
+VAR lift = DIVIDE ( [Recall at Capacity LR], cap )
+RETURN IF ( cap = 0, "neutral", IF ( lift >= 1.3, "good", IF ( lift >= 1, "watch", "bad" ) ) )''', "KPI Status")
+add("KPI Color RecallLR", f'SWITCH ( [KPI Status RecallLR], {KPI_COLORS} )', "KPI Status")
+add("KPI Action RecallLR", '''
+VAR lift = FORMAT ( DIVIDE ( [Recall at Capacity LR], 'Capacity'[Capacity Value] / 100 ), "0.00" )
+RETURN SWITCH ( [KPI Status RecallLR],
+    "good", "▲ " & lift & "× more defaulters than random",
+    "watch", "● Only " & lift & "× random: check capacity",
+    "bad", "▼ Worse than random: do not use",
+    "● Capacity 0%: no reviews" )''', "KPI Status")
+add("KPI Status NetLR", 'VAR n = [Net Value LR (₹ cr)]\nRETURN IF ( n > 0.25, "good", IF ( n < -0.25, "bad", "watch" ) )', "KPI Status")
+add("KPI Color NetLR", f'SWITCH ( [KPI Status NetLR], {KPI_COLORS} )', "KPI Status")
+add("KPI Action NetLR", '''
+SWITCH ( [KPI Status NetLR],
+    "good", "▲ Above break-even: run the pilot",
+    "watch", "● Near break-even: verify the levers first",
+    "▼ Loses money: do not scale, pilot first" )''', "KPI Status")
+
 def block(name, expr, folder, fmt, category):
     lines = [f"\tmeasure '{name}' ="]
     lines += ["\t\t\t" + ln for ln in expr.split("\n") if ln.strip()]
@@ -279,8 +330,17 @@ def _ensure_model_ref():
         m.write_bytes(mt.encode("utf-8"))
 
 
+def ensure_utf8():
+    for name in ("ref_assumptions", "ref_sensitivity"):
+        f = DEF / f"{name}.tmdl"
+        s = f.read_bytes().decode("utf-8")
+        if "Encoding=1252" in s:
+            f.write_bytes(s.replace("Encoding=1252", "Encoding=65001").encode("utf-8"))
+
+
 if __name__ == "__main__":
     ensure_tables()
+    ensure_utf8()
     src = TMDL.read_text(encoding="utf-8")
     TMDL.write_bytes(upsert(src).encode("utf-8"))  # bytes: avoid Windows \r\r\n
     print(f"upserted {len(MEASURES)} measures into {TMDL.name}")

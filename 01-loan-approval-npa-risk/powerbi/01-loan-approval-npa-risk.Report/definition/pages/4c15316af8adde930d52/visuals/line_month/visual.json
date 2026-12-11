@@ -79,23 +79,13 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#6B7280'"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1F4E79'"
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "KPI Color Default"
                     }
                   }
                 }
@@ -105,25 +95,8 @@
           "selector": {
             "data": [
               {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "fact_loans"
-                          }
-                        },
-                        "Property": "disbursal_month"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "datetime'2018-10-01T00:00:00'"
-                      }
-                    }
-                  }
+                "dataViewWildcard": {
+                  "matchingOption": 1
                 }
               }
             ]
@@ -178,7 +151,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'October (the out-of-time test month) is the highest'"
+                  "Value": "'October, the out-of-time test month, is the highest · colour = vs the 21.71% average'"
                 }
               }
             }

@@ -3,11 +3,11 @@
   "name": "legend",
   "position": {
     "x": 1522,
-    "y": 668,
-    "z": 12000,
+    "y": 864,
+    "z": 13000,
     "width": 374,
-    "height": 150,
-    "tabOrder": 12000
+    "height": 192,
+    "tabOrder": 13000
   },
   "visual": {
     "visualType": "textbox",
@@ -21,7 +21,7 @@
                   {
                     "value": "Colour = vs benchmark",
                     "textStyle": {
-                      "fontSize": "12pt",
+                      "fontSize": "13pt",
                       "color": "#1F2937",
                       "fontWeight": "bold"
                     }
@@ -33,7 +33,7 @@
                   {
                     "value": "Green = better (▼ default rate, ▲ recall / ₹)",
                     "textStyle": {
-                      "fontSize": "11pt",
+                      "fontSize": "12pt",
                       "color": "#1B7F3B"
                     }
                   }
@@ -44,7 +44,7 @@
                   {
                     "value": "● Amber = within limits: watch",
                     "textStyle": {
-                      "fontSize": "11pt",
+                      "fontSize": "12pt",
                       "color": "#B26A00"
                     }
                   }
@@ -55,7 +55,7 @@
                   {
                     "value": "Red = worse: act (▲ default rate, ▼ ₹)",
                     "textStyle": {
-                      "fontSize": "11pt",
+                      "fontSize": "12pt",
                       "color": "#C62828"
                     }
                   }
@@ -66,7 +66,7 @@
                   {
                     "value": "Grey = no benchmark · blue = the one to look at",
                     "textStyle": {
-                      "fontSize": "11pt",
+                      "fontSize": "12pt",
                       "color": "#6B7280"
                     }
                   }

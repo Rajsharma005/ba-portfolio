@@ -6,7 +6,7 @@
     "y": 100,
     "z": 3000,
     "width": 450,
-    "height": 182,
+    "height": 156,
     "tabOrder": 3000
   },
   "visual": {
@@ -33,7 +33,7 @@
                   {
                     "value": "2,33,154 loans, Aug–Oct 2018. Bureau score 0 → 'No history' segment (50.16%). DOB 2-digit year fixed (19,866 rows; age 18.0–69.1).",
                     "textStyle": {
-                      "fontSize": "13pt",
+                      "fontSize": "14pt",
                       "color": "#1F2937"
                     }
                   }

@@ -61,7 +61,7 @@ table ref_sensitivity
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents("C:\Users\rajlo\OneDrive\Desktop\ba-portfolio\01-loan-approval-npa-risk\powerbi\data\ref_sensitivity.csv"),[Delimiter=",", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    Source = Csv.Document(File.Contents("C:\Users\rajlo\OneDrive\Desktop\ba-portfolio\01-loan-approval-npa-risk\powerbi\data\ref_sensitivity.csv"),[Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.None]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"lever", type text}, {"net_cr_low", type number}, {"net_cr_high", type number}, {"swing_cr", type number}, {"best_cap_pct_if_low", Int64.Type}, {"best_cap_pct_if_high", Int64.Type}})
 				in

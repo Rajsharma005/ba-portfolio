@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Top 20% review beats random checks by ₹1.19 cr (logistic) to ₹1.24 cr (XGBoost)",
+                    "value": "Reviewing the riskiest 20% beats random checks by ₹1.19 cr",
                     "textStyle": {
                       "fontSize": "22pt",
                       "color": "#1F2937",
@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Base levers, ₹ assumed · pays only if a review prevents ≥ 11.6% (logistic) / 11.3% (XGBoost) of the loss · backtest on actual October outcomes",
+                    "value": "Logistic champion · base levers, ₹ assumed · pays only if a review prevents ≥ 11.6% of the loss · backtest on actual October outcomes",
                     "textStyle": {
                       "fontSize": "11pt",
                       "color": "#4B5563"

@@ -142,7 +142,10 @@ table _Measures
 		lineageTag: d1656cfe-09a2-4a92-9d8e-4b4cfc5d8c5c
 
 	/// One line showing which lever values are applied right now.
-	measure 'Active Assumptions' = "Scenario: " & SELECTEDVALUE ( Scenario[Scenario], "Base" ) & " · LGD " & 'LGD'[LGD Value] & "% · prevent " & 'Prevent'[Prevent Value] & "% · margin " & 'Margin'[Margin Value] & "% · good lost " & 'LostGood'[LostGood Value] & "% · ₹" & 'ReviewCost'[ReviewCost Value] & "/review · capacity " & 'Capacity'[Capacity Value] & "%"
+	measure 'Active Assumptions' =
+			"Levers (" & SELECTEDVALUE ( Scenario[Scenario], "Base" ) & "): LGD " & 'LGD'[LGD Value] & "% · prevent " & 'Prevent'[Prevent Value]
+			    & "% · margin " & 'Margin'[Margin Value] & "% · good lost " & 'LostGood'[LostGood Value] & "% · ₹" & 'ReviewCost'[ReviewCost Value]
+			    & "/review · top " & 'Capacity'[Capacity Value] & "%"
 		displayFolder: 05 Labels & Tooltips
 		lineageTag: 105cd404-9bca-44b9-b508-948262c9f66b
 
@@ -548,6 +551,173 @@ table _Measures
 			SWITCH ( [KPI Status OverLR], "good", "▲ Beats random review", "bad", "▼ Worse than random review", "● Same as random review" )
 		displayFolder: KPI Status
 		lineageTag: a59b1537-d930-4ab4-97cb-ef9aaef7f8c7
+
+	measure 'Band Loans' =
+			COUNTROWS ( fact_oct_scores )
+		formatString: #,##0
+		displayFolder: 08 Table display
+		lineageTag: c4d05a9e-3843-4776-9ffa-cc18847f4298
+
+	measure 'Band Defaulters' =
+			SUM ( fact_oct_scores[loan_default] )
+		formatString: #,##0
+		displayFolder: 08 Table display
+		lineageTag: 609ce15a-d5db-4878-85e2-a8af5328e2d6
+
+	measure 'Default Rate No History' =
+			CALCULATE ( [Default Rate], fact_loans[has_bureau_score] = 0 )
+		formatString: 0.00%
+		displayFolder: 08 Table display
+		lineageTag: 3f979d46-ff23-4ce2-9313-7711b5f53c95
+
+	measure 'Default Rate Has Score' =
+			CALCULATE ( [Default Rate], fact_loans[has_bureau_score] = 1 )
+		formatString: 0.00%
+		displayFolder: 08 Table display
+		lineageTag: cade35f2-4b68-496b-a63b-b05b5744e391
+
+	measure 'MC ROC-AUC' =
+			SUM ( ref_model_comparison[roc_auc] )
+		formatString: 0.000
+		displayFolder: 08 Table display
+		lineageTag: 894e30f2-38e2-4375-b1ee-a81acfdc018f
+
+	measure 'MC PR-AUC' =
+			SUM ( ref_model_comparison[pr_auc] )
+		formatString: 0.000
+		displayFolder: 08 Table display
+		lineageTag: ae67f0f5-b8f2-4eec-95be-50b4b63d9645
+
+	measure 'MC Recall' =
+			SUM ( ref_model_comparison[recall_top20] )
+		formatString: 0.0%
+		displayFolder: 08 Table display
+		lineageTag: c8676cf2-8c32-4438-9997-39e31982b204
+
+	measure 'MC Precision' =
+			SUM ( ref_model_comparison[precision_top20] )
+		formatString: 0.0%
+		displayFolder: 08 Table display
+		lineageTag: 4af389d7-222a-4c31-b283-ffbf46997df8
+
+	measure 'MC Lift' =
+			SUM ( ref_model_comparison[lift_top20] )
+		formatString: 0.00"×"
+		displayFolder: 08 Table display
+		lineageTag: d3353746-d5ce-4864-926f-d60bfdf128f7
+
+	measure 'MC Defaulters Caught' =
+			SUM ( ref_model_comparison[defaulters_caught] )
+		formatString: #,##0
+		displayFolder: 08 Table display
+		lineageTag: 8e6c0a48-f51b-4c39-a590-c8caa1960d6c
+
+	measure 'Cap Reviewed LR' =
+			SUM ( cap_curve_lr[n_flagged] )
+		formatString: #,##0
+		displayFolder: 08 Table display
+		lineageTag: 96e9d6fd-bcf6-4c37-9d08-766ed09c0099
+
+	measure 'Cap Caught LR' =
+			SUM ( cap_curve_lr[caught] )
+		formatString: #,##0
+		displayFolder: 08 Table display
+		lineageTag: ba394bbd-cc3f-4bbc-baa9-ca1670ffc88f
+
+	measure 'Cap Recall LR' =
+			DIVIDE ( [Cap Caught LR], CALCULATE ( [Oct Defaulters], REMOVEFILTERS () ) )
+		formatString: 0.0%
+		displayFolder: 08 Table display
+		lineageTag: 8129a09e-6961-47d0-9d26-ea1bac5d4a31
+
+	measure 'Cap Precision LR' =
+			DIVIDE ( [Cap Caught LR], [Cap Reviewed LR] )
+		formatString: 0.0%
+		displayFolder: 08 Table display
+		lineageTag: 22a61266-8894-45b7-bc62-97b036f23f85
+
+	measure 'Cap Good Flagged LR' =
+			[Cap Reviewed LR] - [Cap Caught LR]
+		formatString: #,##0
+		displayFolder: 08 Table display
+		lineageTag: 34957e6f-0c42-4363-a606-596a25b9d3b5
+
+	measure 'Sens Net Low' =
+			SUM ( ref_sensitivity[net_cr_low] )
+		formatString: """₹""0.00"" cr"";""−₹""0.00"" cr"""
+		displayFolder: 08 Table display
+		lineageTag: 09b7772d-0c5f-4adb-98f5-8650acbb697c
+
+	measure 'Sens Net High' =
+			SUM ( ref_sensitivity[net_cr_high] )
+		formatString: """₹""0.00"" cr"";""−₹""0.00"" cr"""
+		displayFolder: 08 Table display
+		lineageTag: da2cb7ac-b4d7-49b0-85f1-e534caa96158
+
+	measure 'Sens Swing' =
+			SUM ( ref_sensitivity[swing_cr] )
+		formatString: """₹""0.00"" cr"";""−₹""0.00"" cr"""
+		displayFolder: 08 Table display
+		lineageTag: 3b9d9e2e-985d-4ee4-9221-cb1defecfc77
+
+	measure 'Assumption Low' =
+			VAR v = SUM ( ref_assumptions[low] )
+			RETURN IF ( SELECTEDVALUE ( ref_assumptions[lever] ) = "Cost per review (₹)", FORMAT ( v, "₹#,##0" ), FORMAT ( v, "0%" ) )
+		displayFolder: 08 Table display
+		lineageTag: bc74f1a2-85e7-4c89-8a74-d31284ca548a
+
+	measure 'Assumption Base' =
+			VAR v = SUM ( ref_assumptions[base] )
+			RETURN IF ( SELECTEDVALUE ( ref_assumptions[lever] ) = "Cost per review (₹)", FORMAT ( v, "₹#,##0" ), FORMAT ( v, "0%" ) )
+		displayFolder: 08 Table display
+		lineageTag: 168fb472-a3bb-4a84-8fde-542adf7ee59c
+
+	measure 'Assumption High' =
+			VAR v = SUM ( ref_assumptions[high] )
+			RETURN IF ( SELECTEDVALUE ( ref_assumptions[lever] ) = "Cost per review (₹)", FORMAT ( v, "₹#,##0" ), FORMAT ( v, "0%" ) )
+		displayFolder: 08 Table display
+		lineageTag: 093db01c-0213-4214-89e8-16af49be44d3
+
+	measure 'KPI Status RecallLR' =
+			VAR cap = 'Capacity'[Capacity Value] / 100
+			VAR lift = DIVIDE ( [Recall at Capacity LR], cap )
+			RETURN IF ( cap = 0, "neutral", IF ( lift >= 1.3, "good", IF ( lift >= 1, "watch", "bad" ) ) )
+		displayFolder: KPI Status
+		lineageTag: 56ebbd78-96b2-417d-95dc-651c614f0ced
+
+	measure 'KPI Color RecallLR' =
+			SWITCH ( [KPI Status RecallLR], "good", "#1B7F3B", "watch", "#B26A00", "bad", "#C62828", "#6B7280" )
+		displayFolder: KPI Status
+		lineageTag: 4ae6bdb4-3c2e-4b3e-9ff4-7359bf6fb644
+
+	measure 'KPI Action RecallLR' =
+			VAR lift = FORMAT ( DIVIDE ( [Recall at Capacity LR], 'Capacity'[Capacity Value] / 100 ), "0.00" )
+			RETURN SWITCH ( [KPI Status RecallLR],
+			    "good", "▲ " & lift & "× more defaulters than random",
+			    "watch", "● Only " & lift & "× random: check capacity",
+			    "bad", "▼ Worse than random: do not use",
+			    "● Capacity 0%: no reviews" )
+		displayFolder: KPI Status
+		lineageTag: f5502607-1550-4ff3-b3e1-9ee784887de5
+
+	measure 'KPI Status NetLR' =
+			VAR n = [Net Value LR (₹ cr)]
+			RETURN IF ( n > 0.25, "good", IF ( n < -0.25, "bad", "watch" ) )
+		displayFolder: KPI Status
+		lineageTag: 33c64ffb-6a19-4195-88f8-e1f3734223da
+
+	measure 'KPI Color NetLR' =
+			SWITCH ( [KPI Status NetLR], "good", "#1B7F3B", "watch", "#B26A00", "bad", "#C62828", "#6B7280" )
+		displayFolder: KPI Status
+		lineageTag: e68c6268-4fe8-4463-add9-f6d31cfeea9b
+
+	measure 'KPI Action NetLR' =
+			SWITCH ( [KPI Status NetLR],
+			    "good", "▲ Above break-even: run the pilot",
+			    "watch", "● Near break-even: verify the levers first",
+			    "▼ Loses money: do not scale, pilot first" )
+		displayFolder: KPI Status
+		lineageTag: a1615751-13d3-437c-a613-271968c5da87
 
 	column Dummy
 		dataType: int64
