@@ -42,12 +42,27 @@
                       "Entity": "_Measures"
                     }
                   },
+                  "Property": "Net Value LR (₹ cr)"
+                }
+              },
+              "queryRef": "_Measures.Net Value LR (₹ cr)",
+              "nativeQueryRef": "Net Value LR (₹ cr",
+              "displayName": "Champion (logistic)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
                   "Property": "Net Value (₹ cr)"
                 }
               },
               "queryRef": "_Measures.Net Value (₹ cr)",
               "nativeQueryRef": "Net Value (₹ cr",
-              "displayName": "Model (XGBoost)"
+              "displayName": "Challenger (XGBoost)"
             },
             {
               "field": {
@@ -79,6 +94,24 @@
                   "expr": {
                     "Literal": {
                       "Value": "'#00FBFB'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Net Value LR (₹ cr)"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFB000'"
                     }
                   }
                 }

@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Reviewing the top 20% beats random checks by ₹1.24 cr in the October test month",
+                    "value": "Top 20% review beats random checks by ₹1.19 cr (logistic) to ₹1.24 cr (XGBoost)",
                     "textStyle": {
                       "fontSize": "22pt",
                       "color": "#F2F4F7",
@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Base levers, ₹ assumed · pays only if a review prevents ≥ 11.3% of the loss · backtest on actual October outcomes",
+                    "value": "Base levers, ₹ assumed · pays only if a review prevents ≥ 11.6% (logistic) / 11.3% (XGBoost) of the loss · backtest on actual October outcomes",
                     "textStyle": {
                       "fontSize": "11pt",
                       "color": "#8A94A6"

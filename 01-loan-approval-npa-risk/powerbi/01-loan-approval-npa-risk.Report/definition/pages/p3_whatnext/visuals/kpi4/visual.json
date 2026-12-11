@@ -92,7 +92,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Net value (₹ assumed)'"
+                  "Value": "'Net value · XGBoost (₹ assumed)'"
                 }
               }
             }

@@ -1,0 +1,53 @@
+/// Champion (logistic) version of cap_curve. Pre-computed cumulative October sums for each review capacity 0-100% (k = round(N x capacity), same rule as Python). Lever assumptions are applied in measures, so what-if stays live.
+table cap_curve_lr
+	isHidden
+	lineageTag: 68eb63e7-8cab-44f5-9ac7-5cd1dacbad7c
+
+	column Capacity
+		lineageTag: 4aa88b90-6e4a-4770-a51f-191be1f5b0d1
+		isNameInferred
+		sourceColumn: [Capacity]
+
+	column k
+		lineageTag: 4b5afadd-ab82-4adb-8fde-8d8499211768
+		isNameInferred
+		sourceColumn: [k]
+
+	column n_flagged
+		lineageTag: e4c16975-32e9-4af8-948f-6029fd7db949
+		isNameInferred
+		sourceColumn: [n_flagged]
+
+	column caught
+		lineageTag: 7eee4716-9b36-4a5e-945e-819925099dc2
+		isNameInferred
+		sourceColumn: [caught]
+
+	column def_amt
+		lineageTag: c07e86a2-a861-4350-999f-f4a2f3119f01
+		isNameInferred
+		sourceColumn: [def_amt]
+
+	column good_amt
+		lineageTag: dad9184b-6de6-4985-a129-7e44581a1f1e
+		isNameInferred
+		sourceColumn: [good_amt]
+
+	partition cap_curve_lr = calculated
+		mode: import
+		source =
+				VAR N = COUNTROWS ( fact_oct_scores )
+				VAR g =
+				    GENERATE (
+				        GENERATESERIES ( 0, 100, 1 ),
+				        VAR k = ROUND ( N * [Value] / 100, 0 )
+				        RETURN ROW (
+				            "k", k,
+				            "n_flagged", CALCULATE ( COUNTROWS ( fact_oct_scores ), REMOVEFILTERS ( fact_oct_scores ), REMOVEFILTERS ( fact_loans ), fact_oct_scores[risk_rank_lr] <= k ),
+				            "caught", CALCULATE ( SUM ( fact_oct_scores[loan_default] ), REMOVEFILTERS ( fact_oct_scores ), REMOVEFILTERS ( fact_loans ), fact_oct_scores[risk_rank_lr] <= k ),
+				            "def_amt", CALCULATE ( SUMX ( fact_oct_scores, fact_oct_scores[disbursed_amount] * fact_oct_scores[loan_default] ), REMOVEFILTERS ( fact_oct_scores ), REMOVEFILTERS ( fact_loans ), fact_oct_scores[risk_rank_lr] <= k ),
+				            "good_amt", CALCULATE ( SUMX ( fact_oct_scores, fact_oct_scores[disbursed_amount] * ( 1 - fact_oct_scores[loan_default] ) ), REMOVEFILTERS ( fact_oct_scores ), REMOVEFILTERS ( fact_loans ), fact_oct_scores[risk_rank_lr] <= k )
+				        )
+				    )
+				RETURN SELECTCOLUMNS ( g, "Capacity", [Value], "k", [k], "n_flagged", [n_flagged], "caught", [caught], "def_amt", [def_amt], "good_amt", [good_amt] )
+

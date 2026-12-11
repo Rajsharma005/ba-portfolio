@@ -75,13 +75,22 @@ table fact_oct_scores
 
 		annotation SummarizationSetBy = Automatic
 
+	column risk_rank_lr
+		dataType: int64
+		formatString: 0
+		lineageTag: 1cb8b1a3-41a6-4408-aeae-e7a22460290c
+		summarizeBy: none
+		sourceColumn: risk_rank_lr
+
+		annotation SummarizationSetBy = Automatic
+
 	partition fact_oct_scores = m
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents("C:\Users\rajlo\OneDrive\Desktop\ba-portfolio\01-loan-approval-npa-risk\powerbi\data\fact_oct_scores.csv"),[Delimiter=",", Columns=8, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    Source = Csv.Document(File.Contents("C:\Users\rajlo\OneDrive\Desktop\ba-portfolio\01-loan-approval-npa-risk\powerbi\data\fact_oct_scores.csv"),[Delimiter=",", Columns=9, Encoding=1252, QuoteStyle=QuoteStyle.None]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"uniqueid", Int64.Type}, {"loan_default", Int64.Type}, {"disbursed_amount", Int64.Type}, {"score_xgb", type number}, {"score_lr", type number}, {"score_rule", type number}, {"risk_rank", Int64.Type}, {"band", type text}})
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"uniqueid", Int64.Type}, {"loan_default", Int64.Type}, {"disbursed_amount", Int64.Type}, {"score_xgb", type number}, {"score_lr", type number}, {"score_rule", type number}, {"risk_rank", Int64.Type}, {"band", type text}, {"risk_rank_lr", Int64.Type}})
 				in
 				    #"Changed Type"
 

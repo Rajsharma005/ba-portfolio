@@ -123,9 +123,9 @@ table _Measures
 		lineageTag: 3bc600d3-0b88-4af4-b9ee-8cfb18018c34
 
 	measure 'Title Page3' =
-			"Reviewing the top " & FORMAT ( 'Capacity'[Capacity Value], "0" ) & "% catches " & FORMAT ( [Defaulters Caught], "#,##0" )
-			    & " defaulters (" & FORMAT ( [Recall at Capacity], "0.0%" ) & "): net ₹" & FORMAT ( [Net Value (₹ cr)], "0.00" )
-			    & " cr under the current assumptions"
+			"Top " & FORMAT ( 'Capacity'[Capacity Value], "0" ) & "% reviewed · logistic champion catches " & FORMAT ( [Defaulters Caught LR], "#,##0" )
+			    & " (" & FORMAT ( [Recall at Capacity LR], "0.0%" ) & "), net ₹" & FORMAT ( [Net Value LR (₹ cr)], "0.00" )
+			    & " cr · XGBoost challenger " & FORMAT ( [Defaulters Caught], "#,##0" ) & ", net ₹" & FORMAT ( [Net Value (₹ cr)], "0.00" ) & " cr"
 		displayFolder: 05 Labels & Tooltips
 		lineageTag: 2fa7a310-b64d-40e9-b269-6aecacae782a
 
@@ -275,7 +275,7 @@ table _Measures
 			VAR R = 'Capacity'[Capacity Value]
 			VAR rate = [Oct Default Rate]
 			VAR D = ROUND ( rate * 100, 0 )
-			VAR Cc = MIN ( ROUND ( DIVIDE ( [Defaulters Caught], [Oct Loans (all)] ) * 100, 0 ), MIN ( D, R ) )
+			VAR Cc = MIN ( ROUND ( DIVIDE ( [Defaulters Caught LR], [Oct Loans (all)] ) * 100, 0 ), MIN ( D, R ) )
 			VAR Rd = ROUND ( R * rate, 0 )
 			VAR Ms = D - Cc
 			VAR Rest = 100 - R
@@ -409,6 +409,125 @@ table _Measures
 		displayFolder: 06 Brief
 		lineageTag: 4e1e9351-f153-42b5-9c11-1ac2c647d895
 		dataCategory: ImageUrl
+
+	measure 'Flagged Loans LR' = LOOKUPVALUE ( cap_curve_lr[n_flagged], cap_curve_lr[Capacity], 'Capacity'[Capacity Value] )
+		formatString: #,##0
+		displayFolder: 07 Champion (logistic)
+		lineageTag: 8e7df341-c75c-4c31-9950-a1bd43b0545e
+
+	measure 'Defaulters Caught LR' = LOOKUPVALUE ( cap_curve_lr[caught], cap_curve_lr[Capacity], 'Capacity'[Capacity Value] )
+		formatString: #,##0
+		displayFolder: 07 Champion (logistic)
+		lineageTag: b62fd2c0-400a-4d42-a98e-472710afeda3
+
+	measure 'Recall at Capacity LR' = DIVIDE ( [Defaulters Caught LR], [Oct Defaulters] )
+		formatString: 0.00%
+		displayFolder: 07 Champion (logistic)
+		lineageTag: 14e192c0-2726-44a8-b510-8f149843182e
+
+	measure 'Recall Lift LR' = DIVIDE ( [Recall at Capacity LR], 'Capacity'[Capacity Value] / 100 )
+		formatString: 0.00"×"
+		displayFolder: 07 Champion (logistic)
+		lineageTag: 64b37394-5944-45d7-a599-cf77d5bc2ae8
+
+	measure 'Loss Avoided LR (₹ cr)' = DIVIDE ( LOOKUPVALUE ( cap_curve_lr[def_amt], cap_curve_lr[Capacity], 'Capacity'[Capacity Value] ) * 'LGD'[LGD Value] / 100 * 'Prevent'[Prevent Value] / 100, 1e7 )
+		formatString: 0.00
+		displayFolder: 07 Champion (logistic)
+		lineageTag: 16289afb-e862-4ee0-8c8d-1f8c6cf99ff8
+
+	measure 'Good Margin Lost LR (₹ cr)' = DIVIDE ( LOOKUPVALUE ( cap_curve_lr[good_amt], cap_curve_lr[Capacity], 'Capacity'[Capacity Value] ) * 'Margin'[Margin Value] / 100 * 'LostGood'[LostGood Value] / 100, 1e7 )
+		formatString: 0.00
+		displayFolder: 07 Champion (logistic)
+		lineageTag: eddf4240-1458-439f-83ac-9b862c430ef3
+
+	measure 'Review Cost LR (₹ cr)' = DIVIDE ( [Flagged Loans LR] * 'ReviewCost'[ReviewCost Value], 1e7 )
+		formatString: 0.00
+		displayFolder: 07 Champion (logistic)
+		lineageTag: e2c0f90f-5444-4efb-b6c1-1b4540ce2f8c
+
+	measure 'Net Value LR (₹ cr)' = [Loss Avoided LR (₹ cr)] - [Good Margin Lost LR (₹ cr)] - [Review Cost LR (₹ cr)]
+		formatString: """₹""0.00"" cr"";""−₹""0.00"" cr"""
+		displayFolder: 07 Champion (logistic)
+		lineageTag: 58e4ed95-fdf5-4b03-8e8a-1d7fcdaa32b5
+
+	measure 'Model Value over Random LR (₹ cr)' = [Net Value LR (₹ cr)] - [Net Value Random (₹ cr)]
+		formatString: """+₹""0.00"" cr"";""−₹""0.00"" cr"""
+		displayFolder: 07 Champion (logistic)
+		lineageTag: 4a2df017-d6c8-4351-8ca5-b095e73164c5
+
+	measure 'Net Value LR Red 5% (₹ cr)' = CALCULATE ( [Net Value LR (₹ cr)], 'Capacity'[Capacity] = 5 )
+		formatString: """₹""0.00"" cr"";""−₹""0.00"" cr"""
+		displayFolder: 07 Champion (logistic)
+		lineageTag: cd6f82c3-e02c-4787-9e9d-83a970befcf1
+
+	measure 'Net Value LR Pilot 20% (₹ cr)' = CALCULATE ( [Net Value LR (₹ cr)], 'Capacity'[Capacity] = 20 )
+		formatString: """₹""0.00"" cr"";""−₹""0.00"" cr"""
+		displayFolder: 07 Champion (logistic)
+		lineageTag: 6d284256-56a4-4c0d-ad55-b2496d64b506
+
+	measure 'Break-even Prevent % LR' =
+			VAR defAmt = LOOKUPVALUE ( cap_curve_lr[def_amt], cap_curve_lr[Capacity], 'Capacity'[Capacity Value] )
+			RETURN DIVIDE ( ( [Good Margin Lost LR (₹ cr)] + [Review Cost LR (₹ cr)] ) * 1e7, defAmt * 'LGD'[LGD Value] / 100 )
+		formatString: 0.0%
+		displayFolder: 07 Champion (logistic)
+		lineageTag: 74f7a9d6-01dd-42fe-a4ea-e0d33970d278
+
+	measure 'WF Value LR (₹ cr)' =
+			SWITCH (
+			    SELECTEDVALUE ( WF_Step[Step] ),
+			    "Loss avoided", [Loss Avoided LR (₹ cr)],
+			    "Good margin lost", - [Good Margin Lost LR (₹ cr)],
+			    "Review cost", - [Review Cost LR (₹ cr)]
+			)
+		formatString: 0.00
+		displayFolder: 07 Champion (logistic)
+		lineageTag: ecf36429-5106-4db3-8049-cfbe13331d22
+
+	measure 'KPI Status Net5' =
+			VAR n = [Net Value LR Red 5% (₹ cr)]
+			RETURN IF ( n > 0.1, "good", IF ( n < -0.1, "bad", "watch" ) )
+		displayFolder: KPI Status
+		lineageTag: fa21d2bd-c106-4779-9045-3d3c97289233
+
+	measure 'KPI Color Net5' = SWITCH ( [KPI Status Net5], "good", "#00FBFB", "watch", "#FFB000", "bad", "#FF6B6B", "#C8CDD3" )
+		displayFolder: KPI Status
+		lineageTag: 399a4793-66a6-4347-8d72-7e0e971420f4
+
+	measure 'KPI Status Net20' =
+			VAR n = [Net Value LR Pilot 20% (₹ cr)]
+			RETURN IF ( n > 0.25, "good", IF ( n < -0.25, "bad", "watch" ) )
+		displayFolder: KPI Status
+		lineageTag: ff8e8190-4cca-4f91-ac1a-429550c1edd3
+
+	measure 'KPI Color Net20' = SWITCH ( [KPI Status Net20], "good", "#00FBFB", "watch", "#FFB000", "bad", "#FF6B6B", "#C8CDD3" )
+		displayFolder: KPI Status
+		lineageTag: d699d13d-154a-4d3c-880a-ccca9edd6c29
+
+	measure 'KPI Action Net5' =
+			"Month 1 · " & FORMAT ( CALCULATE ( [Flagged Loans LR], 'Capacity'[Capacity] = 5 ), "#,##0" ) & " loans · "
+			    & SWITCH ( [KPI Status Net5], "good", "▲ pays", "watch", "● near break-even", "▼ loses money" )
+		displayFolder: KPI Status
+		lineageTag: 3bde50e1-2735-4af6-9d9d-1e62634c9dbd
+
+	measure 'KPI Action Net20' =
+			"Month 2–3 · " & FORMAT ( CALCULATE ( [Flagged Loans LR], 'Capacity'[Capacity] = 20 ), "#,##0" ) & " loans · "
+			    & SWITCH ( [KPI Status Net20], "good", "▲ pays", "watch", "● near break-even", "▼ loses money" )
+		displayFolder: KPI Status
+		lineageTag: 1a16902d-7398-41fa-a995-d0d2ac667285
+
+	measure 'KPI Status OverLR' =
+			VAR n = [Model Value over Random LR (₹ cr)]
+			RETURN IF ( n > 0, "good", IF ( n < 0, "bad", "watch" ) )
+		displayFolder: KPI Status
+		lineageTag: 5e028453-4b5e-4e8c-a44c-8fe87f29e719
+
+	measure 'KPI Color OverLR' = SWITCH ( [KPI Status OverLR], "good", "#00FBFB", "watch", "#FFB000", "bad", "#FF6B6B", "#C8CDD3" )
+		displayFolder: KPI Status
+		lineageTag: f8373d80-b3e4-4f50-bfa8-6b283d67a654
+
+	measure 'KPI Action OverLR' = SWITCH ( [KPI Status OverLR], "good", "▲ Beats random review", "bad", "▼ Worse than random review", "● Same as random review" )
+		displayFolder: KPI Status
+		lineageTag: a59b1537-d930-4ab4-97cb-ef9aaef7f8c7
 
 	column Dummy
 		dataType: int64

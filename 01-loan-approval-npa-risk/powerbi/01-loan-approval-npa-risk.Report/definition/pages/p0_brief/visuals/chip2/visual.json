@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Recall Lift"
+                  "Property": "Recall Lift LR"
                 }
               },
-              "queryRef": "_Measures.Recall Lift",
-              "nativeQueryRef": "Recall Lift"
+              "queryRef": "_Measures.Recall Lift LR",
+              "nativeQueryRef": "Recall Lift LR"
             }
           ]
         }

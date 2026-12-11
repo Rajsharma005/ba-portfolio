@@ -92,7 +92,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Model vs random'"
+                  "Value": "'XGBoost vs random'"
                 }
               }
             }

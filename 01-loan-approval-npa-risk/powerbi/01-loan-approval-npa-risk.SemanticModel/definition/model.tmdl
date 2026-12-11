@@ -35,6 +35,7 @@ ref table dim_bureau_band
 ref table cap_curve
 ref table Scenario
 ref table WF_Step
+ref table cap_curve_lr
 
 ref cultureInfo en-IN
 

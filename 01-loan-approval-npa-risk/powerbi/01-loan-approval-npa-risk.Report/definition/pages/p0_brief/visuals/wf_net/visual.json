@@ -4,10 +4,10 @@
   "position": {
     "x": 1408,
     "y": 304,
-    "z": 10000,
+    "z": 11000,
     "width": 488,
     "height": 178,
-    "tabOrder": 10000
+    "tabOrder": 11000
   },
   "visual": {
     "visualType": "waterfallChart",
@@ -41,11 +41,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "WF Value (₹ cr)"
+                  "Property": "WF Value LR (₹ cr)"
                 }
               },
-              "queryRef": "_Measures.WF Value (₹ cr)",
-              "nativeQueryRef": "WF Value (₹ cr",
+              "queryRef": "_Measures.WF Value LR (₹ cr)",
+              "nativeQueryRef": "WF Value LR (₹ cr",
               "displayName": "₹ cr"
             }
           ]
@@ -174,7 +174,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'How the ₹ adds up'"
+                  "Value": "'How the full-pilot ₹ adds up (October test month)'"
                 }
               }
             }

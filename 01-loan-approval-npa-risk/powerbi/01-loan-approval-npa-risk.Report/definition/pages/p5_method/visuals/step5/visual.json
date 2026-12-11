@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "October backtest on actual outcomes; 5 labelled assumptions with low/base/high; break-even prevent 11.3%.",
+                    "value": "October backtest on actual outcomes; 5 labelled assumptions with low/base/high; break-even prevent 11.6% (logistic champion, top 20%).",
                     "textStyle": {
                       "fontSize": "13pt",
                       "color": "#F2F4F7"

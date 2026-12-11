@@ -2,7 +2,7 @@
 
 Writes to powerbi/data/:
   fact_loans.csv        all 2,33,154 loans (descriptive pages)            — not in git (size)
-  fact_oct_scores.csv   October loans with XGB score, integer risk_rank, band — not in git (size)
+  fact_oct_scores.csv   October loans with scores, risk_rank (XGB), band, risk_rank_lr (champion) — not in git (size)
   ref_*.csv             small reference tables from the results JSONs     — in git
   expected_values.json  numbers the dashboard MUST reproduce (DAX check)
 
@@ -37,8 +37,11 @@ order = np.argsort(-sc["score_xgb"].values, kind="stable")
 sc = sc.iloc[order].reset_index(drop=True)
 sc["risk_rank"] = np.arange(1, len(sc) + 1)                  # 1 = riskiest; integer → exact match with Python capacity cut
 n = len(sc)
+# Champion (logistic) rank: stable sort on score_lr over the XGB-ordered frame (ties keep the XGB order)
+sc["risk_rank_lr"] = 0
+sc.loc[np.argsort(-sc["score_lr"].values, kind="stable"), "risk_rank_lr"] = np.arange(1, n + 1)
 sc["band"] = np.select([sc["risk_rank"] <= round(n * 0.05), sc["risk_rank"] <= round(n * 0.20)], ["Red", "Amber"], "Green")
-sc[["uniqueid", "loan_default", "disbursed_amount", "score_xgb", "score_lr", "score_rule", "risk_rank", "band"]].to_csv(
+sc[["uniqueid", "loan_default", "disbursed_amount", "score_xgb", "score_lr", "score_rule", "risk_rank", "band", "risk_rank_lr"]].to_csv(
     OUT / "fact_oct_scores.csv", index=False)
 
 # --- reference tables ---------------------------------------------------------------

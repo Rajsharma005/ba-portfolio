@@ -4,10 +4,10 @@
   "position": {
     "x": 1408,
     "y": 490,
-    "z": 11000,
+    "z": 12000,
     "width": 488,
     "height": 120,
-    "tabOrder": 11000
+    "tabOrder": 12000
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Model Value over Random (₹ cr)"
+                  "Property": "Model Value over Random LR (₹ cr)"
                 }
               },
-              "queryRef": "_Measures.Model Value over Random (₹ cr)",
-              "nativeQueryRef": "Model Value over Random (₹ cr"
+              "queryRef": "_Measures.Model Value over Random LR (₹ cr)",
+              "nativeQueryRef": "Model Value over Random LR (₹ cr"
             }
           ]
         }
@@ -68,7 +68,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "KPI Color Over"
+                      "Property": "KPI Color OverLR"
                     }
                   }
                 }
@@ -124,7 +124,7 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "KPI Action Over"
+                  "Property": "KPI Action OverLR"
                 }
               }
             }

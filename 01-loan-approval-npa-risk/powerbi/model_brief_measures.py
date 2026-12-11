@@ -60,9 +60,9 @@ RETURN SWITCH ( [KPI Status Net],
     "▼ " & head & "Do: do not scale. Cut review cost, try Red only (top 5%) on What next, and measure the prevent rate in a pilot." )''',
     "KPI Status")
 add("Title Page3", '''
-"Reviewing the top " & FORMAT ( 'Capacity'[Capacity Value], "0" ) & "% catches " & FORMAT ( [Defaulters Caught], "#,##0" )
-    & " defaulters (" & FORMAT ( [Recall at Capacity], "0.0%" ) & "): net ₹" & FORMAT ( [Net Value (₹ cr)], "0.00" )
-    & " cr under the current assumptions"''', "05 Labels & Tooltips")
+"Top " & FORMAT ( 'Capacity'[Capacity Value], "0" ) & "% reviewed · logistic champion catches " & FORMAT ( [Defaulters Caught LR], "#,##0" )
+    & " (" & FORMAT ( [Recall at Capacity LR], "0.0%" ) & "), net ₹" & FORMAT ( [Net Value LR (₹ cr)], "0.00" )
+    & " cr · XGBoost challenger " & FORMAT ( [Defaulters Caught], "#,##0" ) & ", net ₹" & FORMAT ( [Net Value (₹ cr)], "0.00" ) & " cr"''', "05 Labels & Tooltips")
 
 # ---------- Brief numbers ----------
 add("Oct Default Rate", '''
@@ -90,7 +90,7 @@ add("Hero People SVG", f'''
 VAR R = 'Capacity'[Capacity Value]
 VAR rate = [Oct Default Rate]
 VAR D = ROUND ( rate * 100, 0 )
-VAR Cc = MIN ( ROUND ( DIVIDE ( [Defaulters Caught], [Oct Loans (all)] ) * 100, 0 ), MIN ( D, R ) )
+VAR Cc = MIN ( ROUND ( DIVIDE ( [Defaulters Caught LR], [Oct Loans (all)] ) * 100, 0 ), MIN ( D, R ) )
 VAR Rd = ROUND ( R * rate, 0 )
 VAR Ms = D - Cc
 VAR Rest = 100 - R
@@ -161,6 +161,49 @@ RETURN "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox=
     & "</g></svg>"''', "06 Brief", category="ImageUrl")
 
 
+# ---------- Champion (logistic) measures: Page 0 shows the model we ask to deploy ----------
+# cap_curve_lr = same cumulative sums as cap_curve, ranked by score_lr (risk_rank_lr from 07_export_powerbi.py)
+CH = "07 Champion (logistic)"
+LR = lambda col: f"LOOKUPVALUE ( cap_curve_lr[{col}], cap_curve_lr[Capacity], 'Capacity'[Capacity Value] )"
+add("Flagged Loans LR", LR("n_flagged"), CH, fmt="#,##0")
+add("Defaulters Caught LR", LR("caught"), CH, fmt="#,##0")
+add("Recall at Capacity LR", "DIVIDE ( [Defaulters Caught LR], [Oct Defaulters] )", CH, fmt="0.00%")
+add("Recall Lift LR", "DIVIDE ( [Recall at Capacity LR], 'Capacity'[Capacity Value] / 100 )", CH, fmt='0.00"×"')
+add("Loss Avoided LR (₹ cr)", f"DIVIDE ( {LR('def_amt')} * 'LGD'[LGD Value] / 100 * 'Prevent'[Prevent Value] / 100, 1e7 )", CH, fmt="0.00")
+add("Good Margin Lost LR (₹ cr)", f"DIVIDE ( {LR('good_amt')} * 'Margin'[Margin Value] / 100 * 'LostGood'[LostGood Value] / 100, 1e7 )", CH, fmt="0.00")
+add("Review Cost LR (₹ cr)", "DIVIDE ( [Flagged Loans LR] * 'ReviewCost'[ReviewCost Value], 1e7 )", CH, fmt="0.00")
+add("Net Value LR (₹ cr)", "[Loss Avoided LR (₹ cr)] - [Good Margin Lost LR (₹ cr)] - [Review Cost LR (₹ cr)]", CH,
+    fmt='"""₹""0.00"" cr"";""−₹""0.00"" cr"""')
+add("Model Value over Random LR (₹ cr)", "[Net Value LR (₹ cr)] - [Net Value Random (₹ cr)]", CH,
+    fmt='"""+₹""0.00"" cr"";""−₹""0.00"" cr"""')
+add("Net Value LR Red 5% (₹ cr)", "CALCULATE ( [Net Value LR (₹ cr)], 'Capacity'[Capacity] = 5 )", CH,
+    fmt='"""₹""0.00"" cr"";""−₹""0.00"" cr"""')
+add("Net Value LR Pilot 20% (₹ cr)", "CALCULATE ( [Net Value LR (₹ cr)], 'Capacity'[Capacity] = 20 )", CH,
+    fmt='"""₹""0.00"" cr"";""−₹""0.00"" cr"""')
+add("Break-even Prevent % LR", f"""
+VAR defAmt = {LR('def_amt')}
+RETURN DIVIDE ( ( [Good Margin Lost LR (₹ cr)] + [Review Cost LR (₹ cr)] ) * 1e7, defAmt * 'LGD'[LGD Value] / 100 )""", CH, fmt="0.0%")
+add("WF Value LR (₹ cr)", """
+SWITCH (
+    SELECTEDVALUE ( WF_Step[Step] ),
+    "Loss avoided", [Loss Avoided LR (₹ cr)],
+    "Good margin lost", - [Good Margin Lost LR (₹ cr)],
+    "Review cost", - [Review Cost LR (₹ cr)]
+)""", CH, fmt="0.00")
+for st, src, good in [("Net5", "Net Value LR Red 5% (₹ cr)", 0.1), ("Net20", "Net Value LR Pilot 20% (₹ cr)", 0.25)]:
+    add(f"KPI Status {st}", f'VAR n = [{src}]\nRETURN IF ( n > {good}, "good", IF ( n < -{good}, "bad", "watch" ) )', "KPI Status")
+    add(f"KPI Color {st}", f'SWITCH ( [KPI Status {st}], "good", "#00FBFB", "watch", "#FFB000", "bad", "#FF6B6B", "#C8CDD3" )', "KPI Status")
+add("KPI Action Net5", f"""
+"Month 1 · " & FORMAT ( CALCULATE ( [Flagged Loans LR], 'Capacity'[Capacity] = 5 ), "#,##0" ) & " loans · "
+    & SWITCH ( [KPI Status Net5], "good", "▲ pays", "watch", "● near break-even", "▼ loses money" )""", "KPI Status")
+add("KPI Action Net20", f"""
+"Month 2–3 · " & FORMAT ( CALCULATE ( [Flagged Loans LR], 'Capacity'[Capacity] = 20 ), "#,##0" ) & " loans · "
+    & SWITCH ( [KPI Status Net20], "good", "▲ pays", "watch", "● near break-even", "▼ loses money" )""", "KPI Status")
+add("KPI Status OverLR", 'VAR n = [Model Value over Random LR (₹ cr)]\nRETURN IF ( n > 0, "good", IF ( n < 0, "bad", "watch" ) )', "KPI Status")
+add("KPI Color OverLR", 'SWITCH ( [KPI Status OverLR], "good", "#00FBFB", "watch", "#FFB000", "bad", "#FF6B6B", "#C8CDD3" )', "KPI Status")
+add("KPI Action OverLR", 'SWITCH ( [KPI Status OverLR], "good", "▲ Beats random review", "bad", "▼ Worse than random review", "● Same as random review" )', "KPI Status")
+
+
 def block(name, expr, folder, fmt, category):
     lines = [f"\tmeasure '{name}' ="]
     lines += ["\t\t\t" + ln for ln in expr.split("\n") if ln.strip()]
@@ -192,7 +235,38 @@ def upsert(text):
     return "\r\n".join(lines)
 
 
+DEF = TMDL.parent
+
+
+def ensure_tables():
+    """Add risk_rank_lr to fact_oct_scores and the cap_curve_lr calculated table (idempotent)."""
+    f = DEF / "fact_oct_scores.tmdl"
+    t = f.read_text(encoding="utf-8").replace("\r\n", "\n")
+    if "column risk_rank_lr" not in t:
+        col = ("\tcolumn risk_rank_lr\n\t\tdataType: int64\n\t\tformatString: 0\n\t\tsummarizeBy: none\n"
+               "\t\tsourceColumn: risk_rank_lr\n\n\t\tannotation SummarizationSetBy = Automatic\n\n")
+        t = t.replace("\tpartition fact_oct_scores = m", col + "\tpartition fact_oct_scores = m", 1)
+        t = t.replace("Columns=8,", "Columns=9,").replace('{"band", type text}}', '{"band", type text}, {"risk_rank_lr", Int64.Type}}')
+        assert "Columns=9," in t and '"risk_rank_lr", Int64.Type' in t
+        f.write_bytes(t.replace("\n", "\r\n").encode("utf-8"))
+    src = (DEF / "cap_curve.tmdl").read_text(encoding="utf-8").replace("\r\n", "\n")
+    lr = "\n".join(ln for ln in src.split("\n") if "lineageTag:" not in ln)
+    lr = lr.replace("table cap_curve", "table cap_curve_lr").replace("partition cap_curve =", "partition cap_curve_lr =")
+    lr = lr.replace("fact_oct_scores[risk_rank] <= k", "fact_oct_scores[risk_rank_lr] <= k")
+    lr = lr.replace("/// Pre-computed", "/// Champion (logistic) version of cap_curve. Pre-computed", 1)
+    assert lr.count("risk_rank_lr") == 4
+    (DEF / "cap_curve_lr.tmdl").write_bytes(lr.replace("\n", "\r\n").encode("utf-8"))
+    m = DEF.parent / "model.tmdl"
+    mt = m.read_bytes().decode("utf-8")
+    if "ref table cap_curve_lr" not in mt:
+        mt = mt.replace("ref table cap_curve\r\n", "ref table cap_curve\r\nref table cap_curve_lr\r\n", 1) \
+            if "ref table cap_curve\r\n" in mt else mt.replace("ref table cap_curve\n", "ref table cap_curve\nref table cap_curve_lr\n", 1)
+        assert "ref table cap_curve_lr" in mt
+        m.write_bytes(mt.encode("utf-8"))
+
+
 if __name__ == "__main__":
+    ensure_tables()
     src = TMDL.read_text(encoding="utf-8")
     TMDL.write_bytes(upsert(src).encode("utf-8"))  # bytes: avoid Windows \r\r\n
     print(f"upserted {len(MEASURES)} measures into {TMDL.name}")

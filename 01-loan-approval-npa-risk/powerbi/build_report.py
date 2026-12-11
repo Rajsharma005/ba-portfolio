@@ -178,7 +178,9 @@ def chart(vtype, roles, objects=None, container=None, sort=None):
 # KPI status (benchmark-based): value colour + action subtitle come from DAX measures
 # good = cyan ▲, watch = amber ●, bad = coral ▼, neutral = light grey (no benchmark / = benchmark)
 KPI_STATUS = {"Default Rate": "Default", "Recall at Capacity": "Recall",
-              "Net Value (₹ cr)": "Net", "Model Value over Random (₹ cr)": "Over"}
+              "Net Value (₹ cr)": "Net", "Model Value over Random (₹ cr)": "Over",
+              "Net Value LR Red 5% (₹ cr)": "Net5", "Net Value LR Pilot 20% (₹ cr)": "Net20",
+              "Model Value over Random LR (₹ cr)": "OverLR"}
 
 
 def card(measure, ttl, subtitle=None, font=None, wrap=False, status=True, label_color=None):
@@ -371,16 +373,17 @@ def build_pages():
          "first-EMI defaults than unreviewed loans", 10, MUTED, False)]))
     for i, (m, t, sub) in enumerate([
         ("Default Rate", "Missed first EMI", "Aug–Oct average"),
-        ("Recall Lift", "Lift vs random", "top 20% reviewed"),
+        ("Recall Lift LR", "Lift vs random", "top 20% reviewed"),
         ("Exposure to Defaulters (₹ cr)", "Lent to defaulters", "exposure, not loss"),
     ]):
         p0.add(f"chip{i+1}", 24 + i * 184, 606, 172, 134, card(m, t, sub, font=20, status=False))
     p0.add("hero", 588, 104, 796, 636, svg_image("Hero People SVG"))
     p0.add("scenario", 1408, 104, 488, 70, scenario_slicer())
-    p0.add("kpi_net", 1408, 182, 488, 114, card("Net Value (₹ cr)", "What it is worth (₹ cr, October test month)",
-                                                 font=24))
+    # value of The Ask, champion score: Month 1 = Red 5%, full pilot = Red + Amber 20% (October test month)
+    p0.add("kpi_net5", 1408, 182, 240, 114, card("Net Value LR Red 5% (₹ cr)", "Month 1 · Red 5%", font=22))
+    p0.add("kpi_net20", 1656, 182, 240, 114, card("Net Value LR Pilot 20% (₹ cr)", "Full pilot · top 20%", font=22))
     p0.add("wf_net", 1408, 304, 488, 178, chart(
-        "waterfallChart", {"Category": [proj(C("WF_Step", "Step"))], "Y": [proj(M("WF Value (₹ cr)"), "₹ cr")]},
+        "waterfallChart", {"Category": [proj(C("WF_Step", "Step"))], "Y": [proj(M("WF Value LR (₹ cr)"), "₹ cr")]},
         objects={"sentimentColors": [{"properties": {"increaseFill": color(CYAN), "decreaseFill": color("#FF6B6B"),
                                                      "totalFill": color("#0E8C8C")}}],
                  "labels": [{"properties": {"show": lit(True)}}],
@@ -388,11 +391,11 @@ def build_pages():
                  "valueAxis": [{"properties": {"show": lit(False)}}],
                  "categoryAxis": [{"properties": {"show": lit(True), "showAxisTitle": lit(False),
                                                   "fontSize": {"expr": {"Literal": {"Value": "9D"}}}}}]},
-        container=title("How the ₹ adds up",
+        container=title("How the full-pilot ₹ adds up (October test month)",
                         subtitle="Left to right: loss avoided · good margin lost · review cost · net")))
-    p0.add("vs_random", 1408, 490, 488, 120, card("Model Value over Random (₹ cr)",
+    p0.add("vs_random", 1408, 490, 488, 120, card("Model Value over Random LR (₹ cr)",
                                                     "Extra vs random checks of the same loans (₹ cr)", font=22))
-    p0.add("breakeven", 1408, 622, 488, 118, card("Break-even Prevent %", "Break-even: a review must prevent at least",
+    p0.add("breakeven", 1408, 622, 488, 118, card("Break-even Prevent % LR", "Break-even: a review must prevent at least",
                                                    "of the loss on a defaulted loan · the pilot measures this",
                                                    font=22, status=False, label_color="#FFB000"))
     p0.add("who", 24, 754, 1872, 44, textbox([
@@ -402,8 +405,8 @@ def build_pages():
     for i in range(4):
         p0.add(f"profile{i+1}", 24 + i * 472, 806, 456, 160, svg_image(f"Profile {i+1} SVG"))
     p0.add("footnote", 24, 980, 1236, 80, textbox([
-        ("First-EMI default, not NPA (90+ DPD). Exposure ≠ loss ≠ NPA. Risk score: XGBoost challenger, tested "
-         "out-of-time on October 2018 (98,364 loans); the logistic champion is within 2.5% on net value (see Model). "
+        ("First-EMI default, not NPA (90+ DPD). Exposure ≠ loss ≠ NPA. Score: logistic champion, tested out-of-time "
+         "on October 2018 (98,364 loans). XGBoost challenger adds ₹0.05 cr at 20% — below the 10% swap rule (see Model). "
          "Every number is computed from the data; levers are assumptions.", 10, MUTED, False)]))
     p0.add("assumptions", 1278, 980, 618, 80, card("Active Assumptions", "Levers in use", font=9, wrap=True, label_color=MUTED))
     pages.append(p0)
@@ -500,8 +503,8 @@ def build_pages():
 
     # Page 3 — WHAT NEXT
     p3 = Page("p3_whatnext", "3 What next")
-    header(p3, "Reviewing the top 20% beats random checks by ₹1.24 cr in the October test month",
-           "Base levers, ₹ assumed · pays only if a review prevents ≥ 11.3% of the loss · backtest on actual October outcomes")
+    header(p3, "Top 20% review beats random checks by ₹1.19 cr (logistic) to ₹1.24 cr (XGBoost)",
+           "Base levers, ₹ assumed · pays only if a review prevents ≥ 11.6% (logistic) / 11.3% (XGBoost) of the loss · backtest on actual October outcomes")
     nav(p3)
     p3.add("scenario", 342, 100, 1554, 76, scenario_slicer())
     levers = [("Capacity", "Review capacity (% of loans)", 20), ("LGD", "LGD % — ASSUMPTION (Custom)", 25),
@@ -512,16 +515,18 @@ def build_pages():
     for i, (t, label, base) in enumerate(levers):
         p3.add(f"wi_{t.lower()}", 24, 100 + i * 158, 300, 146, slicer(C(t, t), label, mode="Single", default=base))
     for i, (m, t) in enumerate([("Flagged Loans", "Loans reviewed"), ("Defaulters Caught", "Defaulters caught"),
-                                ("Recall at Capacity", "Recall"), ("Net Value (₹ cr)", "Net value (₹ assumed)"),
-                                ("Model Value over Random (₹ cr)", "Model vs random")]):
+                                ("Recall at Capacity", "Recall"), ("Net Value (₹ cr)", "Net value · XGBoost (₹ assumed)"),
+                                ("Model Value over Random (₹ cr)", "XGBoost vs random")]):
         sub = "vs expected-value random" if m.startswith("Model Value") else None
         p3.add(f"kpi{i+1}", 342 + i * 313, 192, 299, 120, card(m, t, subtitle=sub))
     p3.add("line_net", 342, 328, 1554, 350, chart(
         "lineChart", {"Category": [proj(C("Capacity", "Capacity"), "Review capacity %")],
-                      "Y": [proj(M("Net Value (₹ cr)"), "Model (XGBoost)"),
+                      "Y": [proj(M("Net Value LR (₹ cr)"), "Champion (logistic)"),
+                            proj(M("Net Value (₹ cr)"), "Challenger (XGBoost)"),
                             proj(M("Net Value Random (₹ cr)"), "Random review")]},
         objects={"dataPoint": [
-            {"properties": {"fill": color(CYAN)}, "selector": {"metadata": f"{M_TBL}.Net Value (₹ cr)"}},
+            {"properties": {"fill": color(CYAN)}, "selector": {"metadata": f"{M_TBL}.Net Value LR (₹ cr)"}},
+            {"properties": {"fill": color("#FFB000")}, "selector": {"metadata": f"{M_TBL}.Net Value (₹ cr)"}},
             {"properties": {"fill": color(GREY)}, "selector": {"metadata": f"{M_TBL}.Net Value Random (₹ cr)"}}],
             "lineStyles": [{"properties": {"lineChartType": lit("linear")}},
                            {"properties": {"lineStyle": lit("dashed")},
@@ -609,7 +614,7 @@ def build_pages():
         ("2 Data", "2,33,154 loans, Aug–Oct 2018. Bureau score 0 → 'No history' segment (50.16%). DOB 2-digit year fixed (19,866 rows; age 18.0–69.1)."),
         ("3 EDA", "Signals ranked by effect size with n ≥ 1,000 (p ≈ 0 at this size). Age, pincode, employee ID not used as drivers."),
         ("4 Model", "Train Aug–Sep, test October only (out-of-time). Random → rule → logistic → XGBoost; bootstrap CIs."),
-        ("5 ₹ translation", "October backtest on actual outcomes; 5 labelled assumptions with low/base/high; break-even prevent 11.3%."),
+        ("5 ₹ translation", "October backtest on actual outcomes; 5 labelled assumptions with low/base/high; break-even prevent 11.6% (logistic champion, top 20%)."),
         ("6 Dashboard", "Brief → What → Why → What next; scenario buttons; every value checked against expected_values.json."),
         ("7 Publish", "Case study, PDF, website page, reel — headline +₹1.24 cr vs random in the October test month, never the optimistic case."),
     ]

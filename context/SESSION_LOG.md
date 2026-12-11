@@ -135,3 +135,10 @@ Append-only. One entry per session: date | project/day | done | decisions + reas
 - **Verified numbers (DAX in Desktop):** net ₹2.00 cr · +₹1.24 cr vs random · break-even 11.3% · recall lift 1.51× · Oct default 23.51% · Aug–Oct 21.71% · profiles 29.6% / 27.1% / 23.1% / 15.8%.
 - **Open:** mobile layout for Page 0; waterfall step labels; .pbix not committed (Kaggle licence) → add `*.pbix` to .gitignore? (ask Raj). Push only after repo-private check.
 - **Next:** Day 7 → Excel workbook, pilot power calc (impact.md), INTERVIEW_PREP, PDF, case study README, trackers.
+
+## 11 Dec 2026 (late evening) | Project 01 · Day 6 | Page 0 shows the champion (CHAT_HANDOFF 16:40, tasks 1–6)
+- **Done:** (1) `*.pbix` in .gitignore, committed + pushed (repo PRIVATE, checked with `gh repo view`). (2) `risk_rank_lr` added in 07_export_powerbi.py (stable sort on score_lr), `cap_curve_lr` calc table + 13 champion measures (folder "07 Champion (logistic)"); Page 0 cards, waterfall, lift, vs-random, break-even and the 100-people picture now use the logistic champion. (3) "What it is worth" = two cards: Month 1 · Red 5% ₹0.65 cr | Full pilot · top 20% ₹1.95 cr. (4) Footnote: logistic champion; XGBoost adds ₹0.05 cr at 20%, below the 10% swap rule. (5) Lift 1.47×. Page 3 curve now shows champion + challenger + random; Page 4 unchanged (both models). (6) Screenshots p0–p5 refreshed.
+- **Verified (Python on fact_oct_scores.csv = DAX in Desktop):** LR 5%: 4,918 flagged, 2,011 caught, recall 8.69%, net ₹0.65 cr · LR 20%: 19,673, 6,818, 29.48%, net ₹1.95 cr, vs random +₹1.19 cr, lift 1.474×, break-even prevent 11.6%, per-100 caught 6.93 → "7" · XGB 20%: 6,981, net ₹2.00 cr (+₹0.05 cr = 2.6% over LR). expected_values.json unchanged after re-export.
+- **Decision:** ties in score_lr (1,120 duplicate scores) broken by XGB order — deterministic, matches chat Claude's table exactly.
+- **Open:** Page 3 Red/Amber band table is still ranked by XGBoost; the ask's Red 5% is by logistic → switch bands to the champion? (small change, numbers shift). Waterfall step labels still hidden at this height.
+- **Next:** Day 7 → Excel workbook (live formulas).

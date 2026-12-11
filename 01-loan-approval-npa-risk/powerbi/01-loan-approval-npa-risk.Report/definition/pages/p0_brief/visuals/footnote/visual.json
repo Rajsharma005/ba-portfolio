@@ -4,10 +4,10 @@
   "position": {
     "x": 24,
     "y": 980,
-    "z": 18000,
+    "z": 19000,
     "width": 1236,
     "height": 80,
-    "tabOrder": 18000
+    "tabOrder": 19000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "First-EMI default, not NPA (90+ DPD). Exposure ≠ loss ≠ NPA. Risk score: XGBoost challenger, tested out-of-time on October 2018 (98,364 loans); the logistic champion is within 2.5% on net value (see Model). Every number is computed from the data; levers are assumptions.",
+                    "value": "First-EMI default, not NPA (90+ DPD). Exposure ≠ loss ≠ NPA. Score: logistic champion, tested out-of-time on October 2018 (98,364 loans). XGBoost challenger adds ₹0.05 cr at 20% — below the 10% swap rule (see Model). Every number is computed from the data; levers are assumptions.",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#8A94A6"

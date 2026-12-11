@@ -4,10 +4,10 @@
   "position": {
     "x": 1408,
     "y": 622,
-    "z": 12000,
+    "z": 13000,
     "width": 488,
     "height": 118,
-    "tabOrder": 12000
+    "tabOrder": 13000
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Break-even Prevent %"
+                  "Property": "Break-even Prevent % LR"
                 }
               },
-              "queryRef": "_Measures.Break-even Prevent %",
-              "nativeQueryRef": "Break-even Prevent %"
+              "queryRef": "_Measures.Break-even Prevent % LR",
+              "nativeQueryRef": "Break-even Prevent % LR"
             }
           ]
         }
