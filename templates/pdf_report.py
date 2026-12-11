@@ -1,6 +1,8 @@
 """Reusable brand kit for the 5–6 page project PDF reports (datatrenddynamics.com).
 
-Brand: background #0A0A0A, accent electric cyan #00FBFB, IBM Plex Sans (text) + JetBrains Mono (labels/code).
+Style: light, data-first BI theme (CLAUDE.md, 11 Dec 2026) — same colours as the Power BI dashboards, NOT the dark website.
+Colour carries meaning: good vs benchmark = green, bad = red, watch = amber, neutral = grey, one highlight = dark blue.
+Always pair colour with ▲▼● + words. Fonts: IBM Plex Sans (text) + JetBrains Mono (labels/code).
 Fonts live in templates/fonts (SIL OFL 1.1, licence files alongside).
 
 Usage (from a project build script):
@@ -24,9 +26,16 @@ from reportlab.platypus import (BaseDocTemplate, Frame, Image, KeepTogether, Pag
                                 Spacer, Table, TableStyle)
 
 FONTS = Path(__file__).resolve().parent / "fonts"
-BG, PANEL, LINE = "#0A0A0A", "#15181D", "#2A2F36"
-ACCENT, AMBER, RED, GREEN = "#00FBFB", "#FFB000", "#FF5C5C", "#3DDC97"
-TEXT, MUTED, GREY = "#E8EAED", "#9AA0A6", "#5F6368"
+BG, PANEL, LINE = "#FFFFFF", "#F3F4F6", "#D1D5DB"
+HL, GOOD, BAD, WATCH = "#1F4E79", "#1B7F3B", "#C62828", "#B26A00"
+TEXT, MUTED, GREY, CONTEXT, GRID = "#1F2937", "#4B5563", "#6B7280", "#B8BEC6", "#E5E7EB"
+ACCENT, AMBER, RED, GREEN = HL, WATCH, BAD, GOOD   # old names kept so older build scripts still run
+
+
+def status_color(value, benchmark, band=2.0, higher_is_bad=True):
+    """Benchmark colouring used by the dashboards: within ±band = amber (watch); worse = red; better = green."""
+    d = value - benchmark if higher_is_bad else benchmark - value
+    return WATCH if abs(d) <= band else (BAD if d > 0 else GOOD)
 
 for name, file in [("Plex", "IBMPlexSans-Regular"), ("Plex-Bold", "IBMPlexSans-Bold"), ("Plex-Semi", "IBMPlexSans-SemiBold"),
                    ("Plex-Italic", "IBMPlexSans-Italic"), ("Mono", "JetBrainsMono-Regular"), ("Mono-Bold", "JetBrainsMono-Bold")]:
@@ -139,7 +148,8 @@ class Doc:
     def _page(self, c, d):
         c.saveState()
         c.setFillColor(colors.HexColor(BG)); c.rect(0, 0, W, H, stroke=0, fill=1)
-        c.setFillColor(colors.HexColor(ACCENT)); c.rect(0, H - 3, W, 3, stroke=0, fill=1)
+        c.setFillColor(colors.HexColor(HL)); c.rect(0, H - 3, W, 3, stroke=0, fill=1)
+        c.setStrokeColor(colors.HexColor(LINE)); c.setLineWidth(0.5); c.line(MARGIN, 13 * mm, W - MARGIN, 13 * mm)
         c.setFont("Mono", 7); c.setFillColor(colors.HexColor(MUTED))
         c.drawString(MARGIN, 9 * mm, self.footer)
         c.drawRightString(W - MARGIN, 9 * mm, f"{d.page}")
@@ -166,7 +176,7 @@ def mpl_style():
         "font.family": "IBM Plex Sans", "font.size": 9, "axes.facecolor": BG, "figure.facecolor": BG,
         "savefig.facecolor": BG, "axes.edgecolor": LINE, "axes.labelcolor": MUTED, "xtick.color": MUTED,
         "ytick.color": MUTED, "text.color": TEXT, "axes.spines.top": False, "axes.spines.right": False,
-        "axes.grid": True, "grid.color": "#1E2228", "grid.linewidth": 0.6, "axes.titleweight": "bold",
+        "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.6, "axes.titleweight": "bold",
         "axes.titlesize": 10.5, "axes.titlecolor": TEXT, "axes.titlelocation": "left", "legend.frameon": False,
         "legend.fontsize": 8, "axes.axisbelow": True})
 
@@ -180,5 +190,6 @@ def save_fig(fig_obj, path, dpi=220):
 
 
 __all__ = ["Doc", "PageBreak", "KeepTogether", "Spacer", "kicker", "h1", "h2", "p", "small", "gap", "bullets", "kpis",
-           "table", "callout", "fig", "side_by_side", "mpl_style", "save_fig", "ACCENT", "AMBER", "RED", "GREEN",
+           "table", "callout", "fig", "side_by_side", "mpl_style", "save_fig", "status_color", "HL", "GOOD", "BAD",
+           "WATCH", "CONTEXT", "ACCENT", "AMBER", "RED", "GREEN",
            "GREY", "MUTED", "TEXT", "LINE", "PANEL", "CONTENT_W", "mm"]

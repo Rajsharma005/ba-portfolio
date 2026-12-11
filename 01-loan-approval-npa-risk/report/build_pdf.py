@@ -107,14 +107,14 @@ R.mpl_style()
 order = ["Very Low", "Low", "Medium", "High", "Very High", "Not scored", "No history"]
 fig, ax = plt.subplots(figsize=(4.6, 2.9))
 vals = [bb[k]["default_pct"] for k in order]
-cols = [R.ACCENT if k == "No history" else R.GREY for k in order]
+cols = [R.status_color(v, rate_all) for v in vals]   # red = 2+ pp above average, amber = within 2 pp, green = below
 ax.barh(order[::-1], vals[::-1], color=cols[::-1], height=0.62)
 for i, (k, v) in enumerate(zip(order[::-1], vals[::-1])):
-    ax.text(v + 0.4, i, f"{v:.2f}%  (n={inr(bb[k]['n'])})", va="center", fontsize=7.2,
-            color=R.ACCENT if k == "No history" else R.MUTED)
-ax.axvline(rate_all, color=R.AMBER, lw=0.9, ls=":")
-ax.text(rate_all + 0.4, -0.9, f"all borrowers {rate_all:.2f}%", color=R.AMBER, fontsize=6.8)
-ax.set_ylim(-1.3, 6.5); ax.set_xlim(0, 44); ax.set_xlabel("First-EMI default rate (%)"); ax.grid(axis="y", visible=False)
+    ax.text(v + 0.4, i, f"{v:.2f}%  (n={inr(bb[k]['n'])})", va="center", fontsize=7.2, color=R.TEXT)
+ax.axvline(rate_all, color=R.GREY, lw=0.9, ls=":")
+ax.text(rate_all + 0.4, -0.9, f"average {rate_all:.2f}%", color=R.MUTED, fontsize=7)
+ax.set_ylim(-1.3, 6.5); ax.set_xlim(0, 44); ax.set_xlabel("First-EMI default rate (%)\nred = 2+ pp above average · amber = within 2 pp · green = below", fontsize=7.5)
+ax.grid(axis="y", visible=False)
 ax.set_title(f"No bureau history ({nohist_pct:.0f}% of applicants) defaults above\naverage: a score of 0 is not a low score")
 c1 = R.save_fig(fig, FIG / "pdf_c1_bureau.png")
 
@@ -132,9 +132,10 @@ c2 = R.save_fig(fig, FIG / "pdf_c2_ltv.png")
 # C5 enquiries
 eo = ["0", "1", "2", "3", "4+"]
 fig, ax = plt.subplots(figsize=(4.6, 2.5))
-ax.bar(eo, [enq[k]["default_pct"] for k in eo], color=[R.ACCENT if k == "4+" else R.GREY for k in eo], width=0.6)
+ax.bar(eo, [enq[k]["default_pct"] for k in eo], color=[R.status_color(enq[k]["default_pct"], rate_all) for k in eo], width=0.6)
 for i, k in enumerate(eo):
-    ax.text(i, enq[k]["default_pct"] + 0.8, f"{enq[k]['default_pct']:.1f}%\nn={inr(enq[k]['n'])}", ha="center", fontsize=6.6, color=R.MUTED)
+    ax.text(i, enq[k]["default_pct"] + 1.6, f"{enq[k]['default_pct']:.1f}%\nn={inr(enq[k]['n'])}", ha="center", fontsize=6.8, color=R.TEXT)
+ax.axhline(rate_all, color=R.GREY, lw=0.9, ls=":")
 ax.set_ylim(0, 45); ax.set_xlabel("Credit enquiries in recent months"); ax.set_ylabel("Default rate (%)"); ax.grid(axis="x", visible=False)
 ax.set_title(f"More recent enquiries, more default: {enq['0']['default_pct']:.1f}% → {enq['4+']['default_pct']:.1f}%")
 c5 = R.save_fig(fig, FIG / "pdf_c5_enquiries.png")
@@ -143,7 +144,8 @@ c5 = R.save_fig(fig, FIG / "pdf_c5_enquiries.png")
 sr = sorted(eda["signal_ranking"], key=lambda r: r["gap_pp"])[-9:]
 fig, ax = plt.subplots(figsize=(4.6, 2.5))
 lab = [r["signal"].rstrip("*†") + (" (monitor only)" if r["signal"].endswith(("*", "†")) else "") for r in sr]
-ax.barh(lab, [r["gap_pp"] for r in sr], color=[R.GREY if r["signal"].endswith(("*", "†")) else R.ACCENT for r in sr], height=0.6)
+ax.barh(lab, [r["gap_pp"] for r in sr], height=0.6,
+        color=[R.CONTEXT if r["signal"].endswith(("*", "†")) else (R.HL if r is sr[-1] else R.GREY) for r in sr])
 for i, r in enumerate(sr):
     ax.text(r["gap_pp"] + 0.2, i, f"{r['gap_pp']:.1f}", va="center", fontsize=6.6, color=R.MUTED)
 ax.set_xlabel("Default-rate gap, highest vs lowest level (pp, levels n ≥ 1,000)"); ax.grid(axis="y", visible=False)
@@ -153,8 +155,8 @@ c6 = R.save_fig(fig, FIG / "pdf_c6_signals.png")
 
 # C3 net by capacity
 fig, ax = plt.subplots(figsize=(7.4, 2.9))
-ax.plot(caps, net_rand, color=R.GREY, lw=1.6, ls="--", label="Random review (expected value)")
-ax.plot(caps, net_xgb, color=R.AMBER, lw=1.4, label="Challenger: XGBoost")
+ax.plot(caps, net_rand, color=R.CONTEXT, lw=1.8, ls="--", label="Random review (expected value)")
+ax.plot(caps, net_xgb, color=R.GREY, lw=1.6, label="Challenger: XGBoost")
 ax.plot(caps, net_lr, color=R.ACCENT, lw=2.4, label="Champion: logistic")
 for c, v in [(5, net_lr[5]), (20, net_lr[20])]:
     ax.scatter([c], [v], color=R.ACCENT, s=22, zorder=5)
@@ -173,7 +175,7 @@ for i, k in enumerate(lev):
     lo, hi = sens[k]
     ax.barh(i, max(lo, hi) - min(lo, hi), left=min(lo, hi), color=R.ACCENT if k in ("lgd", "prevent") else R.GREY, height=0.55)
     ax.text(max(lo, hi) + 0.08, i, f"{min(lo, hi):.2f} – {max(lo, hi):.2f}", va="center", fontsize=7, color=R.MUTED)
-ax.axvline(sens["base"], color=R.AMBER, lw=0.9, ls=":")
+ax.axvline(sens["base"], color=R.GREY, lw=0.9, ls=":")
 ax.set_yticks(range(len(lev)), [names[k] for k in lev]); ax.set_xlim(-0.2, 5.4)
 ax.set_xlabel("Net ₹ cr at top 20% (low ↔ high lever)"); ax.grid(axis="y", visible=False)
 ax.set_title("LGD and prevent decide the answer")

@@ -184,3 +184,8 @@ Append-only. One entry per session: date | project/day | done | decisions + reas
 - **Caught:** "19.673" on cards looked like a locale bug; real cause = added subtitle pushed the value down and clipped the comma's tail. Removed the subtitle, no extra measures.
 - **Open:** 1366×768 laptop scale (template canvas 1280×720 for Project 2+); PDF still dark + embeds the old dashboard screenshots.
 - **Next:** PDF → light theme (re-embed new figures) → README case study → trackers.
+
+## 2026-12-11 ~22:45 | Project 01 · PDF → light BI theme
+- **Done:** templates/pdf_report.py now uses the dashboard palette (white page, dark text, blue #1F4E79 highlight, green/amber/red by benchmark, grey context); added `status_color()` (±2 pp = amber). Old colour names kept as aliases. build_pdf.py: bureau and enquiries charts coloured vs the 21.71% average with the key written in words; signals grey + one blue; XGBoost = grey, random = light grey dashed. Page 6 now embeds the new light dashboard screenshot.
+- **Verified:** rebuild prints the same numbers (net 20% 1.9522, Red 5% 0.6475, over random 1.1888, recall 29.48%). Plex has no ▲●▼ glyphs in matplotlib, so the charts use words.
+- **Next:** README case study → trackers. Pushes pending Raj's OK (1b119a7 + this commit).
