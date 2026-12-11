@@ -36,7 +36,7 @@
 | Left rail | 6 what-if slicers | Capacity, LGD, Prevent, Margin, LostGood, ReviewCost | Label the 5 money levers "ASSUMPTION" |
 | Top row | 5 KPI cards | `[Flagged Loans]`, `[Defaulters Caught]`, `[Recall at Capacity]`, `[Net Value (₹ cr)]`, `[Model Value over Random (₹ cr)]` | Visual title from `[Title Page3]` (fx) |
 | Middle | Line | x `'Capacity'[Capacity]`, y `[Net Value (₹ cr)]` and `[Net Value Random (₹ cr)]` | Model line cyan, random line grey dashed; a constant line at 0 |
-| Bottom-left | Table | `band` × `COUNTROWS`, `[Band Default Rate]` + action text | Red 4,918 · 42.62% / Amber 14,755 · 33.11% / Green 78,691 · 20.52% |
+| Bottom-left | Table | `band` × `COUNTROWS`, `[Band Default Rate]` + action text | Red 4,918 · 40.89% / Amber 14,755 · 32.58% / Green 78,691 · 20.73% (logistic champion rank; XGBoost bands were 42.62 / 33.11 / 20.52) |
 | Bottom-right | Table | `ref_sensitivity` | Title: "LGD aur prevent hi faisla karte hain" |
 | Buttons | **Bookmarks** | "Base", "Pessimistic", "Optimistic" | Each bookmark stores the slicer values from `impact.md` (pessimistic = LGD 10, Prevent 15, Margin 12, LostGood 20, Cost 500; optimistic = 40/50/5/5/100) |
 

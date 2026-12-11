@@ -537,7 +537,8 @@ def build_pages():
     p3.add("tbl_band", 342, 694, 540, 362, chart(
         "tableEx", {"Values": [proj(band, "Risk band"), proj(COUNT(OS, "uniqueid"), "Loans"),
                                proj(M("Band Default Rate"), "Default rate")]},
-        container=title("Red = top 5%, Amber = next 15% (October)"),
+        container=title("Red = top 5%, Amber = next 15% (October)",
+                        subtitle="Ranked by the logistic champion: the score the pilot uses"),
         sort=sort_by(M("Band Default Rate"))))
     p3.add("legend", 900, 906, 300, 150, kpi_legend(9))
     p3.add("band_actions", 900, 694, 300, 200, textbox([

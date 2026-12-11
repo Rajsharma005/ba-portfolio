@@ -40,7 +40,8 @@ n = len(sc)
 # Champion (logistic) rank: stable sort on score_lr over the XGB-ordered frame (ties keep the XGB order)
 sc["risk_rank_lr"] = 0
 sc.loc[np.argsort(-sc["score_lr"].values, kind="stable"), "risk_rank_lr"] = np.arange(1, n + 1)
-sc["band"] = np.select([sc["risk_rank"] <= round(n * 0.05), sc["risk_rank"] <= round(n * 0.20)], ["Red", "Amber"], "Green")
+# Bands follow the deployed champion (logistic) since 11 Dec 2026 — the pilot reviews Red/Amber by this rank
+sc["band"] = np.select([sc["risk_rank_lr"] <= round(n * 0.05), sc["risk_rank_lr"] <= round(n * 0.20)], ["Red", "Amber"], "Green")
 sc[["uniqueid", "loan_default", "disbursed_amount", "score_xgb", "score_lr", "score_rule", "risk_rank", "band", "risk_rank_lr"]].to_csv(
     OUT / "fact_oct_scores.csv", index=False)
 

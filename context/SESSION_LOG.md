@@ -142,3 +142,8 @@ Append-only. One entry per session: date | project/day | done | decisions + reas
 - **Decision:** ties in score_lr (1,120 duplicate scores) broken by XGB order — deterministic, matches chat Claude's table exactly.
 - **Open:** Page 3 Red/Amber band table is still ranked by XGBoost; the ask's Red 5% is by logistic → switch bands to the champion? (small change, numbers shift). Waterfall step labels still hidden at this height.
 - **Next:** Day 7 → Excel workbook (live formulas).
+
+## 11 Dec 2026 (~17:05) | Project 01 · Day 6 | Page 3 bands → logistic champion
+- **Done:** band in 07_export_powerbi.py now cut on risk_rank_lr (5% / 15%). Page 3 band table subtitle "Ranked by the logistic champion". impact.md: champion band table added under the XGB one; DASHBOARD_SPEC updated; expected_values.json regenerated.
+- **Verified (Python = DAX):** Red 4,918 · 40.89% · 2,011 defaulters (= LR caught at 5%) · Amber 14,755 · 32.58% · 4,807 (Red+Amber 6,818 = LR caught at 20%) · Green 78,691 · 20.73%. Median LTV 83.9 / 82.0 / 74.7; no bureau history 34.49% / 66.34% / 48.63%. Same code reproduces the old XGB table exactly (42.62/33.11/20.52, LTV 82.4, 29.89%).
+- **Next:** Day 7 — Raj asked why Excel is needed before starting it.

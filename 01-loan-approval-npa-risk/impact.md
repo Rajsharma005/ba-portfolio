@@ -72,6 +72,14 @@ XGBoost minus random: ₹0.82 / ₹1.22 / ₹1.60 cr. XGBoost minus rule: ₹0.3
 | 🟠 Amber | Next 15% (5–20%) | 14,755 | 33.11% | 83.9 | 66.87% | Document check, plus a pre-EMI reminder call before the first due date |
 | 🟢 Green | Remaining 80% | 78,691 | 20.52% | 74.8 | 48.81% | Standard process |
 
+*Table above = bands by the XGBoost challenger (Day 5). Since 11 Dec 2026 the deployed score is the logistic champion, so the dashboard and the pilot use these bands (October, same 5% / 15% cuts):*
+
+| Band (logistic champion) | Oct loans | Default rate | Median LTV | No bureau history | Defaulters in band |
+|---|---|---|---|---|---|
+| 🔴 Red | 4,918 | 40.89% | 83.9 | 34.49% | 2,011 |
+| 🟠 Amber | 14,755 | 32.58% | 82.0 | 66.34% | 4,807 |
+| 🟢 Green | 78,691 | 20.73% | 74.7 | 48.63% | 16,312 |
+
 Amber is mostly **new-to-credit** (66.87% without bureau history) with high LTV. This is the segment where the bureau score cannot help and LTV is the lever (Day 2: no-history default 14.28% at LTV ≤60 vs 29.69% at 85–90).
 
 ## Recommendations
