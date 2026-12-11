@@ -233,3 +233,9 @@ Append-only. One entry per session: date | project/day | done | decisions + reas
 - **Verified after rename:** check_readme README 62/62, golden 40/40; validator 105 files 0 errors; PDF rebuilt; Desktop opened from the new path + Refresh → DAX 2,33,154 loans, 58,838 reason rows, 5 fairness rows; Brief page numbers unchanged.
 - **Learned:** OneDrive/another process held a handle on the powerbi folder, so the folder rename failed; moving the children into a new folder worked.
 - **Note for chat Claude:** older SESSION_LOG/CHAT_HANDOFF entries still say 01-loan-approval-npa-risk (append-only, not edited).
+
+## 2026-12-12 ~01:00 | Project 01 · Audit + close (session end)
+- **Done:** blog pushed (070de18). Industry-readiness audit: framing 9, method 8.5, ₹ 9, trust 9, model strength 6 (data-limited, ROC-AUC 0.62), reproducibility 6, visibility 1, original data 4. Fixed README "6 pages" → 7 (ed70ae2, local, NOT pushed).
+- **Decision (Claude, Raj agreed to stop here):** leave Project 01 analysis as is. Only 3 things: (1) reproducibility: requirements.txt + root README (~2 hr); (2) visibility: website page + English LinkedIn post once hosting is chosen; (3) interview practice 20 min/day. WoE/IV + PSI only if a BFSI risk-role interview comes up.
+- **Open for Raj:** hosting choice (Wix vs Netlify/Vercel); review blog/blog.md; push approval for ed70ae2; check Kaggle licence before any public repo.
+- **Next session:** reproducibility (2 hr) → Project 2 (Telco Churn) Day 1.
