@@ -219,3 +219,10 @@ Append-only. One entry per session: date | project/day | done | decisions + reas
 - **Caught (stale XGBoost numbers on the champion's dashboard):** P2 importance was XGBoost's; P4 "ROC 0.63", "2.5–4 pp", "0.384 vs 0.335 overfit" were XGBoost's. README/impact/PDF calibration also XGBoost's. All now champion.
 - **Learned:** MCP RefreshWithXMLA did not reload a changed CSV; Desktop's Refresh button did. Desktop's save rewrites report JSON → always reinstall build_report output before committing.
 - **Open:** report/figures/dashboard_p5_method.png is stale (Method is now page 6, new file dashboard_p6_method.png): ask Raj before deleting. Fairness subtitle on P5 is slightly truncated. Push not approved yet.
+
+## 2026-12-12 ~00:20 | Project 01 · Close-out (push + blogs + trackers)
+- **Done (Raj approved "1&2"):** stale dashboard_p5_method.png removed; 5 commits pushed to main (repo PRIVATE, checked with gh). Blog drafts day1, day6, day7 written (Raj to edit). Trackers: Day 6 = Yes, Day 7 = Partial (publish pending), Verified Insight filled for Day 6–7.
+- **Decision:** no tracker date shift. The plan has Project 01 ending on 11 Dec and it ended on 11 Dec, so Project 2 Day 1 stays on 12 Dec.
+- **Caught:** Day 5 "Verified Insight" in the tracker still had XGBoost numbers (₹2.00 cr, −₹2.20 cr, 12%). Reels read that column, so it is now champion: ₹1.95 cr, +₹1.19 cr vs random, +₹0.47 cr vs rule, −₹2.26 cr, 11.6%, Red 40.89%.
+- **Open:** website page, LinkedIn post, reels, YouTube long video for Project 01; P5 fairness subtitle slightly truncated.
+- **Next:** Project 2 (Telco churn) Day 1, or Project 01 publish items first (Raj's call).
