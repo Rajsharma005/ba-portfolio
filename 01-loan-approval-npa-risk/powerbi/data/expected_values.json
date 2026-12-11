@@ -14,9 +14,10 @@
   ],
   "Page 3 — Oct loans": 98364,
   "Page 3 — Flagged at 20%": 19673,
-  "Page 3 — Defaulters caught at 20%": 6981,
-  "Page 3 — Recall at 20% %": 30.18,
-  "Page 3 — Net ₹ cr at 20%, base assumptions": 2.0,
+  "Page 3 — Defaulters caught at 20%": 6818,
+  "Page 3 — Recall at 20% %": 29.48,
+  "Page 3 — Net ₹ cr at 20%, base assumptions": 1.95,
+  "Page 3 — Challenger (XGBoost) defaulters caught at 20%": 6981,
   "Page 3 — Net ₹ cr random 20% (expected value)": 0.76,
   "Page 3 — Red / Amber / Green loans": [
     4918,

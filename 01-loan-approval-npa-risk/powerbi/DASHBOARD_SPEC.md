@@ -1,70 +1,54 @@
 # Power BI Dashboard Spec — Project 01 (Vehicle Loan Early-Default Risk, L&T)
 
-> Build in Power BI Desktop. Data and measures are code-generated; **every number on the dashboard must match `data/expected_values.json`** before screenshots or publishing.
+> **The dashboard is code-generated; nothing is built by hand.** This file describes what the code produces (updated 11 Dec 2026).
+> - Report pages and visuals: `build_report.py` (PBIR) → `01-loan-approval-npa-risk.Report/`
+> - Measures: `model_brief_measures.py` upserts DAX into `01-loan-approval-npa-risk.SemanticModel/` (run only while Desktop is closed)
+> - Data: `notebooks/07_export_powerbi.py` → `powerbi/data/*.csv` + `expected_values.json`; workload and pilot numbers from `notebooks/08_pilot_power.py`
+> - Theme: `templates/powerbi_theme_light.json` (light BI theme; the dark website theme is not used here)
+> - `measures.dax` is the Day 6 hand-build reference and is kept for history only; the TMDL is the source of truth.
 
-## 0. Setup (≈15 min)
-1. Run `..\.venv\Scripts\python.exe notebooks\07_export_powerbi.py` from the project folder. It (re)creates `powerbi/data/`.
-2. Power BI Desktop → **Get data → Text/CSV** → load `fact_loans.csv`, `fact_oct_scores.csv` and all `ref_*.csv`.
-   - Data types: `uniqueid` = Whole number; `loan_default` = Whole number; `disbursed_amount` = Decimal; `risk_rank` = Whole number.
-   - Sort `ltv_band` by a helper column (≤60, 60–70, …) and `bureau_band` in the order Very Low → Very High → Not scored → No history.
-3. **Model view:** relationship `fact_loans[uniqueid]` 1 — 1 `fact_oct_scores[uniqueid]`, cross-filter **Both**. The `ref_*` tables stay unrelated.
-4. **View → Themes → Browse** → `templates/powerbi_theme.json`.
-5. Create the 6 what-if parameters listed at the top of `measures.dax` (Modeling → New parameter → Numeric range), then paste the measures.
-6. Knaflic rule: set bars to **grey `#5C6673`** and highlight **one** element in cyan `#00FBFB` (conditional formatting → rules). Titles = insights, not labels.
+## Rebuild
+```text
+# Power BI Desktop closed
+python 01-loan-approval-npa-risk/notebooks/07_export_powerbi.py
+python 01-loan-approval-npa-risk/powerbi/model_brief_measures.py
+python 01-loan-approval-npa-risk/powerbi/build_report.py --out <stage folder> --install
+# open 01-loan-approval-npa-risk.pbip; if a ref_* table shows empty, refresh it once
+```
 
-## Page 1 — WHAT: "Har 5 mein se 1 borrower pehli EMI miss karta hai"
-| Position | Visual | Fields | Notes |
-|---|---|---|---|
-| Top-left row | 4 KPI cards | `[Loans]`, `[Default Rate]`, `[Disbursed (₹ cr)]`, `[Exposure to Defaulters (₹ cr)]` | Card subtitle on exposure: "exposure, not loss · ₹ assumed" |
-| Middle-left | Line | x `disbursal_month`, y `[Default Rate]` | Title: "Default Aug 21.57% → Sep 19.19% → Oct 23.51%" |
-| Middle-right | Sorted bar | `bureau_band` × `[Default Rate]`, highlight "No history" | Title: "Aadhe borrowers ka bureau score hi nahi — default 23.13%" |
-| Bottom | Bar (sorted) | `state` × `[Default Rate]`, with a visual-level filter `[Loans] ≥ 1000` | **Drill-through** source → Branch page |
-| Right rail | Slicers | `disbursal_month`, `employment_type`, `manufacturer_id` | |
+## Design rules
+- White canvas, light-grey panels, dark text. Labels ≥ 12 pt, axes ≥ 11 pt, titles ≥ 14 pt, lines 3 px.
+- Colour = vs a benchmark: red = 2+ pp above the 21.71% average, amber = within 2 pp, green = below. KPI cards follow the "KPI Status" measures (direction-aware). Charts without a benchmark are grey with **one** dark-blue (#1F4E79) highlight.
+- Colour is never the only cue: ▲ ● ▼ + words.
+- Chart titles state the insight. Segments with fewer than 1,000 loans are hidden.
+- **Deployed score = logistic champion.** XGBoost appears only as the challenger (the grey line on page 3 and the model page).
 
-## Page 2 — WHY: "Koi ek magic signal nahi — LTV, bureau, enquiries"
-| Position | Visual | Fields | Notes |
-|---|---|---|---|
-| Top-left | Line (two series) | x `ltv_band`; y `[Default Rate]`; legend `has_bureau_score` | Title: "LTV ≤60 → 85–90: 13.90% → 26.00%"; flag the 90–95 band (n = 883) |
-| Top-right | Column | `enquiries_capped` × `[Default Rate]`, highlight "4+" | Title: "0 enquiries 21.07% vs 4+ 34.93%" |
-| Bottom-left | Sorted bar | `ref_signal_ranking[signal]` × `gap_pp` | Title: "Bureau, enquiries, LTV ka gap 12–14 pp" · mark Age* / State† footnotes |
-| Bottom-right | Sorted bar | `ref_grouped_importance[signal_group]` × `pr_auc_drop` | Title: "Model sabse zyada LTV & loan size par (32%)" |
-| Tooltip page | Report-page tooltip (size Tooltip) | `[Tooltip Line]`, `[Small Segment Flag]` | Assign to every bar/line on pages 1–2 |
-
-## Page 3 — WHAT NEXT: capacity + ₹ what-if (October 2018 backtest)
-| Position | Visual | Fields | Notes |
-|---|---|---|---|
-| Left rail | 6 what-if slicers | Capacity, LGD, Prevent, Margin, LostGood, ReviewCost | Label the 5 money levers "ASSUMPTION" |
-| Top row | 5 KPI cards | `[Flagged Loans]`, `[Defaulters Caught]`, `[Recall at Capacity]`, `[Net Value (₹ cr)]`, `[Model Value over Random (₹ cr)]` | Visual title from `[Title Page3]` (fx) |
-| Middle | Line | x `'Capacity'[Capacity]`, y `[Net Value (₹ cr)]` and `[Net Value Random (₹ cr)]` | Model line cyan, random line grey dashed; a constant line at 0 |
-| Bottom-left | Table | `band` × `COUNTROWS`, `[Band Default Rate]` + action text | Red 4,918 · 40.89% / Amber 14,755 · 32.58% / Green 78,691 · 20.73% (logistic champion rank; XGBoost bands were 42.62 / 33.11 / 20.52) |
-| Bottom-right | Table | `ref_sensitivity` | Title: "LGD aur prevent hi faisla karte hain" |
-| Buttons | **Bookmarks** | "Base", "Pessimistic", "Optimistic" | Each bookmark stores the slicer values from `impact.md` (pessimistic = LGD 10, Prevent 15, Margin 12, LostGood 20, Cost 500; optimistic = 40/50/5/5/100) |
-
-## Drill-through page — Branch detail (hidden)
-- Drill-through field: `state`. Visuals: `branch` × `[Default Rate]` (bar, filter `[Loans] ≥ 1000`), `[Loans]` and `[Default Rate]` cards.
-- Banner text: "Monitoring view only. State and branch are not inputs to the customer score."
-
-## Interactions checklist (CLAUDE.md asks for ≥3)
-- [ ] Slicers (page 1)
-- [ ] Drill-through state → branch
-- [ ] Report-page tooltips
-- [ ] What-if parameters (page 3)
-- [ ] Bookmarks (Base / Pessimistic / Optimistic)
-
-## Validation — must match `data/expected_values.json`
-| Where | Measure / setting | Expected |
+## Pages
+| Page | Purpose | Main visuals |
 |---|---|---|
-| Page 1 | `[Loans]`, `[Default Rate]` | 233,154 · 21.71% |
-| Page 1 | `[Exposure to Defaulters (₹ cr)]` | 284.79 |
-| Page 1 | Default by month | 21.57% / 19.19% / 23.51% |
-| Page 2 | No history default; LTV ≤60 / 85–90 | 23.13%; 13.90% / 26.00% |
-| Page 3 (Capacity 20, base levers) | Flagged / Caught / Recall | 19,673 / 6,981 / 30.18% |
-| Page 3 (Capacity 20, base levers) | `[Net Value (₹ cr)]` | 2.00 |
-| Page 3 (Capacity 20, base levers) | `[Net Value Random (₹ cr)]` | 0.76 (expected value; the notebook's single random draw gave 0.78) |
-| Page 3 (Pessimistic bookmark) | `[Net Value (₹ cr)]` | −2.20 |
-| Page 3 | Band counts | 4,918 / 14,755 / 78,691 |
+| 0 Brief | The ask, its value, who misses the first EMI | Story + ask text, 100-person picture (SVG), Month 1 / full-pilot net cards, waterfall, vs-random card, break-even card, 4 borrower profiles |
+| 1 What | Size of the problem | 4 KPI cards; default by month, bureau band, state (benchmark colours); slicers month / employment / manufacturer |
+| 2 Why | What separates risk | LTV × bureau history lines, enquiries (benchmark colours), top 8 signals by gap, grouped importance |
+| 3 What next | Capacity and ₹ what-if | Scenario buttons, 6 what-if sliders, 5 champion KPI cards, net curve (champion / challenger / random), band table, champion sensitivity table |
+| 4 How (model) | Model ladder, champion vs challenger | PR-AUC bars, model table, champion capacity table, limits |
+| 5 Method | Steps, assumptions, checks | 7 step cards, leakage guard, assumptions table, checks, limitations |
+| Branch detail (hidden) | Drill-through from state | Branch default bars + 2 cards |
+| Tooltip — segment (hidden) | Report-page tooltip | Segment n and default rate |
 
-## Deliverables (save to `powerbi/`)
-- `project01_vehicle_early_default.pbix` (do not commit if it is larger than about 50 MB)
-- `screenshots/page1_what.png`, `page2_why.png`, `page3_whatnext.png`, `drillthrough_branch.png`
-- A 60–90 s walkthrough recording for the website and the reel
+## Interactions (CLAUDE.md asks for ≥ 3)
+- [x] Scenario buttons (Base / Pessimistic / Optimistic / Custom), synced across pages 0 and 3
+- [x] What-if parameters: capacity + 5 levers
+- [x] Drill-through: state → branch
+- [x] Report-page tooltip on segment charts
+- [x] Slicers (page 1) and page navigator
+
+## Validation — must match `data/expected_values.json` (capacity 20, Base scenario)
+| Where | Value |
+|---|---|
+| Page 1 loans · default · exposure | 2,33,154 · 21.71% · ₹284.79 cr |
+| Page 1 default by month | 21.57% / 19.19% / 23.51% |
+| Page 2 no-history default; LTV ≤60 / 85–90 | 23.13%; 13.90% / 26.00% |
+| Page 3 reviewed · caught · recall (champion) | 19,673 · 6,818 · 29.48% |
+| Page 3 net (champion) · random (expected value) | ₹1.95 cr · ₹0.76 cr |
+| Page 3 bands Red / Amber / Green | 4,918 · 40.89% / 14,755 · 32.58% / 78,691 · 20.73% |
+| Page 3 challenger caught (comparison only) | 6,981 |

@@ -213,7 +213,7 @@ def chart(vtype, roles, objects=None, container=None, sort=None):
 
 
 # KPI status (benchmark-based): value colour + action subtitle come from DAX measures
-# good = cyan ▲, watch = amber ●, bad = coral ▼, neutral = light grey (no benchmark / = benchmark)
+# good = green ▲, watch = amber ●, bad = red ▼, neutral = grey (no benchmark / = benchmark)
 KPI_STATUS = {"Default Rate": "Default", "Recall at Capacity": "Recall",
               "Net Value (₹ cr)": "Net", "Model Value over Random (₹ cr)": "Over",
               "Net Value LR Red 5% (₹ cr)": "Net5", "Net Value LR Pilot 20% (₹ cr)": "Net20",
@@ -384,6 +384,8 @@ def bg_object(item):
 # ---------- pages ----------
 def build_pages():
     FL, OS = "fact_loans", "fact_oct_scores"
+    # review workload from notebooks/08_pilot_power.py (26 working days a month is a stated assumption)
+    wl = json.loads((Path(__file__).resolve().parents[1] / "data" / "pilot_power.json").read_text(encoding="utf-8"))["workload"]
     pages = []
 
     # Page 0 — EXECUTIVE BRIEF (redesign 11 Dec: humanised, English; concept in design/concept_p0.html)
@@ -399,7 +401,8 @@ def build_pages():
          "every loan at approval, so the credit team reviews the riskiest 20% first.", 13, MUTED, False)]))
     p0.add("ask", 24, 416, 540, 176, textbox([
         ("THE ASK", 11, HL, True),
-        ("Approve a 3-month phased pilot. Month 1: review Red loans (riskiest 5%, ~190 files a working day). "
+        (f"Approve a 3-month phased pilot. Month 1: review half of the Red loans (riskiest 5%, "
+         f"~{wl['pilot_reviews_per_day_month1_red']} files a working day). "
          "Then add Amber (next 15%) if reviews don't slow disbursal.", 13, TEXT, False),
         ("Red + Amber = riskiest 20% = 19,673 loans in October · GO only if the lower 95% limit of the "
          "measured prevent rate beats break-even", 11, MUTED, False)]))
@@ -581,7 +584,9 @@ def build_pages():
         ("Red → manual review before disbursal", 11, TEXT, False),
         ("Amber → document + reference check", 11, TEXT, False),
         ("Green → standard process", 11, TEXT, False),
-        ("Start with Red only (~190 files a working day); add Amber if disbursal does not slow", 11, MUTED, False)]))
+        (f"Pilot reviews half of each band: Red ~{wl['pilot_reviews_per_day_month1_red']}, Red + Amber "
+         f"~{wl['pilot_reviews_per_day_red_amber']} files a working day ({wl['working_days_assumed']}-day month assumed)",
+         11, MUTED, False)]))
     SEN = "ref_sensitivity"
     p3.add("tbl_sens", 1218, 694, 678, 362, chart(
         "tableEx", {"Values": [proj(C(SEN, "lever"), "Lever"), proj(M("Sens Net Low"), "Net if low"),

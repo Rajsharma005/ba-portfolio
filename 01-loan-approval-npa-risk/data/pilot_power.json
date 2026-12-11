@@ -97,6 +97,104 @@
     "review_cost": [
       2.35,
       1.56
-    ]
+    ],
+    "all_optimistic": 8.08
+  },
+  "champion_capacity_table": [
+    {
+      "capacity_pct": 5,
+      "files": 4918,
+      "caught": 2011,
+      "recall_pct": 8.69,
+      "loss_avoided_cr": 0.94,
+      "good_margin_lost_cr": 0.15,
+      "review_cost_cr": 0.15,
+      "net_cr": 0.65,
+      "random_ev_net_cr": 0.19,
+      "over_random_cr": 0.46
+    },
+    {
+      "capacity_pct": 10,
+      "files": 9836,
+      "caught": 3764,
+      "recall_pct": 16.27,
+      "loss_avoided_cr": 1.77,
+      "good_margin_lost_cr": 0.31,
+      "review_cost_cr": 0.3,
+      "net_cr": 1.17,
+      "random_ev_net_cr": 0.38,
+      "over_random_cr": 0.79
+    },
+    {
+      "capacity_pct": 20,
+      "files": 19673,
+      "caught": 6818,
+      "recall_pct": 29.48,
+      "loss_avoided_cr": 3.18,
+      "good_margin_lost_cr": 0.64,
+      "review_cost_cr": 0.59,
+      "net_cr": 1.95,
+      "random_ev_net_cr": 0.76,
+      "over_random_cr": 1.19
+    },
+    {
+      "capacity_pct": 30,
+      "files": 29509,
+      "caught": 9636,
+      "recall_pct": 41.66,
+      "loss_avoided_cr": 4.46,
+      "good_margin_lost_cr": 0.98,
+      "review_cost_cr": 0.89,
+      "net_cr": 2.6,
+      "random_ev_net_cr": 1.15,
+      "over_random_cr": 1.46
+    },
+    {
+      "capacity_pct": 50,
+      "files": 49182,
+      "caught": 14601,
+      "recall_pct": 63.13,
+      "loss_avoided_cr": 6.68,
+      "good_margin_lost_cr": 1.67,
+      "review_cost_cr": 1.48,
+      "net_cr": 3.54,
+      "random_ev_net_cr": 1.91,
+      "over_random_cr": 1.63
+    },
+    {
+      "capacity_pct": 70,
+      "files": 68855,
+      "caught": 18794,
+      "recall_pct": 81.25,
+      "loss_avoided_cr": 8.47,
+      "good_margin_lost_cr": 2.36,
+      "review_cost_cr": 2.07,
+      "net_cr": 4.05,
+      "random_ev_net_cr": 2.67,
+      "over_random_cr": 1.38
+    },
+    {
+      "capacity_pct": 100,
+      "files": 98364,
+      "caught": 23130,
+      "recall_pct": 100.0,
+      "loss_avoided_cr": 10.12,
+      "good_margin_lost_cr": 3.35,
+      "review_cost_cr": 2.95,
+      "net_cr": 3.82,
+      "random_ev_net_cr": 3.82,
+      "over_random_cr": 0.0
+    }
+  ],
+  "champion_peak_capacity": {
+    "capacity_pct": 77,
+    "net_cr": 4.13
+  },
+  "workload": {
+    "working_days_assumed": 26,
+    "pilot_reviews_per_day_month1_red": 95,
+    "pilot_reviews_per_day_red_amber": 378,
+    "rollout_reviews_per_day_red": 189,
+    "rollout_reviews_per_day_red_amber": 757
   }
 }

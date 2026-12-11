@@ -135,5 +135,43 @@ bad = {k: (v["high"] if k in ("margin", "lost_good", "review_cost") else v["low"
 out["champion_sensitivity_20pct_cr"] = {"base": round(net(a), 2), "all_pessimistic": round(net(bad), 2),
                                         **{k: [round(net({**a, k: A[k]["low"]}), 2), round(net({**a, k: A[k]["high"]}), 2)] for k in A}}
 
+good = {k: (v["low"] if k in ("margin", "lost_good", "review_cost") else v["high"]) for k, v in A.items()}
+out["champion_sensitivity_20pct_cr"]["all_optimistic"] = round(net(good), 2)
+
+# --- Champion ₹ by review capacity (base levers): the table impact.md shows -----------------------------------------
+def parts(g, lv=a):
+    la = (g["disbursed_amount"] * g["loan_default"]).sum() * lv["lgd"] * lv["prevent"] / 1e7
+    gm = (g["disbursed_amount"] * (1 - g["loan_default"])).sum() * lv["margin"] * lv["lost_good"] / 1e7
+    rc = len(g) * lv["review_cost"] / 1e7
+    return la, gm, rc, la - gm - rc
+
+
+D = int(o["loan_default"].sum())
+tot = parts(o)
+rows = []
+for c in (5, 10, 20, 30, 50, 70, 100):
+    g = o[o["risk_rank_lr"] <= round(n * c / 100)]
+    la, gm, rc, nt = parts(g)
+    rand = (c / 100) * (tot[0] - tot[1]) - len(g) * a["review_cost"] / 1e7   # expected value of a random queue
+    rows.append({"capacity_pct": c, "files": len(g), "caught": int(g["loan_default"].sum()),
+                 "recall_pct": round(g["loan_default"].sum() / D * 100, 2), "loss_avoided_cr": round(la, 2),
+                 "good_margin_lost_cr": round(gm, 2), "review_cost_cr": round(rc, 2), "net_cr": round(nt, 2),
+                 "random_ev_net_cr": round(rand, 2), "over_random_cr": round(nt - rand, 2)})
+peak = max(range(1, 101), key=lambda c: parts(o[o["risk_rank_lr"] <= round(n * c / 100)])[3])
+out["champion_capacity_table"] = rows
+out["champion_peak_capacity"] = {"capacity_pct": peak,
+                                 "net_cr": round(parts(o[o["risk_rank_lr"] <= round(n * peak / 100)])[3], 2)}
+
+# --- Review workload (ASSUMPTION: 26 working days a month = 6-day branch week; confirm with the lender) ----------------
+WORKING_DAYS = 26
+red_n, ra_n = out["pilots"]["Red 5% (month 1)"]["files_per_month"], out["pilots"]["Red + Amber 20% (full pilot)"]["files_per_month"]
+out["workload"] = {
+    "working_days_assumed": WORKING_DAYS,
+    "pilot_reviews_per_day_month1_red": round(red_n / 2 / WORKING_DAYS),        # 50/50 split: half the band is reviewed
+    "pilot_reviews_per_day_red_amber": round(ra_n / 2 / WORKING_DAYS),
+    "rollout_reviews_per_day_red": round(red_n / WORKING_DAYS),
+    "rollout_reviews_per_day_red_amber": round(ra_n / WORKING_DAYS),
+}
+
 (ROOT / "data" / "pilot_power.json").write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
 print(json.dumps(out, indent=2, ensure_ascii=False))

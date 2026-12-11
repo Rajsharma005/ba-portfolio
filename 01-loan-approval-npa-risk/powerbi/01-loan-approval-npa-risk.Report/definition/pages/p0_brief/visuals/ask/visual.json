@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Approve a 3-month phased pilot. Month 1: review Red loans (riskiest 5%, ~190 files a working day). Then add Amber (next 15%) if reviews don't slow disbursal.",
+                    "value": "Approve a 3-month phased pilot. Month 1: review half of the Red loans (riskiest 5%, ~95 files a working day). Then add Amber (next 15%) if reviews don't slow disbursal.",
                     "textStyle": {
                       "fontSize": "13pt",
                       "color": "#1F2937"

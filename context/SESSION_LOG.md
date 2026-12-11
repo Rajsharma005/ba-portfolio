@@ -201,3 +201,11 @@ Append-only. One entry per session: date | project/day | done | decisions + reas
 - **Verified:** check_readme.py now also checks golden_tests.md → README 62/62, golden 29/29.
 - **Caught:** XGBoost's gain over the champion is +2.6% (2.0029 vs 1.9522), not "+2.5%" (that came from rounded 2.00/1.95). Fixed in INTERVIEW_PREP and build_report.py (dashboard picks it up at the next rebuild).
 - **Next:** top-notch gaps: reason codes for Red files, model fairness by age band, review-capacity calc ("~190 files/day").
+
+## 2026-12-11 ~23:15 | Project 01 · Sync audit (dashboard ↔ PDF ↔ docs)
+- **Raj asked:** is everything synced after the dashboard changes? Grep audit found 5 stale places.
+- **Fixed:** impact.md regenerated champion-first from JSON (XGBoost tables kept as a labelled appendix); expected_values.json Page 3 now champion (6,818 / 29.48%) + challenger line; DASHBOARD_SPEC.md rewritten to describe the code-built 6-page dashboard; measures.dax marked historical; build_report.py comment colours.
+- **New, computed (08_pilot_power.py):** champion capacity table; all-optimistic ₹8.08 cr; peak at 77% (₹4.13 cr); workload at 26 working days (assumption): pilot Red ~95/day, Red+Amber ~378/day; rollout 189 / 757. The unsourced "~190 files a working day" was a rollout figure shown as the pilot ask; now "review half of Red, ~95 files a working day", read from JSON.
+- **Bug found:** Net Value Random measure had no format → tooltip showed "1.37"; now ₹0.00 cr.
+- **Rebuilt:** dashboard (97 files, 0 errors), P0/P3/P4 screenshots, PDF. Checks: README 62/62, golden 29/29.
+- **Open:** README, P4 and INTERVIEW_PREP say logistic "gives reason codes", but none have been generated yet. Next task.

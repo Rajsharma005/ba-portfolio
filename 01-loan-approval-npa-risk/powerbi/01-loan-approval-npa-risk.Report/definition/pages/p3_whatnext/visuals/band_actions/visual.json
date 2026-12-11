@@ -64,7 +64,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Start with Red only (~190 files a working day); add Amber if disbursal does not slow",
+                    "value": "Pilot reviews half of each band: Red ~95, Red + Amber ~378 files a working day (26-day month assumed)",
                     "textStyle": {
                       "fontSize": "11pt",
                       "color": "#4B5563"

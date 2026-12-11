@@ -81,7 +81,9 @@ f = pd.read_csv(OUT / "fact_loans.csv")
 o = pd.read_csv(OUT / "fact_oct_scores.csv")
 chk = o.merge(f[["uniqueid", "loan_default", "disbursed_amount"]], on="uniqueid", how="left", suffixes=("", "_f"))
 assert len(o) == n and (chk["loan_default"] == chk["loan_default_f"]).all() and (chk["disbursed_amount"] == chk["disbursed_amount_f"]).all()
-k20 = int(round(n * 0.20)); top = o[o["risk_rank"] <= k20]
+k20 = int(round(n * 0.20))
+top = o[o["risk_rank_lr"] <= k20]        # Page 3 shows the deployed logistic champion (since 11 Dec 2026)
+top_x = o[o["risk_rank"] <= k20]         # XGBoost challenger, shown only as the comparison line
 a = {k: v["base"] for k, v in impact["assumptions"].items()}
 net20 = ((top["disbursed_amount"] * top["loan_default"]).sum() * a["lgd"] * a["prevent"]
          - (top["disbursed_amount"] * (1 - top["loan_default"])).sum() * a["margin"] * a["lost_good"]
@@ -98,6 +100,7 @@ exp = {
     "Page 3 — Defaulters caught at 20%": int(top["loan_default"].sum()),
     "Page 3 — Recall at 20% %": round(top["loan_default"].sum() / o["loan_default"].sum() * 100, 2),
     "Page 3 — Net ₹ cr at 20%, base assumptions": round(float(net20), 2),
+    "Page 3 — Challenger (XGBoost) defaulters caught at 20%": int(top_x["loan_default"].sum()),
     # Expected value of reviewing a RANDOM 20% (DAX formula; the notebook's single seeded draw gave 0.78)
     "Page 3 — Net ₹ cr random 20% (expected value)": round(float((0.20 * ((o["disbursed_amount"] * o["loan_default"]).sum() * a["lgd"] * a["prevent"]
                                                                    - (o["disbursed_amount"] * (1 - o["loan_default"])).sum() * a["margin"] * a["lost_good"])
@@ -106,8 +109,11 @@ exp = {
     "Page 3 — Red / Amber / Green default %": [round(o.loc[o["band"] == b, "loan_default"].mean() * 100, 2) for b in ["Red", "Amber", "Green"]],
 }
 # Cross-check against the notebook results (must be identical)
-assert exp["Page 3 — Recall at 20% %"] == next(r["recall_pct"] for r in model["capacity_table"] if r["capacity_pct"] == 20)
-assert exp["Page 3 — Net ₹ cr at 20%, base assumptions"] == next(r["net_cr"] for r in impact["base_table"] if r["capacity_pct"] == 20)
+lr_oot = next(r for r in model["oot_results"] if r["model"].startswith("C."))
+assert exp["Page 3 — Defaulters caught at 20%"] == lr_oot["defaulters_caught"]
+assert exp["Page 3 — Recall at 20% %"] == round(lr_oot["recall_top20"] * 100, 2)
+assert exp["Page 3 — Challenger (XGBoost) defaulters caught at 20%"] == next(
+    r["defaulters_caught"] for r in model["capacity_table"] if r["capacity_pct"] == 20)
 assert exp["Page 1 — First-EMI default rate %"] == eda["overall_default_pct"]
 (OUT / "expected_values.json").write_text(json.dumps(exp, indent=2, ensure_ascii=False), encoding="utf-8")
 print(json.dumps(exp, indent=1, ensure_ascii=False))

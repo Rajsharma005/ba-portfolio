@@ -105,7 +105,7 @@ table _Measures
 			VAR defAmt = SUMX ( fact_oct_scores, fact_oct_scores[disbursed_amount] * fact_oct_scores[loan_default] )
 			VAR goodAmt = SUMX ( fact_oct_scores, fact_oct_scores[disbursed_amount] * ( 1 - fact_oct_scores[loan_default] ) )
 			RETURN DIVIDE ( cap * ( defAmt * 'LGD'[LGD Value] / 100 * 'Prevent'[Prevent Value] / 100 - goodAmt * 'Margin'[Margin Value] / 100 * 'LostGood'[LostGood Value] / 100 ) - [Flag K] * 'ReviewCost'[ReviewCost Value], 1e7 )
-		formatString: 0.00
+		formatString: """₹""0.00"" cr"";""−₹""0.00"" cr"""
 		displayFolder: 04 ₹ Impact
 		lineageTag: ad66fd46-c9ad-4bdd-ae07-6911d9999060
 
@@ -174,23 +174,19 @@ table _Measures
 		displayFolder: KPI Status
 		lineageTag: 644aff9f-0718-418a-9fe6-c18ea63027f9
 
-	measure 'KPI Color Default' =
-			SWITCH ( [KPI Status Default], "good", "#1B7F3B", "watch", "#B26A00", "bad", "#C62828", "#6B7280" )
+	measure 'KPI Color Default' = SWITCH ( [KPI Status Default], "good", "#1B7F3B", "watch", "#B26A00", "bad", "#C62828", "#6B7280" )
 		displayFolder: KPI Status
 		lineageTag: afd5f82d-b3f6-4dc2-8a07-34cee484e504
 
-	measure 'KPI Color Recall' =
-			SWITCH ( [KPI Status Recall], "good", "#1B7F3B", "watch", "#B26A00", "bad", "#C62828", "#6B7280" )
+	measure 'KPI Color Recall' = SWITCH ( [KPI Status Recall], "good", "#1B7F3B", "watch", "#B26A00", "bad", "#C62828", "#6B7280" )
 		displayFolder: KPI Status
 		lineageTag: 8e921e25-2290-482f-adf1-9f27e0d1662e
 
-	measure 'KPI Color Net' =
-			SWITCH ( [KPI Status Net], "good", "#1B7F3B", "watch", "#B26A00", "bad", "#C62828", "#6B7280" )
+	measure 'KPI Color Net' = SWITCH ( [KPI Status Net], "good", "#1B7F3B", "watch", "#B26A00", "bad", "#C62828", "#6B7280" )
 		displayFolder: KPI Status
 		lineageTag: ac1a2345-c059-4185-8558-57cb3232212f
 
-	measure 'KPI Color Over' =
-			SWITCH ( [KPI Status Over], "good", "#1B7F3B", "watch", "#B26A00", "bad", "#C62828", "#6B7280" )
+	measure 'KPI Color Over' = SWITCH ( [KPI Status Over], "good", "#1B7F3B", "watch", "#B26A00", "bad", "#C62828", "#6B7280" )
 		displayFolder: KPI Status
 		lineageTag: 1587ac17-8126-43bf-a3be-4df8fe472e04
 
@@ -251,8 +247,7 @@ table _Measures
 		displayFolder: 06 Brief
 		lineageTag: 5caa4218-4bdb-434b-9eb2-31ecc1685108
 
-	measure 'Recall Lift' =
-			DIVIDE ( [Recall at Capacity], 'Capacity'[Capacity Value] / 100 )
+	measure 'Recall Lift' = DIVIDE ( [Recall at Capacity], 'Capacity'[Capacity Value] / 100 )
 		formatString: 0.00"×"
 		displayFolder: 06 Brief
 		lineageTag: 243bf29d-5055-4e45-9c3c-028dbf48c678
@@ -322,9 +317,9 @@ table _Measures
 			    & "<circle cx='186' cy='84' r='6' fill='%23BFC5CC'/><text x='198' y='89' font-size='13' fill='%234B5563'>Will pay</text>"
 			    & "<rect x='272' y='77' width='14' height='14' rx='3' fill='none' stroke='%231F4E79' stroke-dasharray='3 2'/><text x='294' y='89' font-size='13' fill='%231F4E79'>The " & R & " we review</text></g>"
 			RETURN "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 790 620'>" & svgHead & svgCells & svgCallout & "</svg>"
-		dataCategory: ImageUrl
 		displayFolder: 06 Brief
 		lineageTag: e2679dad-0a57-41c3-8146-7fbaa19d14b4
+		dataCategory: ImageUrl
 
 	measure 'Profile 1 SVG' =
 			VAR r = CALCULATE ( [Default Rate], REMOVEFILTERS ( fact_loans ), fact_loans[bureau_band] = "No history", fact_loans[ltv] >= 85 )
@@ -345,9 +340,9 @@ table _Measures
 			    & "<line x1='" & 72 + tk & "' y1='94' x2='" & 72 + tk & "' y2='114' stroke='%231F2937' stroke-width='2'/>"
 			    & "<text x='72' y='134' font-size='13' fill='%234B5563'>" & FORMAT ( n, "#,##0" ) & " loans · tick = " & FORMAT ( avgRate * 100, "0.0" ) & "%25 average</text>"
 			    & "</g></svg>"
-		dataCategory: ImageUrl
 		displayFolder: 06 Brief
 		lineageTag: b56dcbb5-5346-4f5d-866d-616af6236c85
+		dataCategory: ImageUrl
 
 	measure 'Profile 2 SVG' =
 			VAR r = CALCULATE ( [Default Rate], REMOVEFILTERS ( fact_loans ), fact_loans[any_overdue_acct] = 1 )
@@ -368,9 +363,9 @@ table _Measures
 			    & "<line x1='" & 72 + tk & "' y1='94' x2='" & 72 + tk & "' y2='114' stroke='%231F2937' stroke-width='2'/>"
 			    & "<text x='72' y='134' font-size='13' fill='%234B5563'>" & FORMAT ( n, "#,##0" ) & " loans · tick = " & FORMAT ( avgRate * 100, "0.0" ) & "%25 average</text>"
 			    & "</g></svg>"
-		dataCategory: ImageUrl
 		displayFolder: 06 Brief
 		lineageTag: bfedea9b-2e09-494d-ac17-69d25bd748ab
+		dataCategory: ImageUrl
 
 	measure 'Profile 3 SVG' =
 			VAR r = CALCULATE ( [Default Rate], REMOVEFILTERS ( fact_loans ), fact_loans[bureau_band] = "No history" )
@@ -391,9 +386,9 @@ table _Measures
 			    & "<line x1='" & 72 + tk & "' y1='94' x2='" & 72 + tk & "' y2='114' stroke='%231F2937' stroke-width='2'/>"
 			    & "<text x='72' y='134' font-size='13' fill='%234B5563'>" & FORMAT ( n, "#,##0" ) & " loans · tick = " & FORMAT ( avgRate * 100, "0.0" ) & "%25 average</text>"
 			    & "</g></svg>"
-		dataCategory: ImageUrl
 		displayFolder: 06 Brief
 		lineageTag: 65e5cf18-6b09-4009-b7f9-842c6e69c6be
+		dataCategory: ImageUrl
 
 	measure 'Profile 4 SVG' =
 			VAR r = CALCULATE ( [Default Rate], REMOVEFILTERS ( fact_loans ), fact_loans[bureau_band] = "Very Low" )
@@ -414,72 +409,61 @@ table _Measures
 			    & "<line x1='" & 72 + tk & "' y1='94' x2='" & 72 + tk & "' y2='114' stroke='%231F2937' stroke-width='2'/>"
 			    & "<text x='72' y='134' font-size='13' fill='%234B5563'>" & FORMAT ( n, "#,##0" ) & " loans · tick = " & FORMAT ( avgRate * 100, "0.0" ) & "%25 average</text>"
 			    & "</g></svg>"
-		dataCategory: ImageUrl
 		displayFolder: 06 Brief
 		lineageTag: 4e1e9351-f153-42b5-9c11-1ac2c647d895
+		dataCategory: ImageUrl
 
-	measure 'Flagged Loans LR' =
-			LOOKUPVALUE ( cap_curve_lr[n_flagged], cap_curve_lr[Capacity], 'Capacity'[Capacity Value] )
+	measure 'Flagged Loans LR' = LOOKUPVALUE ( cap_curve_lr[n_flagged], cap_curve_lr[Capacity], 'Capacity'[Capacity Value] )
 		formatString: #,##0
 		displayFolder: 07 Champion (logistic)
 		lineageTag: 8e7df341-c75c-4c31-9950-a1bd43b0545e
 
-	measure 'Defaulters Caught LR' =
-			LOOKUPVALUE ( cap_curve_lr[caught], cap_curve_lr[Capacity], 'Capacity'[Capacity Value] )
+	measure 'Defaulters Caught LR' = LOOKUPVALUE ( cap_curve_lr[caught], cap_curve_lr[Capacity], 'Capacity'[Capacity Value] )
 		formatString: #,##0
 		displayFolder: 07 Champion (logistic)
 		lineageTag: b62fd2c0-400a-4d42-a98e-472710afeda3
 
-	measure 'Recall at Capacity LR' =
-			DIVIDE ( [Defaulters Caught LR], [Oct Defaulters] )
+	measure 'Recall at Capacity LR' = DIVIDE ( [Defaulters Caught LR], [Oct Defaulters] )
 		formatString: 0.00%
 		displayFolder: 07 Champion (logistic)
 		lineageTag: 14e192c0-2726-44a8-b510-8f149843182e
 
-	measure 'Recall Lift LR' =
-			DIVIDE ( [Recall at Capacity LR], 'Capacity'[Capacity Value] / 100 )
+	measure 'Recall Lift LR' = DIVIDE ( [Recall at Capacity LR], 'Capacity'[Capacity Value] / 100 )
 		formatString: 0.00"×"
 		displayFolder: 07 Champion (logistic)
 		lineageTag: 64b37394-5944-45d7-a599-cf77d5bc2ae8
 
-	measure 'Loss Avoided LR (₹ cr)' =
-			DIVIDE ( LOOKUPVALUE ( cap_curve_lr[def_amt], cap_curve_lr[Capacity], 'Capacity'[Capacity Value] ) * 'LGD'[LGD Value] / 100 * 'Prevent'[Prevent Value] / 100, 1e7 )
+	measure 'Loss Avoided LR (₹ cr)' = DIVIDE ( LOOKUPVALUE ( cap_curve_lr[def_amt], cap_curve_lr[Capacity], 'Capacity'[Capacity Value] ) * 'LGD'[LGD Value] / 100 * 'Prevent'[Prevent Value] / 100, 1e7 )
 		formatString: 0.00
 		displayFolder: 07 Champion (logistic)
 		lineageTag: 16289afb-e862-4ee0-8c8d-1f8c6cf99ff8
 
-	measure 'Good Margin Lost LR (₹ cr)' =
-			DIVIDE ( LOOKUPVALUE ( cap_curve_lr[good_amt], cap_curve_lr[Capacity], 'Capacity'[Capacity Value] ) * 'Margin'[Margin Value] / 100 * 'LostGood'[LostGood Value] / 100, 1e7 )
+	measure 'Good Margin Lost LR (₹ cr)' = DIVIDE ( LOOKUPVALUE ( cap_curve_lr[good_amt], cap_curve_lr[Capacity], 'Capacity'[Capacity Value] ) * 'Margin'[Margin Value] / 100 * 'LostGood'[LostGood Value] / 100, 1e7 )
 		formatString: 0.00
 		displayFolder: 07 Champion (logistic)
 		lineageTag: eddf4240-1458-439f-83ac-9b862c430ef3
 
-	measure 'Review Cost LR (₹ cr)' =
-			DIVIDE ( [Flagged Loans LR] * 'ReviewCost'[ReviewCost Value], 1e7 )
+	measure 'Review Cost LR (₹ cr)' = DIVIDE ( [Flagged Loans LR] * 'ReviewCost'[ReviewCost Value], 1e7 )
 		formatString: 0.00
 		displayFolder: 07 Champion (logistic)
 		lineageTag: e2c0f90f-5444-4efb-b6c1-1b4540ce2f8c
 
-	measure 'Net Value LR (₹ cr)' =
-			[Loss Avoided LR (₹ cr)] - [Good Margin Lost LR (₹ cr)] - [Review Cost LR (₹ cr)]
+	measure 'Net Value LR (₹ cr)' = [Loss Avoided LR (₹ cr)] - [Good Margin Lost LR (₹ cr)] - [Review Cost LR (₹ cr)]
 		formatString: """₹""0.00"" cr"";""−₹""0.00"" cr"""
 		displayFolder: 07 Champion (logistic)
 		lineageTag: 58e4ed95-fdf5-4b03-8e8a-1d7fcdaa32b5
 
-	measure 'Model Value over Random LR (₹ cr)' =
-			[Net Value LR (₹ cr)] - [Net Value Random (₹ cr)]
+	measure 'Model Value over Random LR (₹ cr)' = [Net Value LR (₹ cr)] - [Net Value Random (₹ cr)]
 		formatString: """+₹""0.00"" cr"";""−₹""0.00"" cr"""
 		displayFolder: 07 Champion (logistic)
 		lineageTag: 4a2df017-d6c8-4351-8ca5-b095e73164c5
 
-	measure 'Net Value LR Red 5% (₹ cr)' =
-			CALCULATE ( [Net Value LR (₹ cr)], 'Capacity'[Capacity] = 5 )
+	measure 'Net Value LR Red 5% (₹ cr)' = CALCULATE ( [Net Value LR (₹ cr)], 'Capacity'[Capacity] = 5 )
 		formatString: """₹""0.00"" cr"";""−₹""0.00"" cr"""
 		displayFolder: 07 Champion (logistic)
 		lineageTag: cd6f82c3-e02c-4787-9e9d-83a970befcf1
 
-	measure 'Net Value LR Pilot 20% (₹ cr)' =
-			CALCULATE ( [Net Value LR (₹ cr)], 'Capacity'[Capacity] = 20 )
+	measure 'Net Value LR Pilot 20% (₹ cr)' = CALCULATE ( [Net Value LR (₹ cr)], 'Capacity'[Capacity] = 20 )
 		formatString: """₹""0.00"" cr"";""−₹""0.00"" cr"""
 		displayFolder: 07 Champion (logistic)
 		lineageTag: 6d284256-56a4-4c0d-ad55-b2496d64b506
@@ -508,8 +492,7 @@ table _Measures
 		displayFolder: KPI Status
 		lineageTag: fa21d2bd-c106-4779-9045-3d3c97289233
 
-	measure 'KPI Color Net5' =
-			SWITCH ( [KPI Status Net5], "good", "#1B7F3B", "watch", "#B26A00", "bad", "#C62828", "#6B7280" )
+	measure 'KPI Color Net5' = SWITCH ( [KPI Status Net5], "good", "#1B7F3B", "watch", "#B26A00", "bad", "#C62828", "#6B7280" )
 		displayFolder: KPI Status
 		lineageTag: 399a4793-66a6-4347-8d72-7e0e971420f4
 
@@ -519,8 +502,7 @@ table _Measures
 		displayFolder: KPI Status
 		lineageTag: ff8e8190-4cca-4f91-ac1a-429550c1edd3
 
-	measure 'KPI Color Net20' =
-			SWITCH ( [KPI Status Net20], "good", "#1B7F3B", "watch", "#B26A00", "bad", "#C62828", "#6B7280" )
+	measure 'KPI Color Net20' = SWITCH ( [KPI Status Net20], "good", "#1B7F3B", "watch", "#B26A00", "bad", "#C62828", "#6B7280" )
 		displayFolder: KPI Status
 		lineageTag: d699d13d-154a-4d3c-880a-ccca9edd6c29
 
@@ -542,120 +524,100 @@ table _Measures
 		displayFolder: KPI Status
 		lineageTag: 5e028453-4b5e-4e8c-a44c-8fe87f29e719
 
-	measure 'KPI Color OverLR' =
-			SWITCH ( [KPI Status OverLR], "good", "#1B7F3B", "watch", "#B26A00", "bad", "#C62828", "#6B7280" )
+	measure 'KPI Color OverLR' = SWITCH ( [KPI Status OverLR], "good", "#1B7F3B", "watch", "#B26A00", "bad", "#C62828", "#6B7280" )
 		displayFolder: KPI Status
 		lineageTag: f8373d80-b3e4-4f50-bfa8-6b283d67a654
 
-	measure 'KPI Action OverLR' =
-			SWITCH ( [KPI Status OverLR], "good", "▲ Beats random review", "bad", "▼ Worse than random review", "● Same as random review" )
+	measure 'KPI Action OverLR' = SWITCH ( [KPI Status OverLR], "good", "▲ Beats random review", "bad", "▼ Worse than random review", "● Same as random review" )
 		displayFolder: KPI Status
 		lineageTag: a59b1537-d930-4ab4-97cb-ef9aaef7f8c7
 
-	measure 'Band Loans' =
-			COUNTROWS ( fact_oct_scores )
+	measure 'Band Loans' = COUNTROWS ( fact_oct_scores )
 		formatString: #,##0
 		displayFolder: 08 Table display
 		lineageTag: c4d05a9e-3843-4776-9ffa-cc18847f4298
 
-	measure 'Band Defaulters' =
-			SUM ( fact_oct_scores[loan_default] )
+	measure 'Band Defaulters' = SUM ( fact_oct_scores[loan_default] )
 		formatString: #,##0
 		displayFolder: 08 Table display
 		lineageTag: 609ce15a-d5db-4878-85e2-a8af5328e2d6
 
-	measure 'Default Rate No History' =
-			CALCULATE ( [Default Rate], fact_loans[has_bureau_score] = 0 )
+	measure 'Default Rate No History' = CALCULATE ( [Default Rate], fact_loans[has_bureau_score] = 0 )
 		formatString: 0.00%
 		displayFolder: 08 Table display
 		lineageTag: 3f979d46-ff23-4ce2-9313-7711b5f53c95
 
-	measure 'Default Rate Has Score' =
-			CALCULATE ( [Default Rate], fact_loans[has_bureau_score] = 1 )
+	measure 'Default Rate Has Score' = CALCULATE ( [Default Rate], fact_loans[has_bureau_score] = 1 )
 		formatString: 0.00%
 		displayFolder: 08 Table display
 		lineageTag: cade35f2-4b68-496b-a63b-b05b5744e391
 
-	measure 'MC ROC-AUC' =
-			SUM ( ref_model_comparison[roc_auc] )
+	measure 'MC ROC-AUC' = SUM ( ref_model_comparison[roc_auc] )
 		formatString: 0.000
 		displayFolder: 08 Table display
 		lineageTag: 894e30f2-38e2-4375-b1ee-a81acfdc018f
 
-	measure 'MC PR-AUC' =
-			SUM ( ref_model_comparison[pr_auc] )
+	measure 'MC PR-AUC' = SUM ( ref_model_comparison[pr_auc] )
 		formatString: 0.000
 		displayFolder: 08 Table display
 		lineageTag: ae67f0f5-b8f2-4eec-95be-50b4b63d9645
 
-	measure 'MC Recall' =
-			SUM ( ref_model_comparison[recall_top20] )
+	measure 'MC Recall' = SUM ( ref_model_comparison[recall_top20] )
 		formatString: 0.0%
 		displayFolder: 08 Table display
 		lineageTag: c8676cf2-8c32-4438-9997-39e31982b204
 
-	measure 'MC Precision' =
-			SUM ( ref_model_comparison[precision_top20] )
+	measure 'MC Precision' = SUM ( ref_model_comparison[precision_top20] )
 		formatString: 0.0%
 		displayFolder: 08 Table display
 		lineageTag: 4af389d7-222a-4c31-b283-ffbf46997df8
 
-	measure 'MC Lift' =
-			SUM ( ref_model_comparison[lift_top20] )
+	measure 'MC Lift' = SUM ( ref_model_comparison[lift_top20] )
 		formatString: 0.00"×"
 		displayFolder: 08 Table display
 		lineageTag: d3353746-d5ce-4864-926f-d60bfdf128f7
 
-	measure 'MC Defaulters Caught' =
-			SUM ( ref_model_comparison[defaulters_caught] )
+	measure 'MC Defaulters Caught' = SUM ( ref_model_comparison[defaulters_caught] )
 		formatString: #,##0
 		displayFolder: 08 Table display
 		lineageTag: 8e6c0a48-f51b-4c39-a590-c8caa1960d6c
 
-	measure 'Cap Reviewed LR' =
-			SUM ( cap_curve_lr[n_flagged] )
+	measure 'Cap Reviewed LR' = SUM ( cap_curve_lr[n_flagged] )
 		formatString: #,##0
 		displayFolder: 08 Table display
 		lineageTag: 96e9d6fd-bcf6-4c37-9d08-766ed09c0099
 
-	measure 'Cap Caught LR' =
-			SUM ( cap_curve_lr[caught] )
+	measure 'Cap Caught LR' = SUM ( cap_curve_lr[caught] )
 		formatString: #,##0
 		displayFolder: 08 Table display
 		lineageTag: ba394bbd-cc3f-4bbc-baa9-ca1670ffc88f
 
-	measure 'Cap Recall LR' =
-			DIVIDE ( [Cap Caught LR], CALCULATE ( [Oct Defaulters], REMOVEFILTERS () ) )
+	measure 'Cap Recall LR' = DIVIDE ( [Cap Caught LR], CALCULATE ( [Oct Defaulters], REMOVEFILTERS () ) )
 		formatString: 0.0%
 		displayFolder: 08 Table display
 		lineageTag: 8129a09e-6961-47d0-9d26-ea1bac5d4a31
 
-	measure 'Cap Precision LR' =
-			DIVIDE ( [Cap Caught LR], [Cap Reviewed LR] )
+	measure 'Cap Precision LR' = DIVIDE ( [Cap Caught LR], [Cap Reviewed LR] )
 		formatString: 0.0%
 		displayFolder: 08 Table display
 		lineageTag: 22a61266-8894-45b7-bc62-97b036f23f85
 
-	measure 'Cap Good Flagged LR' =
-			[Cap Reviewed LR] - [Cap Caught LR]
+	measure 'Cap Good Flagged LR' = [Cap Reviewed LR] - [Cap Caught LR]
 		formatString: #,##0
 		displayFolder: 08 Table display
 		lineageTag: 34957e6f-0c42-4363-a606-596a25b9d3b5
 
-	measure 'Sens Net Low' =
-			SUM ( ref_sensitivity[net_cr_low] )
+	measure 'Sens Net Low' = SUM ( ref_sensitivity[net_cr_low] )
 		formatString: """₹""0.00"" cr"";""−₹""0.00"" cr"""
 		displayFolder: 08 Table display
 		lineageTag: 09b7772d-0c5f-4adb-98f5-8650acbb697c
 
-	measure 'Sens Net High' =
-			SUM ( ref_sensitivity[net_cr_high] )
+	measure 'Sens Net High' = SUM ( ref_sensitivity[net_cr_high] )
 		formatString: """₹""0.00"" cr"";""−₹""0.00"" cr"""
 		displayFolder: 08 Table display
 		lineageTag: da2cb7ac-b4d7-49b0-85f1-e534caa96158
 
-	measure 'Sens Swing' =
-			SUM ( ref_sensitivity[swing_cr] )
+	measure 'Sens Swing' = SUM ( ref_sensitivity[swing_cr] )
 		formatString: """₹""0.00"" cr"";""−₹""0.00"" cr"""
 		displayFolder: 08 Table display
 		lineageTag: 3b9d9e2e-985d-4ee4-9221-cb1defecfc77
@@ -685,8 +647,7 @@ table _Measures
 		displayFolder: KPI Status
 		lineageTag: 56ebbd78-96b2-417d-95dc-651c614f0ced
 
-	measure 'KPI Color RecallLR' =
-			SWITCH ( [KPI Status RecallLR], "good", "#1B7F3B", "watch", "#B26A00", "bad", "#C62828", "#6B7280" )
+	measure 'KPI Color RecallLR' = SWITCH ( [KPI Status RecallLR], "good", "#1B7F3B", "watch", "#B26A00", "bad", "#C62828", "#6B7280" )
 		displayFolder: KPI Status
 		lineageTag: 4ae6bdb4-3c2e-4b3e-9ff4-7359bf6fb644
 
@@ -706,8 +667,7 @@ table _Measures
 		displayFolder: KPI Status
 		lineageTag: 33c64ffb-6a19-4195-88f8-e1f3734223da
 
-	measure 'KPI Color NetLR' =
-			SWITCH ( [KPI Status NetLR], "good", "#1B7F3B", "watch", "#B26A00", "bad", "#C62828", "#6B7280" )
+	measure 'KPI Color NetLR' = SWITCH ( [KPI Status NetLR], "good", "#1B7F3B", "watch", "#B26A00", "bad", "#C62828", "#6B7280" )
 		displayFolder: KPI Status
 		lineageTag: e68c6268-4fe8-4463-add9-f6d31cfeea9b
 

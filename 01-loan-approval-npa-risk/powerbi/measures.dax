@@ -1,3 +1,7 @@
+// HISTORICAL (Day 6 hand-build reference, 7 Dec 2026). Not the source of truth any more:
+// the live measures are in 01-loan-approval-npa-risk.SemanticModel (written by model_brief_measures.py).
+// Numbers in the 'Verified 7 Dec' comments below are for the XGBoost challenger ranking; the deployed
+// champion (logistic) gives net ₹1.95 cr at 20% and −₹2.26 cr all-pessimistic. Colours are now the light BI palette.
 // =====================================================================================
 // Project 01 — Vehicle Loan Early-Default Risk (L&T) — DAX measures
 // Tables : fact_loans (all 2,33,154 loans) · fact_oct_scores (Oct 2018, 98,364 loans)
