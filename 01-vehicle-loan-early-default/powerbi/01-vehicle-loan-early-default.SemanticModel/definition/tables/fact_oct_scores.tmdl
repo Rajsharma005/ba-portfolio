@@ -1,0 +1,98 @@
+table fact_oct_scores
+	lineageTag: c4b0385e-a6dc-46ed-b541-fac3ee59e9ca
+
+	column uniqueid
+		dataType: int64
+		formatString: 0
+		lineageTag: c6d80f21-0356-4f2f-b874-44069ee981ce
+		summarizeBy: sum
+		sourceColumn: uniqueid
+
+		annotation SummarizationSetBy = Automatic
+
+	column loan_default
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ae23ae7-d1a9-4b1b-baf7-7124d9f84155
+		summarizeBy: sum
+		sourceColumn: loan_default
+
+		annotation SummarizationSetBy = Automatic
+
+	column disbursed_amount
+		dataType: int64
+		formatString: 0
+		lineageTag: 37155e7c-a567-4d4e-aeee-0c50a0b5af1e
+		summarizeBy: sum
+		sourceColumn: disbursed_amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column score_xgb
+		dataType: double
+		lineageTag: 796a5a37-ea41-48ee-a0d0-812672ea5b3e
+		summarizeBy: sum
+		sourceColumn: score_xgb
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column score_lr
+		dataType: double
+		lineageTag: 072ce64f-642e-429c-9136-f22accd87b48
+		summarizeBy: sum
+		sourceColumn: score_lr
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column score_rule
+		dataType: double
+		lineageTag: 6bfa9c12-f7b9-43e4-97ec-9e357455a04a
+		summarizeBy: sum
+		sourceColumn: score_rule
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column risk_rank
+		dataType: int64
+		formatString: 0
+		lineageTag: 511ed113-bd84-41b9-aa38-ab65ca190a81
+		summarizeBy: sum
+		sourceColumn: risk_rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column band
+		dataType: string
+		lineageTag: ded68b04-7501-4a03-a909-dab524727ab3
+		summarizeBy: none
+		sourceColumn: band
+
+		annotation SummarizationSetBy = Automatic
+
+	column risk_rank_lr
+		dataType: int64
+		formatString: 0
+		lineageTag: 1cb8b1a3-41a6-4408-aeae-e7a22460290c
+		summarizeBy: none
+		sourceColumn: risk_rank_lr
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_oct_scores = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\rajlo\OneDrive\Desktop\ba-portfolio\01-vehicle-loan-early-default\powerbi\data\fact_oct_scores.csv"),[Delimiter=",", Columns=9, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"uniqueid", Int64.Type}, {"loan_default", Int64.Type}, {"disbursed_amount", Int64.Type}, {"score_xgb", type number}, {"score_lr", type number}, {"score_rule", type number}, {"risk_rank", Int64.Type}, {"band", type text}, {"risk_rank_lr", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

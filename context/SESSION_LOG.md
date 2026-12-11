@@ -226,3 +226,10 @@ Append-only. One entry per session: date | project/day | done | decisions + reas
 - **Caught:** Day 5 "Verified Insight" in the tracker still had XGBoost numbers (₹2.00 cr, −₹2.20 cr, 12%). Reels read that column, so it is now champion: ₹1.95 cr, +₹1.19 cr vs random, +₹0.47 cr vs rule, −₹2.26 cr, 11.6%, Red 40.89%.
 - **Open:** website page, LinkedIn post, reels, YouTube long video for Project 01; P5 fairness subtitle slightly truncated.
 - **Next:** Project 2 (Telco churn) Day 1, or Project 01 publish items first (Raj's call).
+
+## 2026-12-12 ~00:40 | Project 01 · Folder rename + one project blog
+- **Raj:** one blog for the whole project (not daily); folder name should match the project.
+- **Done:** folder 01-loan-approval-npa-risk → **01-vehicle-loan-early-default** (also .pbip/.Report/.SemanticModel/.pbix names, CSV paths in TMDL, scripts, README, .gitignore, datasets.json, risk-scorer eval). blog/day1–7.md merged into **blog/blog.md** (final champion numbers only; day files remain in git history). CLAUDE.md: project-blog rule + folder naming rule.
+- **Verified after rename:** check_readme README 62/62, golden 40/40; validator 105 files 0 errors; PDF rebuilt; Desktop opened from the new path + Refresh → DAX 2,33,154 loans, 58,838 reason rows, 5 fairness rows; Brief page numbers unchanged.
+- **Learned:** OneDrive/another process held a handle on the powerbi folder, so the folder rename failed; moving the children into a new folder worked.
+- **Note for chat Claude:** older SESSION_LOG/CHAT_HANDOFF entries still say 01-loan-approval-npa-risk (append-only, not edited).

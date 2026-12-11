@@ -31,10 +31,10 @@ archive/*/data/raw/*
 !archive/*/data/raw/SOURCE.md
 
 # Project 01 clean data is ~60MB+; re-create with notebooks/03_eda.ipynb
-01-loan-approval-npa-risk/data/clean/*.csv
+01-vehicle-loan-early-default/data/clean/*.csv
 
 # Power BI fact tables are large; re-create with notebooks/07_export_powerbi.py
-01-loan-approval-npa-risk/powerbi/data/fact_*.csv
+01-vehicle-loan-early-default/powerbi/data/fact_*.csv
 
 # Power BI Project (PBIP) local caches
 **/.pbi/localSettings.json

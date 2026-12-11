@@ -1,0 +1,46 @@
+table ref_reason_summary
+	lineageTag: cb1867f3-7ee6-49ac-b233-dc496823e562
+
+	column band
+		dataType: string
+		lineageTag: dc0d57f5-363c-47c6-8f52-8bd245ca3b8e
+		summarizeBy: none
+		sourceColumn: band
+
+	column reason_group
+		dataType: string
+		lineageTag: 3d1235e8-8c1c-4583-8276-8f3299e6ff0a
+		summarizeBy: none
+		sourceColumn: reason_group
+
+	column band_loans
+		dataType: int64
+		formatString: 0
+		lineageTag: 111a7a6f-8032-4327-a469-6a69a5ca614c
+		summarizeBy: none
+		sourceColumn: band_loans
+
+	column pct_top1
+		dataType: double
+		lineageTag: 853935cb-ec9c-43ba-81f8-6c132a42a2a4
+		summarizeBy: sum
+		sourceColumn: pct_top1
+
+	column pct_top3
+		dataType: double
+		lineageTag: 80b23d70-8838-4ae2-b1da-4e92696df41c
+		summarizeBy: sum
+		sourceColumn: pct_top3
+
+	partition ref_reason_summary = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\rajlo\OneDrive\Desktop\ba-portfolio\01-vehicle-loan-early-default\powerbi\data\ref_reason_summary.csv"),[Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"band", type text}, {"reason_group", type text}, {"band_loans", Int64.Type}, {"pct_top1", type number}, {"pct_top3", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

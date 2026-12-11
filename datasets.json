@@ -1,7 +1,7 @@
 {
   "_note": "One row per project. tools/fetch_datasets.py reads this. 'heavy' = big download; fetched only when you ask for that project (--project N) so OneDrive doesn't fill up early.",
   "projects": [
-    {"n": 1,  "folder": "01-loan-approval-npa-risk",          "kaggle": "mamtadhaker/lt-vehicle-loan-default-prediction", "swap_note": "Swapped 2026-12-07 from Dream Housing loan approval (614 rows, no default label) to L&T vehicle loan default. Old work in archive/01-loan-approval-dream-housing/."},
+    {"n": 1,  "folder": "01-vehicle-loan-early-default",          "kaggle": "mamtadhaker/lt-vehicle-loan-default-prediction", "swap_note": "Swapped 2026-12-07 from Dream Housing loan approval (614 rows, no default label) to L&T vehicle loan default. Old work in archive/01-loan-approval-dream-housing/."},
     {"n": 2,  "folder": "02-customer-churn-retention",         "kaggle": "blastchar/telco-customer-churn"},
     {"n": 3,  "folder": "03-customer-segmentation-rfm",        "kaggle": "mashlyn/online-retail-ii-uci"},
     {"n": 4,  "folder": "04-market-basket",         "kaggle": "psparks/instacart-market-basket-analysis", "heavy": true},

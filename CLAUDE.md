@@ -6,7 +6,7 @@ Website: datatrenddynamics.com | Product: InsightTree (formerly ReportAI) | Sign
 
 ## 🎯 Mission
 Build an end-to-end, world-class BA portfolio: 25 Kaggle-based projects + signature projects,
-each with Excel workbook, Power BI dashboard, PDF report, case study, daily blog, evening reel,
+each with Excel workbook, Power BI dashboard, PDF report, case study, one project blog, evening reel,
 and YouTube timelapse — all live on datatrenddynamics.com.
 Milestone: 5 flagship projects live by 7 Jan 2027 (start job applications). Full plan ends ~19 Mar 2027.
 
@@ -25,9 +25,9 @@ ba-portfolio/
 ├── templates/ (powerbi_theme.json, case_study.md, blog_day.md, pdf_report.py, excel_workbook.py)
 ├── skills/    (InsightTree skill updates + golden tests)
 ├── website/   (viewer template, project pages)
-└── NN-project-name/
+└── NN-project-name/   (name = slug of the project title, e.g. 01-vehicle-loan-early-default)
     ├── data/ (raw/, clean/)   ├── notebooks/   ├── excel/   ├── powerbi/
-    ├── report/ (PDF)          ├── blog/ (day1.md…)          ├── reel/
+    ├── report/ (PDF)          ├── blog/ (blog.md)          ├── reel/
     ├── golden_tests.md        └── README.md (case study)
 
 ## 🗺️ The 25 projects (tier → days)
@@ -94,9 +94,11 @@ Day-by-day plan: trackers/BA_Portfolio_Daily_Content_Plan.xlsx (Sundays = review
   "Good" is decided by KPI direction (default rate ↑ = red; recall ↑ = green). Always pair colour with ▲▼● icon + text (colour-blind safe).
   Readability: data labels ≥ 12 pt, axis ≥ 11 pt, bar gap ≤ 30%, text contrast ≥ 4.5:1, white/very light grey canvas.
 
-## ✍️ Daily blog (15 min, end of every work session) → blog/dayN.md
-Sections: Aaj ka goal | Kya kiya (steps + snippet) | Decision log ("X kiya kyunki Y") | Galti/surprise + fix | Insight
-Decision log is the most important part — it feeds the skills. Draft it for me; I edit. Posting via my n8n workflow.
+## ✍️ Project blog (one per project, written when the project closes) → blog/blog.md
+Decided 12 Dec 2026 (Raj): one blog for the whole project, not one per day.
+Sections: Big Idea | SCQA | Safar (the 7 pipeline steps) | Decision log ("X kiya kyunki Y") | Galtiyan + fix | Insights.
+Decision log is the most important part — it feeds the skills. Final numbers only (re-checked by code). Draft it for me; I edit. Posting via my n8n workflow.
+Daily notes go to context/SESSION_LOG.md, not to the blog.
 
 ## 🤖 Skills & InsightTree (daily improvement loop, 15 min)
 InsightTree already has 11 skills: financial-analyst, customer-segmentation, pricing-strategy, growth-hacker,
@@ -123,7 +125,7 @@ A new version ships only if it passes ALL golden tests from previous projects (s
 - Confirm hosting (Wix vs Netlify/Vercel code) before building the viewer.
 
 ## 📅 Daily routine (starts after lunch, T = 0)
-T+0 → 2.5 hr pipeline step | +15 min blog | +15 min skill loop | +15 min git + tracker (Done = Yes) | evening reel | Sunday review.
+T+0 → 2.5 hr pipeline step | +15 min skill loop | +15 min git + tracker (Done = Yes) | evening reel | Sunday review.
 Note: plan dates slipped ~4 days (Day 1 of Project 1 started 7 Dec) — shift tracker dates when asked.
 
 ## 🔗 Context sync with claude.ai chat (IMPORTANT)

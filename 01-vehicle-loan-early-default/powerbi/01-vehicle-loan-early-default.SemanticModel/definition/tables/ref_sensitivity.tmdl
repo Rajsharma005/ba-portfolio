@@ -1,0 +1,71 @@
+table ref_sensitivity
+	lineageTag: 07d58f34-32e0-4004-bfef-5c25db99b626
+
+	column lever
+		dataType: string
+		lineageTag: 1737d66a-b675-4928-aa86-c9e34efb4424
+		summarizeBy: none
+		sourceColumn: lever
+
+		annotation SummarizationSetBy = Automatic
+
+	column net_cr_low
+		dataType: double
+		lineageTag: 839ae308-3baf-4c5e-b9c7-7add23b40a03
+		summarizeBy: sum
+		sourceColumn: net_cr_low
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column net_cr_high
+		dataType: double
+		lineageTag: 6172a273-bbd8-4a6f-a560-cf1eee911a29
+		summarizeBy: sum
+		sourceColumn: net_cr_high
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column swing_cr
+		dataType: double
+		lineageTag: e0338520-32ba-40e7-8bfc-f6bae08d55f7
+		summarizeBy: sum
+		sourceColumn: swing_cr
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column best_cap_pct_if_low
+		dataType: int64
+		formatString: 0
+		lineageTag: 5ddf9a49-9932-4d66-a813-3154d077e3e3
+		summarizeBy: sum
+		sourceColumn: best_cap_pct_if_low
+
+		annotation SummarizationSetBy = Automatic
+
+	column best_cap_pct_if_high
+		dataType: int64
+		formatString: 0
+		lineageTag: 1bf09971-6a73-47f9-ae69-3ca467be0c02
+		summarizeBy: sum
+		sourceColumn: best_cap_pct_if_high
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ref_sensitivity = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\rajlo\OneDrive\Desktop\ba-portfolio\01-vehicle-loan-early-default\powerbi\data\ref_sensitivity.csv"),[Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"lever", type text}, {"net_cr_low", type number}, {"net_cr_high", type number}, {"swing_cr", type number}, {"best_cap_pct_if_low", Int64.Type}, {"best_cap_pct_if_high", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,4 +1,4 @@
-<!-- risk-scorer eval set. Copied from 01-loan-approval-npa-risk/golden_tests.md (L&T, 2,33,154 rows). First copy 2026-12-07; re-synced 2026-12-11 to the logistic champion (tests 6–14). Answers verified by report/check_readme.py. -->
+<!-- risk-scorer eval set. Copied from 01-vehicle-loan-early-default/golden_tests.md (L&T, 2,33,154 rows). First copy 2026-12-07; re-synced 2026-12-11 to the logistic champion (tests 6–14). Answers verified by report/check_readme.py. -->
 # Golden Tests — Project 01 (L&T Vehicle Loan Early-Default)
 
 Verified findings with exact answers. Source: `data/raw/train.csv` (2,33,154 rows, Kaggle `mamtadhaker/lt-vehicle-loan-default-prediction`).
