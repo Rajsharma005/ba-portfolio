@@ -22,7 +22,7 @@
                     "value": "Champion: logistic scorecard · Challenger: XGBoost",
                     "textStyle": {
                       "fontSize": "15pt",
-                      "color": "#00FBFB",
+                      "color": "#1F4E79",
                       "fontWeight": "bold"
                     }
                   }
@@ -34,7 +34,7 @@
                     "value": "XGBoost is statistically better: PR-AUC +0.0109 (95% CI 0.0079–0.0137), recall@20% +0.68 pp (CI 0.29–1.12).",
                     "textStyle": {
                       "fontSize": "13pt",
-                      "color": "#F2F4F7"
+                      "color": "#1F2937"
                     }
                   }
                 ]
@@ -45,7 +45,7 @@
                     "value": "But the money gap is small: at 20% review XGBoost nets ₹2.00 cr vs logistic ₹1.95 cr (+2.5%, +163 defaulters). Explainable reason codes and simpler upkeep outweigh that.",
                     "textStyle": {
                       "fontSize": "13pt",
-                      "color": "#F2F4F7"
+                      "color": "#1F2937"
                     }
                   }
                 ]
@@ -53,10 +53,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Industry practice: creditworthiness decisions still rely mainly on traditional supervised models (EBA, Dec 2026). Swap rule: the challenger replaces the champion only after 3 months of ≥10% more net value. ₹ figures on this dashboard use the XGBoost ranking.",
+                    "value": "Industry practice: creditworthiness decisions still rely mainly on traditional supervised models (EBA, Dec 2026). Swap rule: the challenger replaces the champion only after 3 months of ≥10% more net value. Brief (page 0) uses the champion; What next shows both models.",
                     "textStyle": {
                       "fontSize": "13pt",
-                      "color": "#F2F4F7"
+                      "color": "#1F2937"
                     }
                   }
                 ]
@@ -67,7 +67,7 @@
                     "value": "Honest limits",
                     "textStyle": {
                       "fontSize": "15pt",
-                      "color": "#00FBFB",
+                      "color": "#1F4E79",
                       "fontWeight": "bold"
                     }
                   }
@@ -79,7 +79,7 @@
                     "value": "ROC-AUC 0.63 is modest: the model ranks risk, it does not predict who will default.",
                     "textStyle": {
                       "fontSize": "13pt",
-                      "color": "#F2F4F7"
+                      "color": "#1F2937"
                     }
                   }
                 ]
@@ -90,7 +90,7 @@
                     "value": "October scores were under-predicted by 2.5–4 pp per decile (base-rate drift) → scores are used for ranking only; ₹ impact comes from the backtest on actual outcomes.",
                     "textStyle": {
                       "fontSize": "13pt",
-                      "color": "#F2F4F7"
+                      "color": "#1F2937"
                     }
                   }
                 ]
@@ -101,7 +101,7 @@
                     "value": "Train PR-AUC 0.384 vs October 0.335 → mild overfit, checked on a later month.",
                     "textStyle": {
                       "fontSize": "13pt",
-                      "color": "#F2F4F7"
+                      "color": "#1F2937"
                     }
                   }
                 ]

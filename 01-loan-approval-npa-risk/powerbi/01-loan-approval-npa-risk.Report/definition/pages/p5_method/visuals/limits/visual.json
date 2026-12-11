@@ -22,7 +22,7 @@
                     "value": "Limitations",
                     "textStyle": {
                       "fontSize": "17pt",
-                      "color": "#00FBFB",
+                      "color": "#1F4E79",
                       "fontWeight": "bold"
                     }
                   }
@@ -34,7 +34,7 @@
                     "value": "Amounts are assumed to be ₹; the dataset does not say.",
                     "textStyle": {
                       "fontSize": "14pt",
-                      "color": "#F2F4F7"
+                      "color": "#1F2937"
                     }
                   }
                 ]
@@ -45,7 +45,7 @@
                     "value": "Exposure ≠ loss ≠ NPA: ₹284.79 cr is money lent to first-EMI defaulters, not money lost.",
                     "textStyle": {
                       "fontSize": "14pt",
-                      "color": "#F2F4F7"
+                      "color": "#1F2937"
                     }
                   }
                 ]
@@ -56,7 +56,7 @@
                     "value": "Only 3 months (Aug–Oct 2018); November file has no target.",
                     "textStyle": {
                       "fontSize": "14pt",
-                      "color": "#F2F4F7"
+                      "color": "#1F2937"
                     }
                   }
                 ]
@@ -67,7 +67,7 @@
                     "value": "LGD and the share of loss a review prevents are unknown → a controlled pilot decides the sign.",
                     "textStyle": {
                       "fontSize": "14pt",
-                      "color": "#F2F4F7"
+                      "color": "#1F2937"
                     }
                   }
                 ]
@@ -78,7 +78,7 @@
                     "value": "Associations, not causes: a high-LTV loan is riskier on average, not because of LTV alone.",
                     "textStyle": {
                       "fontSize": "14pt",
-                      "color": "#F2F4F7"
+                      "color": "#1F2937"
                     }
                   }
                 ]
@@ -89,7 +89,7 @@
                     "value": "Licence of the Kaggle data unclear → repo stays private until checked.",
                     "textStyle": {
                       "fontSize": "14pt",
-                      "color": "#F2F4F7"
+                      "color": "#1F2937"
                     }
                   }
                 ]

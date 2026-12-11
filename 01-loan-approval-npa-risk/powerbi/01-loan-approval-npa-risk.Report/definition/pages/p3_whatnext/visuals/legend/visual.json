@@ -19,10 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "KPI colour guide (vs benchmark)",
+                    "value": "Colour = vs benchmark",
                     "textStyle": {
-                      "fontSize": "10pt",
-                      "color": "#F2F4F7",
+                      "fontSize": "11pt",
+                      "color": "#1F2937",
                       "fontWeight": "bold"
                     }
                   }
@@ -31,10 +31,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "▲ Cyan = better than benchmark",
+                    "value": "Green = better (▼ default rate, ▲ recall / ₹)",
                     "textStyle": {
-                      "fontSize": "9pt",
-                      "color": "#00FBFB"
+                      "fontSize": "10pt",
+                      "color": "#1B7F3B"
                     }
                   }
                 ]
@@ -44,8 +44,8 @@
                   {
                     "value": "● Amber = within limits: watch",
                     "textStyle": {
-                      "fontSize": "9pt",
-                      "color": "#FFB000"
+                      "fontSize": "10pt",
+                      "color": "#B26A00"
                     }
                   }
                 ]
@@ -53,10 +53,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "▼ Coral = worse than benchmark: act",
+                    "value": "Red = worse: act (▲ default rate, ▼ ₹)",
                     "textStyle": {
-                      "fontSize": "9pt",
-                      "color": "#FF6B6B"
+                      "fontSize": "10pt",
+                      "color": "#C62828"
                     }
                   }
                 ]
@@ -64,10 +64,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Grey = no benchmark / portfolio average",
+                    "value": "Grey = no benchmark · blue = the one to look at",
                     "textStyle": {
-                      "fontSize": "9pt",
-                      "color": "#C8CDD3"
+                      "fontSize": "10pt",
+                      "color": "#6B7280"
                     }
                   }
                 ]

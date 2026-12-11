@@ -87,8 +87,12 @@ Day-by-day plan: trackers/BA_Portfolio_Daily_Content_Plan.xlsx (Sundays = review
 - Every ₹ figure lists its assumptions (unit, period). Disbursed-to-defaulters ≠ loss ≠ NPA.
 - Re-run all numbers from code before blog, reel, PDF or website.
 
-## 🎨 Brand (website + Power BI + PDF + Excel)
-Background #0A0A0A, accent electric cyan #00FBFB, glassmorphism, fonts IBM Plex Sans + JetBrains Mono.
+## 🎨 Brand vs dashboard colours (updated 11 Dec 2026, Raj's decision)
+- Website: dark brand — #0A0A0A, electric cyan #00FBFB, glassmorphism, IBM Plex Sans + JetBrains Mono.
+- Power BI dashboards + PDF: NOT the website theme. Light, data-first BI theme; colour carries business meaning:
+  good vs target/benchmark = green #1B7F3B, bad = red #C62828, watch/near = amber #B26A00, neutral/context = grey #6B7280, one highlight = dark blue #1F4E79.
+  "Good" is decided by KPI direction (default rate ↑ = red; recall ↑ = green). Always pair colour with ▲▼● icon + text (colour-blind safe).
+  Readability: data labels ≥ 12 pt, axis ≥ 11 pt, bar gap ≤ 30%, text contrast ≥ 4.5:1, white/very light grey canvas.
 
 ## ✍️ Daily blog (15 min, end of every work session) → blog/dayN.md
 Sections: Aaj ka goal | Kya kiya (steps + snippet) | Decision log ("X kiya kyunki Y") | Galti/surprise + fix | Insight

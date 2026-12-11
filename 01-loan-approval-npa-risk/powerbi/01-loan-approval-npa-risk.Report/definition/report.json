@@ -11,7 +11,7 @@
       "type": "SharedResources"
     },
     "customTheme": {
-      "name": "BA_Portfolio_Dark_Cyan.json",
+      "name": "BA_Portfolio_Light_BI.json",
       "reportVersionAtImport": {
         "visual": "2.15.0",
         "report": "3.4.0",
@@ -65,8 +65,8 @@
       "type": "RegisteredResources",
       "items": [
         {
-          "name": "BA_Portfolio_Dark_Cyan.json",
-          "path": "BA_Portfolio_Dark_Cyan.json",
+          "name": "BA_Portfolio_Light_BI.json",
+          "path": "BA_Portfolio_Light_BI.json",
           "type": "CustomTheme"
         },
         {

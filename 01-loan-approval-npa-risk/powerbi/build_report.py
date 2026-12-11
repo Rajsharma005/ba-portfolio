@@ -14,15 +14,21 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPORT = HERE / "01-loan-approval-npa-risk.Report"
-THEME_SRC = HERE.parents[1] / "templates" / "powerbi_theme.json"
-THEME_FILE = "BA_Portfolio_Dark_Cyan.json"
+THEME_SRC = HERE.parents[1] / "templates" / "powerbi_theme_light.json"   # dark version: git tag p01-dark-theme
+THEME_FILE = "BA_Portfolio_Light_BI.json"
 
 S = "https://developer.microsoft.com/json-schemas/fabric/item/report/definition"
 VC_SCHEMA = f"{S}/visualContainer/2.4.0/schema.json"
 PAGE_SCHEMA = f"{S}/page/2.1.0/schema.json"
 PAGES_SCHEMA = f"{S}/pagesMetadata/1.1.0/schema.json"
 
-GREY, CYAN, TEXT, MUTED = "#5C6673", "#00FBFB", "#F2F4F7", "#8A94A6"
+# Light, data-first BI palette (CLAUDE.md brand section, 11 Dec 2026). Colour = business meaning:
+# GOOD/BAD/WATCH only where a benchmark exists (KPI Status measures); otherwise grey + one highlight.
+PALETTE = {"canvas": "#FFFFFF", "panel": "#F6F7F9", "panel_line": "#E1E4E8", "text": "#1F2937", "muted": "#4B5563",
+           "grey": "#6B7280", "highlight": "#1F4E79", "good": "#1B7F3B", "bad": "#C62828", "watch": "#B26A00",
+           "context": "#9CA3AF"}
+GREY, HL, TEXT, MUTED = PALETTE["grey"], PALETTE["highlight"], PALETTE["text"], PALETTE["muted"]
+GOOD, BAD, WATCH = PALETTE["good"], PALETTE["bad"], PALETTE["watch"]
 M_TBL = "_Measures"
 TT_PAGE = "tt_segment"
 DT_PAGE = "dt_branch"
@@ -103,12 +109,19 @@ def highlight(col_field, value):
         "dataPoint": [
             {"properties": {"fill": color(GREY)}},
             {
-                "properties": {"fill": color(CYAN)},
+                "properties": {"fill": color(HL)},
                 "selector": {"data": [{"scopeId": {"Comparison": {
                     "ComparisonKind": 0, "Left": col_field, "Right": lit(value)["expr"]}}}]},
             },
         ]
     }
+
+
+def semantic_bars(status="Default"):
+    """Benchmark colouring: each bar takes the colour of its KPI status (vs the 21.71% portfolio average).
+    Red = worse by > 2 pp, amber = within ±2 pp, green = better by > 2 pp (KPI Color measures)."""
+    return {"dataPoint": [{"properties": {"fill": {"solid": {"color": {"expr": M(f"KPI Color {status}")}}}},
+                           "selector": {"data": [{"dataViewWildcard": {"matchingOption": 1}}]}}]}
 
 
 def grey_bars():
@@ -202,14 +215,15 @@ def card(measure, ttl, subtitle=None, font=None, wrap=False, status=True, label_
     return chart("card", {"Values": [proj(M(measure))]}, objects=objects, container=container)
 
 
-LINEAR = {"lineStyles": [{"properties": {"lineChartType": lit("linear")}}]}
+LINEAR = {"lineStyles": [{"properties": {"lineChartType": lit("linear"), "strokeWidth": {"expr": {"Literal": {"Value": "3D"}}}}}]}
 
 
 def slicer(field, ttl, mode="Dropdown", default=None, horizontal=False, sync=None):
     objects = {"data": [{"properties": {"mode": lit(mode)}}],
                "header": [{"properties": {"show": lit(False)}}],
-               "items": [{"properties": {"fontColor": color(TEXT), "background": color("#1B1F26"),
-                                         "outlineColor": color("#2A2F36")}}]}
+               "items": [{"properties": {"fontColor": color(TEXT), "background": color("#FFFFFF"),
+                                         "outlineColor": color("#C9CED6"),
+                                         "textSize": {"expr": {"Literal": {"Value": "12D"}}}}}]}
     if horizontal:
         objects["general"] = [{"properties": {"orientation": {"expr": {"Literal": {"Value": "1D"}}}}}]
         objects["selection"] = [{"properties": {"singleSelect": lit(True), "selectAllCheckboxEnabled": lit(False)}}]
@@ -255,14 +269,14 @@ def scenario_slicer():
                   horizontal=True, sync="scenario")
 
 
-def kpi_legend(size=10):
+def kpi_legend(size=11):
     """Colour index for KPI status — colour is never the only cue (icon + words)."""
     return textbox([
-        ("KPI colour guide (vs benchmark)", size + 1, TEXT, True),
-        ("▲ Cyan = better than benchmark", size, CYAN, False),
-        ("● Amber = within limits: watch", size, "#FFB000", False),
-        ("▼ Coral = worse than benchmark: act", size, "#FF6B6B", False),
-        ("Grey = no benchmark / portfolio average", size, "#C8CDD3", False)])
+        ("Colour = vs benchmark", size + 1, TEXT, True),
+        ("Green = better (▼ default rate, ▲ recall / ₹)", size, GOOD, False),
+        ("● Amber = within limits: watch", size, WATCH, False),
+        ("Red = worse: act (▲ default rate, ▼ ₹)", size, BAD, False),
+        ("Grey = no benchmark · blue = the one to look at", size, GREY, False)])
 
 
 def textbox(lines):
@@ -298,39 +312,20 @@ NO_PANEL = {"hdr", "nav", "footnote", "story", "who", "assumptions"}
 
 
 def draw_background(page, path):
-    from PIL import Image, ImageDraw, ImageFilter
+    """Light BI canvas: white page, light-grey panels with a hairline border, one thin header rule."""
+    from PIL import Image, ImageDraw
     k = 2  # supersample for smooth corners
-    W, H = page.w * k, page.h * k
-    base = Image.new("RGBA", (W, H), (10, 10, 10, 255))
-    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    g = ImageDraw.Draw(glow)
-    g.ellipse([-500 * k, -700 * k, 900 * k, 500 * k], fill=(0, 251, 251, 22))
-    g.ellipse([1400 * k, 700 * k, 2500 * k, 1600 * k], fill=(0, 251, 251, 10))
-    glow = glow.filter(ImageFilter.GaussianBlur(160 * k))
-    base = Image.alpha_composite(base, glow)
+    hexrgb = lambda h: tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
+    base = Image.new("RGB", (page.w * k, page.h * k), hexrgb(PALETTE["canvas"]))
     d = ImageDraw.Draw(base)
-    for x in range(24, page.w, 48):            # faint dot grid (24 px rhythm)
-        for y in range(108, page.h, 48):
-            d.ellipse([x * k - 1, y * k - 1, x * k + 1, y * k + 1], fill=(255, 255, 255, 10))
-    d.line([24 * k, 96 * k, (page.w - 24) * k, 96 * k], fill=(0, 251, 251, 70), width=k)  # header rule
-    panels = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    pd = ImageDraw.Draw(panels)
+    d.line([24 * k, 96 * k, (page.w - 24) * k, 96 * k], fill=hexrgb(PALETTE["highlight"]), width=2 * k)  # header rule
     for v in page.visuals:
         if v["name"] in NO_PANEL:
             continue
         q = v["position"]
         x0, y0, x1, y1 = q["x"] * k, q["y"] * k, (q["x"] + q["width"]) * k, (q["y"] + q["height"]) * k
-        r = 14 * k
-        pd.rounded_rectangle([x0, y0, x1, y1], r, fill=(20, 23, 28, 235), outline=(255, 255, 255, 22), width=k)
-        pd.line([x0 + r, y0 + k, x1 - r, y0 + k], fill=(255, 255, 255, 30), width=k)  # glass top highlight
-        if v["visual"].get("visualType") == "card":
-            pd.line([x0 + r, y1 - k, x1 - r, y1 - k], fill=(0, 251, 251, 60), width=k)  # KPI underline
-    shadow = panels.filter(ImageFilter.GaussianBlur(10 * k))
-    sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    sh.paste((0, 0, 0, 140), mask=shadow.split()[3])
-    base = Image.alpha_composite(base, sh)
-    base = Image.alpha_composite(base, panels)
-    base.resize((page.w, page.h), Image.LANCZOS).convert("RGB").save(path, optimize=True)
+        d.rounded_rectangle([x0, y0, x1, y1], 8 * k, fill=hexrgb(PALETTE["panel"]), outline=hexrgb(PALETTE["panel_line"]), width=k)
+    base.resize((page.w, page.h), Image.LANCZOS).save(path, optimize=True)
 
 
 def transparent_visual(v):
@@ -360,17 +355,17 @@ def build_pages():
            "Aug–Oct 2018 · 2,33,154 vehicle loans · first-EMI default · amounts assumed ₹")
     nav(p0)
     p0.add("story", 24, 104, 540, 300, textbox([
-        ("EXECUTIVE BRIEF", 10, CYAN, True),
-        ([("Catch ", TEXT), ("nearly 1 in 3", CYAN), (" first-EMI defaulters by checking just ", TEXT),
-          ("1 in 5", CYAN), (" new loans.", TEXT)], 27, TEXT, True),
+        ("EXECUTIVE BRIEF", 11, HL, True),
+        ([("Catch ", TEXT), ("nearly 1 in 3", HL), (" first-EMI defaulters by checking just ", TEXT),
+          ("1 in 5", HL), (" new loans.", TEXT)], 27, TEXT, True),
         ("In October, about 1 in 4 new vehicle loans (23.5%) missed the very first EMI. A risk score ranks "
          "every loan at approval, so the credit team reviews the riskiest 20% first.", 13, MUTED, False)]))
     p0.add("ask", 24, 416, 540, 176, textbox([
-        ("THE ASK", 10, CYAN, True),
+        ("THE ASK", 11, HL, True),
         ("Approve a 3-month phased pilot. Month 1: review Red loans (riskiest 5%, ~190 files a working day). "
          "Then add Amber (next 15%) if reviews don't slow disbursal.", 13, TEXT, False),
-        ("Red + Amber = riskiest 20% = 19,673 loans in October · success = net value above ₹0 and fewer "
-         "first-EMI defaults than unreviewed loans", 10, MUTED, False)]))
+        ("Red + Amber = riskiest 20% = 19,673 loans in October · GO only if the lower 95% limit of the "
+         "measured prevent rate beats break-even", 11, MUTED, False)]))
     for i, (m, t, sub) in enumerate([
         ("Default Rate", "Missed first EMI", "Aug–Oct average"),
         ("Recall Lift LR", "Lift vs random", "top 20% reviewed"),
@@ -384,31 +379,31 @@ def build_pages():
     p0.add("kpi_net20", 1656, 182, 240, 114, card("Net Value LR Pilot 20% (₹ cr)", "Full pilot · top 20%", font=22))
     p0.add("wf_net", 1408, 304, 488, 178, chart(
         "waterfallChart", {"Category": [proj(C("WF_Step", "Step"))], "Y": [proj(M("WF Value LR (₹ cr)"), "₹ cr")]},
-        objects={"sentimentColors": [{"properties": {"increaseFill": color(CYAN), "decreaseFill": color("#FF6B6B"),
-                                                     "totalFill": color("#0E8C8C")}}],
-                 "labels": [{"properties": {"show": lit(True)}}],
+        objects={"sentimentColors": [{"properties": {"increaseFill": color(GOOD), "decreaseFill": color(BAD),
+                                                     "totalFill": color(HL)}}],
+                 "labels": [{"properties": {"show": lit(True), "fontSize": {"expr": {"Literal": {"Value": "12D"}}}}}],
                  "legend": [{"properties": {"show": lit(False)}}],
                  "valueAxis": [{"properties": {"show": lit(False)}}],
                  "categoryAxis": [{"properties": {"show": lit(True), "showAxisTitle": lit(False),
-                                                  "fontSize": {"expr": {"Literal": {"Value": "9D"}}}}}]},
+                                                  "fontSize": {"expr": {"Literal": {"Value": "11D"}}}}}]},
         container=title("How the full-pilot ₹ adds up (October test month)",
                         subtitle="Left to right: loss avoided · good margin lost · review cost · net")))
     p0.add("vs_random", 1408, 490, 488, 120, card("Model Value over Random LR (₹ cr)",
                                                     "Extra vs random checks of the same loans (₹ cr)", font=22))
     p0.add("breakeven", 1408, 622, 488, 118, card("Break-even Prevent % LR", "Break-even: a review must prevent at least",
                                                    "of the loss on a defaulted loan · the pilot measures this",
-                                                   font=22, status=False, label_color="#FFB000"))
-    p0.add("who", 24, 754, 1872, 44, textbox([
-        ("Who misses the first EMI?", 15, TEXT, True),
-        ("Default rate by borrower profile, all 2,33,154 loans. ▲ coral = above the 21.7% average by 2+ pp, "
-         "● amber = near it, ▼ cyan = below. Associated with, not caused by.", 10, MUTED, False)]))
+                                                   font=22, status=False, label_color=WATCH))
+    p0.add("who", 24, 748, 1872, 58, textbox([
+        ("Who misses the first EMI?", 14, TEXT, True),
+        ("Default rate by borrower profile, all 2,33,154 loans. ▲ red = above the 21.7% average by 2+ pp, "
+         "● amber = within 2 pp, ▼ green = below. Associated with, not caused by.", 11, MUTED, False)]))
     for i in range(4):
         p0.add(f"profile{i+1}", 24 + i * 472, 806, 456, 160, svg_image(f"Profile {i+1} SVG"))
     p0.add("footnote", 24, 980, 1236, 80, textbox([
         ("First-EMI default, not NPA (90+ DPD). Exposure ≠ loss ≠ NPA. Score: logistic champion, tested out-of-time "
          "on October 2018 (98,364 loans). XGBoost challenger adds ₹0.05 cr at 20% — below the 10% swap rule (see Model). "
-         "Every number is computed from the data; levers are assumptions.", 10, MUTED, False)]))
-    p0.add("assumptions", 1278, 980, 618, 80, card("Active Assumptions", "Levers in use", font=9, wrap=True, label_color=MUTED))
+         "Every number is computed from the data; levers are assumptions.", 11, MUTED, False)]))
+    p0.add("assumptions", 1278, 980, 618, 80, card("Active Assumptions", "Levers in use", font=11, wrap=True, label_color=MUTED))
     pages.append(p0)
 
     # Page 1 — WHAT (reuses the empty page Desktop created, so nothing is deleted)
@@ -428,7 +423,7 @@ def build_pages():
         "clusteredColumnChart", {"Category": [proj(month, "Month")], "Y": [proj(M("Default Rate"))]},
         objects={"dataPoint": [
                      {"properties": {"fill": color(GREY)}},
-                     {"properties": {"fill": color(CYAN)}, "selector": {"data": [{"scopeId": {"Comparison": {
+                     {"properties": {"fill": color(HL)}, "selector": {"data": [{"scopeId": {"Comparison": {
                          "ComparisonKind": 0, "Left": month,
                          "Right": {"Literal": {"Value": "datetime'2018-10-01T00:00:00'"}}}}}]}}],
                  "labels": [{"properties": {"show": lit(True)}}]},
@@ -438,24 +433,25 @@ def build_pages():
     bureau = C("dim_bureau_band", "bureau_band")
     p1.add("bar_bureau", 766, 258, 738, 390, chart(
         "clusteredBarChart", {"Category": [proj(bureau)], "Y": [proj(M("Default Rate"))]},
-        objects={**highlight(bureau, "No history"), "labels": [{"properties": {"show": lit(True)}}]},
-        container={**title("Half the borrowers have no bureau score, and they default more: 23.13%"), **tooltip_page()},
+        objects={**semantic_bars(), "labels": [{"properties": {"show": lit(True)}}]},
+        container={**title("Half the borrowers have no bureau score, and they default more: 23.13%",
+                          subtitle="Red = above the 21.71% average by 2+ pp · amber = within 2 pp · green = below"), **tooltip_page()},
         sort=sort_by(M("Default Rate"))))
     p1.add("bar_state", 24, 666, 1480, 390, chart(
         "clusteredColumnChart", {"Category": [proj(C(FL, "state"))], "Y": [proj(M("Default Rate"))]},
-        objects=grey_bars(),
+        objects={**semantic_bars(), "labels": [{"properties": {"show": lit(True)}}]},
         container={**title("State-wise default (n ≥ 1,000) — right-click → Drill through → Branch",
-                           subtitle="Monitoring view only · state is not a model input"), **tooltip_page()},
+                           subtitle="Red / amber / green = vs the 21.71% average · monitoring only, not a model input"), **tooltip_page()},
         sort=sort_by(M("Default Rate"))),
         filter_config=min_loans_filter("f_p1_state_n"))
     for i, (col, t) in enumerate([("disbursal_month", "Month"), ("employment_type", "Employment type"),
                                   ("manufacturer_id", "Manufacturer")]):
         p1.add(f"slc{i+1}", 1522, 100 + i * 130, 374, 112, slicer(C(FL, col), t))
-    p1.add("legend", 1522, 668, 374, 130, kpi_legend(10))
+    p1.add("legend", 1522, 668, 374, 150, kpi_legend(11))
     p1.add("note", 1522, 500, 374, 150, textbox([
-        ("Exposure ≠ loss ≠ NPA", 12, CYAN, True),
+        ("Exposure ≠ loss ≠ NPA", 12, HL, True),
         ("Target = first-EMI default. Amounts are assumed to be ₹. Segments with n < 1,000 are flagged.",
-         10, MUTED, False)]))
+         11, MUTED, False)]))
     pages.append(p1)
 
     # Page 2 — WHY
@@ -471,7 +467,7 @@ def build_pages():
                  "legend": [{"properties": {"show": lit(True), "showTitle": lit(True),
                                             "titleText": lit("0 = no bureau history · 1 = has score")}}],
                  "dataPoint": [
-                     {"properties": {"fill": color(CYAN)}, "selector": {"data": [{"scopeId": {"Comparison": {
+                     {"properties": {"fill": color(HL)}, "selector": {"data": [{"scopeId": {"Comparison": {
                          "ComparisonKind": 0, "Left": C(FL, "has_bureau_score"), "Right": {"Literal": {"Value": "0L"}}}}}]}},
                      {"properties": {"fill": color(GREY)}, "selector": {"data": [{"scopeId": {"Comparison": {
                          "ComparisonKind": 0, "Left": C(FL, "has_bureau_score"), "Right": {"Literal": {"Value": "1L"}}}}}]}}]},
@@ -480,8 +476,8 @@ def build_pages():
     enq = C(FL, "enquiries_capped")
     p2.add("col_enq", 969, 100, 927, 470, chart(
         "clusteredColumnChart", {"Category": [proj(enq, "Credit enquiries")], "Y": [proj(M("Default Rate"))]},
-        objects={**highlight(enq, "4+"), "labels": [{"properties": {"show": lit(True)}}]},
-        container={**title("0 enquiries 21.07% vs 4+ 34.93%"), **tooltip_page()},
+        objects={**semantic_bars(), "labels": [{"properties": {"show": lit(True)}}]},
+        container={**title("0 enquiries 21.07% vs 4+ 34.93%", subtitle="Colour = vs the 21.71% average"), **tooltip_page()},
         sort=sort_by(enq, desc=False)))
     sig = C("ref_signal_ranking", "signal")
     p2.add("bar_signal", 24, 588, 927, 468, chart(
@@ -515,7 +511,7 @@ def build_pages():
     for i, (t, label, base) in enumerate(levers):
         p3.add(f"wi_{t.lower()}", 24, 100 + i * 158, 300, 146, slicer(C(t, t), label, mode="Single", default=base))
     for i, (m, t) in enumerate([("Flagged Loans", "Loans reviewed"), ("Defaulters Caught", "Defaulters caught"),
-                                ("Recall at Capacity", "Recall"), ("Net Value (₹ cr)", "Net value · XGBoost (₹ assumed)"),
+                                ("Recall at Capacity", "Recall"), ("Net Value (₹ cr)", "Net value · XGBoost"),
                                 ("Model Value over Random (₹ cr)", "XGBoost vs random")]):
         sub = "vs expected-value random" if m.startswith("Model Value") else None
         p3.add(f"kpi{i+1}", 342 + i * 313, 192, 299, 120, card(m, t, subtitle=sub))
@@ -525,10 +521,10 @@ def build_pages():
                             proj(M("Net Value (₹ cr)"), "Challenger (XGBoost)"),
                             proj(M("Net Value Random (₹ cr)"), "Random review")]},
         objects={"dataPoint": [
-            {"properties": {"fill": color(CYAN)}, "selector": {"metadata": f"{M_TBL}.Net Value LR (₹ cr)"}},
-            {"properties": {"fill": color("#FFB000")}, "selector": {"metadata": f"{M_TBL}.Net Value (₹ cr)"}},
-            {"properties": {"fill": color(GREY)}, "selector": {"metadata": f"{M_TBL}.Net Value Random (₹ cr)"}}],
-            "lineStyles": [{"properties": {"lineChartType": lit("linear")}},
+            {"properties": {"fill": color(HL)}, "selector": {"metadata": f"{M_TBL}.Net Value LR (₹ cr)"}},
+            {"properties": {"fill": color(GREY)}, "selector": {"metadata": f"{M_TBL}.Net Value (₹ cr)"}},
+            {"properties": {"fill": color(PALETTE["context"])}, "selector": {"metadata": f"{M_TBL}.Net Value Random (₹ cr)"}}],
+            "lineStyles": [{"properties": {"lineChartType": lit("linear"), "strokeWidth": {"expr": {"Literal": {"Value": "3D"}}}}},
                            {"properties": {"lineStyle": lit("dashed")},
                             "selector": {"metadata": f"{M_TBL}.Net Value Random (₹ cr)"}}]},
         container=title(measure="Title Page3",
@@ -540,13 +536,13 @@ def build_pages():
         container=title("Red = top 5%, Amber = next 15% (October)",
                         subtitle="Ranked by the logistic champion: the score the pilot uses"),
         sort=sort_by(M("Band Default Rate"))))
-    p3.add("legend", 900, 906, 300, 150, kpi_legend(9))
+    p3.add("legend", 900, 906, 300, 150, kpi_legend(10))
     p3.add("band_actions", 900, 694, 300, 200, textbox([
-        ("Action per band", 13, CYAN, True),
+        ("Action per band", 13, HL, True),
         ("Red → manual review before disbursal", 11, TEXT, False),
         ("Amber → document + reference check", 11, TEXT, False),
         ("Green → standard process", 11, TEXT, False),
-        ("Start with Red only (~190 files a working day); add Amber if disbursal does not slow", 10, MUTED, False)]))
+        ("Start with Red only (~190 files a working day); add Amber if disbursal does not slow", 11, MUTED, False)]))
     SEN = "ref_sensitivity"
     p3.add("tbl_sens", 1218, 694, 678, 362, chart(
         "tableEx", {"Values": [proj(C(SEN, "lever"), "Lever"), proj(SUM(SEN, "net_cr_low"), "Net ₹ cr (low)"),
@@ -568,20 +564,20 @@ def build_pages():
     mdl = C(MC, "model")
     p4.add("bar_prauc", 24, 100, 900, 430, chart(
         "clusteredBarChart", {"Category": [proj(mdl, "Model")], "Y": [proj(SUM(MC, "pr_auc"), "PR-AUC")]},
-        objects={**highlight(mdl, "D. XGBoost (tuned)"), "labels": [{"properties": {"show": lit(True)}}]},
+        objects={**highlight(mdl, "C. Logistic Regression (C=0.01)"), "labels": [{"properties": {"show": lit(True)}}]},
         container=title("PR-AUC ladder: random 0.236 → rule 0.285 → logistic 0.324 → XGBoost 0.335",
                         subtitle="Higher = better ranking of defaulters · base rate 23.5% in October"),
         sort=sort_by(mdl, desc=False)))
     p4.add("why_xgb", 942, 100, 954, 430, textbox([
-        ("Champion: logistic scorecard · Challenger: XGBoost", 15, CYAN, True),
+        ("Champion: logistic scorecard · Challenger: XGBoost", 15, HL, True),
         ("XGBoost is statistically better: PR-AUC +0.0109 (95% CI 0.0079–0.0137), recall@20% +0.68 pp "
          "(CI 0.29–1.12).", 13, TEXT, False),
         ("But the money gap is small: at 20% review XGBoost nets ₹2.00 cr vs logistic ₹1.95 cr (+2.5%, "
          "+163 defaulters). Explainable reason codes and simpler upkeep outweigh that.", 13, TEXT, False),
         ("Industry practice: creditworthiness decisions still rely mainly on traditional supervised models "
          "(EBA, Dec 2026). Swap rule: the challenger replaces the champion only after 3 months of ≥10% more "
-         "net value. ₹ figures on this dashboard use the XGBoost ranking.", 13, TEXT, False),
-        ("Honest limits", 15, CYAN, True),
+         "net value. Brief (page 0) uses the champion; What next shows both models.", 13, TEXT, False),
+        ("Honest limits", 15, HL, True),
         ("ROC-AUC 0.63 is modest: the model ranks risk, it does not predict who will default.", 13, TEXT, False),
         ("October scores were under-predicted by 2.5–4 pp per decile (base-rate drift) → scores are used "
          "for ranking only; ₹ impact comes from the backtest on actual outcomes.", 13, TEXT, False),
@@ -617,13 +613,13 @@ def build_pages():
         ("4 Model", "Train Aug–Sep, test October only (out-of-time). Random → rule → logistic → XGBoost; bootstrap CIs."),
         ("5 ₹ translation", "October backtest on actual outcomes; 5 labelled assumptions with low/base/high; break-even prevent 11.6% (logistic champion, top 20%)."),
         ("6 Dashboard", "Brief → What → Why → What next; scenario buttons; every value checked against expected_values.json."),
-        ("7 Publish", "Case study, PDF, website page, reel — headline +₹1.24 cr vs random in the October test month, never the optimistic case."),
+        ("7 Publish", "Case study, PDF, website page, reel — headline +₹1.19 cr vs random (logistic champion, October test month), never the optimistic case."),
     ]
     for i, (h, t) in enumerate(steps):
         p5.add(f"step{i+1}", 24 + (i % 4) * 468, 100 + (i // 4) * 200, 450, 182, textbox([
-            (h, 16, CYAN, True), (t, 13, TEXT, False)]))
+            (h, 16, HL, True), (t, 13, TEXT, False)]))
     p5.add("leakage", 1428, 300, 468, 182, textbox([
-        ("Leakage guard", 16, CYAN, True),
+        ("Leakage guard", 16, HL, True),
         ("No binning, encoding, threshold or tuning fitted on October rows. ID encodings only inside training folds.",
          13, TEXT, False)]))
     AS = "ref_assumptions"
@@ -634,7 +630,7 @@ def build_pages():
         container=title("Assumptions behind every ₹ number",
                         subtitle="Shares as fractions (0.25 = 25%) · review_cost in ₹ per file · no public India two-wheeler LGD found")))
     p5.add("limits", 942, 500, 954, 556, textbox([
-        ("Limitations", 17, CYAN, True),
+        ("Limitations", 17, HL, True),
         ("Amounts are assumed to be ₹; the dataset does not say.", 14, TEXT, False),
         ("Exposure ≠ loss ≠ NPA: ₹284.79 cr is money lent to first-EMI defaulters, not money lost.", 14, TEXT, False),
         ("Only 3 months (Aug–Oct 2018); November file has no target.", 14, TEXT, False),
@@ -655,8 +651,8 @@ def build_pages():
     dt.add("kpi2", 442, 100, 400, 140, card("Default Rate", "First-EMI default rate"))
     dt.add("bar_branch", 24, 258, 1872, 798, chart(
         "clusteredBarChart", {"Category": [proj(C(FL, "branch"))], "Y": [proj(M("Default Rate"))]},
-        objects={**grey_bars(), "labels": [{"properties": {"show": lit(True)}}]},
-        container={**title("Branch-wise default (n ≥ 1,000)"), **tooltip_page()},
+        objects={**semantic_bars(), "labels": [{"properties": {"show": lit(True)}}]},
+        container={**title("Branch-wise default (n ≥ 1,000)", subtitle="Red / amber / green = vs the 21.71% portfolio average"), **tooltip_page()},
         sort=sort_by(M("Default Rate"))),
         filter_config=min_loans_filter("f_dt_branch_n"))
     pages.append(dt)

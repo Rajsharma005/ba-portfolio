@@ -22,7 +22,7 @@
                     "value": "7 Publish",
                     "textStyle": {
                       "fontSize": "16pt",
-                      "color": "#00FBFB",
+                      "color": "#1F4E79",
                       "fontWeight": "bold"
                     }
                   }
@@ -31,10 +31,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Case study, PDF, website page, reel — headline +₹1.24 cr vs random in the October test month, never the optimistic case.",
+                    "value": "Case study, PDF, website page, reel — headline +₹1.19 cr vs random (logistic champion, October test month), never the optimistic case.",
                     "textStyle": {
                       "fontSize": "13pt",
-                      "color": "#F2F4F7"
+                      "color": "#1F2937"
                     }
                   }
                 ]

@@ -22,7 +22,7 @@
                     "value": "Leakage guard",
                     "textStyle": {
                       "fontSize": "16pt",
-                      "color": "#00FBFB",
+                      "color": "#1F4E79",
                       "fontWeight": "bold"
                     }
                   }
@@ -34,7 +34,7 @@
                     "value": "No binning, encoding, threshold or tuning fitted on October rows. ID encodings only inside training folds.",
                     "textStyle": {
                       "fontSize": "13pt",
-                      "color": "#F2F4F7"
+                      "color": "#1F2937"
                     }
                   }
                 ]

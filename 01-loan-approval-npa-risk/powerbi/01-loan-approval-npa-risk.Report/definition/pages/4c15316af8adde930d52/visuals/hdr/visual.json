@@ -22,7 +22,7 @@
                     "value": "About 1 in 5 borrowers misses the very first EMI (21.71%)",
                     "textStyle": {
                       "fontSize": "22pt",
-                      "color": "#F2F4F7",
+                      "color": "#1F2937",
                       "fontWeight": "bold"
                     }
                   }
@@ -34,7 +34,7 @@
                     "value": "L&T vehicle loans · Aug–Oct 2018 · first-EMI default (not NPA) · amounts assumed ₹",
                     "textStyle": {
                       "fontSize": "11pt",
-                      "color": "#8A94A6"
+                      "color": "#4B5563"
                     }
                   }
                 ]

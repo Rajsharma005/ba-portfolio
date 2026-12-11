@@ -22,7 +22,7 @@
                     "value": "5 ₹ translation",
                     "textStyle": {
                       "fontSize": "16pt",
-                      "color": "#00FBFB",
+                      "color": "#1F4E79",
                       "fontWeight": "bold"
                     }
                   }
@@ -34,7 +34,7 @@
                     "value": "October backtest on actual outcomes; 5 labelled assumptions with low/base/high; break-even prevent 11.6% (logistic champion, top 20%).",
                     "textStyle": {
                       "fontSize": "13pt",
-                      "color": "#F2F4F7"
+                      "color": "#1F2937"
                     }
                   }
                 ]

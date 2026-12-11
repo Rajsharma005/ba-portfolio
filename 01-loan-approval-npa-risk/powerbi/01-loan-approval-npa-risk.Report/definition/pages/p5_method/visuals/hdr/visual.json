@@ -22,7 +22,7 @@
                     "value": "From data to decision: 7 steps, every number from code",
                     "textStyle": {
                       "fontSize": "22pt",
-                      "color": "#F2F4F7",
+                      "color": "#1F2937",
                       "fontWeight": "bold"
                     }
                   }
@@ -34,7 +34,7 @@
                     "value": "Notebooks 01–07 · every figure on this dashboard is re-computed from the data, nothing typed by hand",
                     "textStyle": {
                       "fontSize": "11pt",
-                      "color": "#8A94A6"
+                      "color": "#4B5563"
                     }
                   }
                 ]

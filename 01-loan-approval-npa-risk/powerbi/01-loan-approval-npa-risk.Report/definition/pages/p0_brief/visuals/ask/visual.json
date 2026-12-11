@@ -21,8 +21,8 @@
                   {
                     "value": "THE ASK",
                     "textStyle": {
-                      "fontSize": "10pt",
-                      "color": "#00FBFB",
+                      "fontSize": "11pt",
+                      "color": "#1F4E79",
                       "fontWeight": "bold"
                     }
                   }
@@ -34,7 +34,7 @@
                     "value": "Approve a 3-month phased pilot. Month 1: review Red loans (riskiest 5%, ~190 files a working day). Then add Amber (next 15%) if reviews don't slow disbursal.",
                     "textStyle": {
                       "fontSize": "13pt",
-                      "color": "#F2F4F7"
+                      "color": "#1F2937"
                     }
                   }
                 ]
@@ -42,10 +42,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Red + Amber = riskiest 20% = 19,673 loans in October · success = net value above ₹0 and fewer first-EMI defaults than unreviewed loans",
+                    "value": "Red + Amber = riskiest 20% = 19,673 loans in October · GO only if the lower 95% limit of the measured prevent rate beats break-even",
                     "textStyle": {
-                      "fontSize": "10pt",
-                      "color": "#8A94A6"
+                      "fontSize": "11pt",
+                      "color": "#4B5563"
                     }
                   }
                 ]

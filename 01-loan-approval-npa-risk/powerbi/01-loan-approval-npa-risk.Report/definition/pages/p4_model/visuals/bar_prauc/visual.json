@@ -86,7 +86,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#5C6673'"
+                      "Value": "'#6B7280'"
                     }
                   }
                 }
@@ -101,7 +101,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#00FBFB'"
+                      "Value": "'#1F4E79'"
                     }
                   }
                 }
@@ -126,7 +126,7 @@
                     },
                     "Right": {
                       "Literal": {
-                        "Value": "'D. XGBoost (tuned)'"
+                        "Value": "'C. Logistic Regression (C=0.01)'"
                       }
                     }
                   }

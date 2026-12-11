@@ -99,3 +99,12 @@ Tasks for Claude Code:
 4. Footnote: "Score: logistic champion. XGBoost challenger adds ₹0.05 cr at 20% — below the 10% swap rule."
 5. Lift card: LR recall@20% 29.48% → 1.47× (verify in code). Keep Pages 3–4 showing both models.
 6. Screenshot Page 0 → report/figures, SESSION_LOG, commit, push. Then Day 7 (Excel workbook).
+
+## 2026-12-11 21:25 — Dashboard theme change (Raj's decision)
+Raj: dark website theme makes bars/values small and hard to read. Dashboards must follow BI conventions, not the website brand. CLAUDE.md brand section updated (read it).
+Tasks (Project 01 Power BI, then the template for all 25 projects via build_report.py config):
+1. Switch to a light, data-first theme (new templates/powerbi_theme_light.json): white canvas, light-grey panels, dark text; remove glass/dark backgrounds.
+2. Semantic KPI colours from the existing KPI Status measures: good = green #1B7F3B, bad = red #C62828, watch = amber #B26A00, neutral = grey #6B7280, highlight = #1F4E79. Direction-aware (default rate above average = red; recall/net value above benchmark = green). Keep ▲▼● icons + words.
+3. Bars: grey by default, green/red only where a benchmark exists (e.g. segments above the 21.7% average = red, below = green); one highlight max per visual otherwise.
+4. Readability: data labels ≥ 12 pt, axis ≥ 11 pt, titles ≥ 14 pt, bar inner padding ≤ 30%, thicker lines (3 px), contrast ≥ 4.5:1. Check at 100% zoom on a 1366×768 laptop.
+5. Re-verify numbers (no change expected), new screenshots → report/figures, SESSION_LOG, commit, push. Keep the old dark version as a git tag `p01-dark-theme` for reference.

@@ -22,7 +22,7 @@
                     "value": "6 Dashboard",
                     "textStyle": {
                       "fontSize": "16pt",
-                      "color": "#00FBFB",
+                      "color": "#1F4E79",
                       "fontWeight": "bold"
                     }
                   }
@@ -34,7 +34,7 @@
                     "value": "Brief → What → Why → What next; scenario buttons; every value checked against expected_values.json.",
                     "textStyle": {
                       "fontSize": "13pt",
-                      "color": "#F2F4F7"
+                      "color": "#1F2937"
                     }
                   }
                 ]

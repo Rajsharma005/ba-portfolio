@@ -21,8 +21,8 @@
                   {
                     "value": "EXECUTIVE BRIEF",
                     "textStyle": {
-                      "fontSize": "10pt",
-                      "color": "#00FBFB",
+                      "fontSize": "11pt",
+                      "color": "#1F4E79",
                       "fontWeight": "bold"
                     }
                   }
@@ -34,7 +34,7 @@
                     "value": "Catch ",
                     "textStyle": {
                       "fontSize": "27pt",
-                      "color": "#F2F4F7",
+                      "color": "#1F2937",
                       "fontWeight": "bold"
                     }
                   },
@@ -42,7 +42,7 @@
                     "value": "nearly 1 in 3",
                     "textStyle": {
                       "fontSize": "27pt",
-                      "color": "#00FBFB",
+                      "color": "#1F4E79",
                       "fontWeight": "bold"
                     }
                   },
@@ -50,7 +50,7 @@
                     "value": " first-EMI defaulters by checking just ",
                     "textStyle": {
                       "fontSize": "27pt",
-                      "color": "#F2F4F7",
+                      "color": "#1F2937",
                       "fontWeight": "bold"
                     }
                   },
@@ -58,7 +58,7 @@
                     "value": "1 in 5",
                     "textStyle": {
                       "fontSize": "27pt",
-                      "color": "#00FBFB",
+                      "color": "#1F4E79",
                       "fontWeight": "bold"
                     }
                   },
@@ -66,7 +66,7 @@
                     "value": " new loans.",
                     "textStyle": {
                       "fontSize": "27pt",
-                      "color": "#F2F4F7",
+                      "color": "#1F2937",
                       "fontWeight": "bold"
                     }
                   }
@@ -78,7 +78,7 @@
                     "value": "In October, about 1 in 4 new vehicle loans (23.5%) missed the very first EMI. A risk score ranks every loan at approval, so the credit team reviews the riskiest 20% first.",
                     "textStyle": {
                       "fontSize": "13pt",
-                      "color": "#8A94A6"
+                      "color": "#4B5563"
                     }
                   }
                 ]

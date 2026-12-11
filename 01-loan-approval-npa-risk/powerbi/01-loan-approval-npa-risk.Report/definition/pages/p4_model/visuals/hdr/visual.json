@@ -22,7 +22,7 @@
                     "value": "Both models find ~1.5× more defaulters than random; the simpler one is deployed",
                     "textStyle": {
                       "fontSize": "22pt",
-                      "color": "#F2F4F7",
+                      "color": "#1F2937",
                       "fontWeight": "bold"
                     }
                   }
@@ -34,7 +34,7 @@
                     "value": "October 2018 out-of-time test · 98,364 loans · 23,130 defaulters · metric = PR-AUC (imbalanced target)",
                     "textStyle": {
                       "fontSize": "11pt",
-                      "color": "#8A94A6"
+                      "color": "#4B5563"
                     }
                   }
                 ]

@@ -94,6 +94,13 @@
                   "Value": "'linear'"
                 }
               }
+            },
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "3D"
+                }
+              }
             }
           }
         }
@@ -133,7 +140,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#00FBFB'"
+                      "Value": "'#1F4E79'"
                     }
                   }
                 }
@@ -174,7 +181,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#5C6673'"
+                      "Value": "'#6B7280'"
                     }
                   }
                 }

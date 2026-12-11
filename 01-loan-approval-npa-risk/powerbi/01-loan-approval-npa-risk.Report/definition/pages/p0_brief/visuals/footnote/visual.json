@@ -21,8 +21,8 @@
                   {
                     "value": "First-EMI default, not NPA (90+ DPD). Exposure ≠ loss ≠ NPA. Score: logistic champion, tested out-of-time on October 2018 (98,364 loans). XGBoost challenger adds ₹0.05 cr at 20% — below the 10% swap rule (see Model). Every number is computed from the data; levers are assumptions.",
                     "textStyle": {
-                      "fontSize": "10pt",
-                      "color": "#8A94A6"
+                      "fontSize": "11pt",
+                      "color": "#4B5563"
                     }
                   }
                 ]

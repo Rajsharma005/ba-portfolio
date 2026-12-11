@@ -69,7 +69,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F2F4F7'"
+                      "Value": "'#1F2937'"
                     }
                   }
                 }
@@ -80,7 +80,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B1F26'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }
@@ -91,9 +91,16 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#2A2F36'"
+                      "Value": "'#C9CED6'"
                     }
                   }
+                }
+              }
+            },
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
                 }
               }
             }

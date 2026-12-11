@@ -78,10 +78,37 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#5C6673'"
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "KPI Color Default"
                     }
                   }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -123,7 +150,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Monitoring view only · state is not a model input'"
+                  "Value": "'Red / amber / green = vs the 21.71% average · monitoring only, not a model input'"
                 }
               }
             }

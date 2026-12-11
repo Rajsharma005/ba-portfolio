@@ -13,7 +13,12 @@ from pathlib import Path
 TMDL = Path(__file__).resolve().parent / "01-loan-approval-npa-risk.SemanticModel/definition/tables/_Measures.tmdl"
 
 FONT = "font-family='Segoe UI, sans-serif'"
-TXT, MUTE, CYAN, CORAL, AMBER, DIM = "%23E9EDF1", "%239AA3AD", "%2300FBFB", "%23FF6B6B", "%23FFB000", "%23646C76"
+# Light BI palette (CLAUDE.md brand section, 11 Dec 2026). SVG colours are URL-encoded (# → %23).
+# HL = the reviewed group (one highlight); GOOD/BAD/AMBER = vs benchmark; DIM = context (borrowers who pay).
+TXT, MUTE, HL, BAD, AMBER, GOOD, DIM = "%231F2937", "%234B5563", "%231F4E79", "%23C62828", "%23B26A00", "%231B7F3B", "%23BFC5CC"
+PANEL, LINE, TRACK = "%23F3F4F6", "%23D1D5DB", "%23E5E7EB"
+# KPI Color measures (plain hex): good / watch / bad / neutral
+KPI_COLORS = '"good", "#1B7F3B", "watch", "#B26A00", "bad", "#C62828", "#6B7280"'
 PERSON = "<circle cx='17' cy='9' r='7'/><path d='M3 37c0-9 6-15 14-15s14 6 14 15z'/>"
 
 MEASURES = {}
@@ -103,31 +108,31 @@ VAR svgCells =
         VAR rev = i < R
         VAR bad = IF ( rev, MOD ( i * 97, R ) < Cc, IF ( Rest > 0, MOD ( ( i - R ) * 97, Rest ) < Ms, FALSE () ) )
         RETURN
-            IF ( rev, "<rect x='" & x - 4 & "' y='" & y - 4 & "' width='42' height='46' rx='8' fill='{CYAN}' fill-opacity='0.08' stroke='{CYAN}' stroke-opacity='0.75' stroke-dasharray='4 3'/>" )
-                & "<g transform='translate(" & x & "," & y & ")' fill='" & IF ( bad, "{CORAL}", "{DIM}" ) & "'>{PERSON}</g>",
+            IF ( rev, "<rect x='" & x - 4 & "' y='" & y - 4 & "' width='42' height='46' rx='8' fill='{HL}' fill-opacity='0.07' stroke='{HL}' stroke-width='1.5' stroke-dasharray='4 3'/>" )
+                & "<g transform='translate(" & x & "," & y & ")' fill='" & IF ( bad, "{BAD}", "{DIM}" ) & "'>{PERSON}</g>",
         "", [Value], ASC )
 VAR svgCallout = "<g {FONT}>"
-    & "<rect x='496' y='104' width='280' height='108' rx='12' fill='%230F1216' stroke='%23FFFFFF' stroke-opacity='0.08'/>"
-    & "<text x='514' y='148' font-size='34' font-weight='700' fill='{CORAL}'>" & D & "</text>"
+    & "<rect x='496' y='104' width='280' height='108' rx='12' fill='{PANEL}' stroke='{LINE}'/>"
+    & "<text x='514' y='148' font-size='34' font-weight='700' fill='{BAD}'>" & D & "</text>"
     & "<text x='514' y='176' font-size='14' fill='{MUTE}'>of 100 will miss their first EMI</text>"
-    & "<rect x='496' y='224' width='280' height='108' rx='12' fill='%230F1216' stroke='{CYAN}' stroke-opacity='0.5'/>"
-    & "<text x='514' y='268' font-size='34' font-weight='700' fill='{CYAN}'>" & Cc & "</text>"
+    & "<rect x='496' y='224' width='280' height='108' rx='12' fill='{PANEL}' stroke='{HL}' stroke-width='2'/>"
+    & "<text x='514' y='268' font-size='34' font-weight='700' fill='{HL}'>" & Cc & "</text>"
     & "<text x='514' y='296' font-size='14' fill='{MUTE}'>of them sit inside the " & R & " loans</text>"
     & "<text x='514' y='316' font-size='14' fill='{MUTE}'>the score tells us to review</text>"
-    & "<rect x='496' y='344' width='280' height='108' rx='12' fill='%230F1216' stroke='%23FFFFFF' stroke-opacity='0.08'/>"
+    & "<rect x='496' y='344' width='280' height='108' rx='12' fill='{PANEL}' stroke='{LINE}'/>"
     & "<text x='514' y='388' font-size='34' font-weight='700' fill='{MUTE}'>" & Rd & "</text>"
     & "<text x='514' y='416' font-size='14' fill='{MUTE}'>is all we would find checking</text>"
     & "<text x='514' y='436' font-size='14' fill='{MUTE}'>" & R & " loans at random</text>"
-    & "<rect x='496' y='464' width='280' height='108' rx='12' fill='%230F1216' stroke='%23FFFFFF' stroke-opacity='0.08'/>"
+    & "<rect x='496' y='464' width='280' height='108' rx='12' fill='{PANEL}' stroke='{LINE}'/>"
     & "<text x='514' y='508' font-size='34' font-weight='700' fill='{AMBER}'>" & Ms & "</text>"
     & "<text x='514' y='536' font-size='14' fill='{MUTE}'>still slip through: this is</text>"
     & "<text x='514' y='556' font-size='14' fill='{MUTE}'>a filter, not a wall</text></g>"
 VAR svgHead = "<g {FONT}>"
     & "<text x='24' y='34' font-size='22' font-weight='600' fill='{TXT}'>Picture 100 new loans from October</text>"
     & "<text x='24' y='58' font-size='14' fill='{MUTE}'>Each figure is one borrower. Rounded from 98,364 October loans.</text>"
-    & "<circle cx='30' cy='84' r='6' fill='{CORAL}'/><text x='42' y='89' font-size='13' fill='{MUTE}'>Will miss first EMI</text>"
+    & "<circle cx='30' cy='84' r='6' fill='{BAD}'/><text x='42' y='89' font-size='13' fill='{MUTE}'>Will miss first EMI</text>"
     & "<circle cx='186' cy='84' r='6' fill='{DIM}'/><text x='198' y='89' font-size='13' fill='{MUTE}'>Will pay</text>"
-    & "<rect x='272' y='77' width='14' height='14' rx='3' fill='none' stroke='{CYAN}' stroke-dasharray='3 2'/><text x='294' y='89' font-size='13' fill='{CYAN}'>The " & R & " we review</text></g>"
+    & "<rect x='272' y='77' width='14' height='14' rx='3' fill='none' stroke='{HL}' stroke-dasharray='3 2'/><text x='294' y='89' font-size='13' fill='{HL}'>The " & R & " we review</text></g>"
 RETURN "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 790 620'>" & svgHead & svgCells & svgCallout & "</svg>"''',
     "06 Brief", category="ImageUrl")
 
@@ -145,7 +150,7 @@ VAR r = CALCULATE ( [Default Rate], REMOVEFILTERS ( fact_loans ), {flt} )
 VAR n = CALCULATE ( [Loans], REMOVEFILTERS ( fact_loans ), {flt} )
 VAR avgRate = [Overall Default Rate]
 VAR d = ( r - avgRate ) * 100
-VAR c = IF ( d > 2, "{CORAL}", IF ( d < -2, "{CYAN}", "{AMBER}" ) )
+VAR c = IF ( d > 2, "{BAD}", IF ( d < -2, "{GOOD}", "{AMBER}" ) )
 VAR ic = IF ( d > 2, "▲", IF ( d < -2, "▼", "●" ) )
 VAR w = 340
 VAR bw = ROUND ( MIN ( r / 0.35, 1 ) * w, 0 )
@@ -154,10 +159,10 @@ RETURN "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox=
     & "<circle cx='30' cy='40' r='26' fill='" & c & "' fill-opacity='0.15'/><g transform='translate(13,21)' fill='" & c & "'>{PERSON}</g>"
     & "<text x='72' y='30' font-size='15' fill='{TXT}'>{l1}</text><text x='72' y='50' font-size='15' fill='{TXT}'>{l2}</text>"
     & "<text x='72' y='88' font-size='28' font-weight='700' fill='" & c & "'>" & ic & " " & FORMAT ( r * 100, "0.0" ) & "%25</text>"
-    & "<rect x='72' y='100' width='" & w & "' height='8' rx='4' fill='%2322262C'/>"
+    & "<rect x='72' y='100' width='" & w & "' height='8' rx='4' fill='{TRACK}'/>"
     & "<rect x='72' y='100' width='" & bw & "' height='8' rx='4' fill='" & c & "'/>"
-    & "<line x1='" & 72 + tk & "' y1='94' x2='" & 72 + tk & "' y2='114' stroke='%23FFFFFF' stroke-opacity='0.75' stroke-width='2'/>"
-    & "<text x='72' y='134' font-size='12' fill='%238A919A'>" & FORMAT ( n, "#,##0" ) & " loans · tick = " & FORMAT ( avgRate * 100, "0.0" ) & "%25 average</text>"
+    & "<line x1='" & 72 + tk & "' y1='94' x2='" & 72 + tk & "' y2='114' stroke='{TXT}' stroke-width='2'/>"
+    & "<text x='72' y='134' font-size='13' fill='{MUTE}'>" & FORMAT ( n, "#,##0" ) & " loans · tick = " & FORMAT ( avgRate * 100, "0.0" ) & "%25 average</text>"
     & "</g></svg>"''', "06 Brief", category="ImageUrl")
 
 
@@ -192,7 +197,7 @@ SWITCH (
 )""", CH, fmt="0.00")
 for st, src, good in [("Net5", "Net Value LR Red 5% (₹ cr)", 0.1), ("Net20", "Net Value LR Pilot 20% (₹ cr)", 0.25)]:
     add(f"KPI Status {st}", f'VAR n = [{src}]\nRETURN IF ( n > {good}, "good", IF ( n < -{good}, "bad", "watch" ) )', "KPI Status")
-    add(f"KPI Color {st}", f'SWITCH ( [KPI Status {st}], "good", "#00FBFB", "watch", "#FFB000", "bad", "#FF6B6B", "#C8CDD3" )', "KPI Status")
+    add(f"KPI Color {st}", f'SWITCH ( [KPI Status {st}], {KPI_COLORS} )', "KPI Status")
 add("KPI Action Net5", f"""
 "Month 1 · " & FORMAT ( CALCULATE ( [Flagged Loans LR], 'Capacity'[Capacity] = 5 ), "#,##0" ) & " loans · "
     & SWITCH ( [KPI Status Net5], "good", "▲ pays", "watch", "● near break-even", "▼ loses money" )""", "KPI Status")
@@ -200,7 +205,10 @@ add("KPI Action Net20", f"""
 "Month 2–3 · " & FORMAT ( CALCULATE ( [Flagged Loans LR], 'Capacity'[Capacity] = 20 ), "#,##0" ) & " loans · "
     & SWITCH ( [KPI Status Net20], "good", "▲ pays", "watch", "● near break-even", "▼ loses money" )""", "KPI Status")
 add("KPI Status OverLR", 'VAR n = [Model Value over Random LR (₹ cr)]\nRETURN IF ( n > 0, "good", IF ( n < 0, "bad", "watch" ) )', "KPI Status")
-add("KPI Color OverLR", 'SWITCH ( [KPI Status OverLR], "good", "#00FBFB", "watch", "#FFB000", "bad", "#FF6B6B", "#C8CDD3" )', "KPI Status")
+add("KPI Color OverLR", f'SWITCH ( [KPI Status OverLR], {KPI_COLORS} )', "KPI Status")
+# the original four KPI colour measures (Day 6) now also come from this script, light palette
+for st in ("Default", "Recall", "Net", "Over"):
+    add(f"KPI Color {st}", f'SWITCH ( [KPI Status {st}], {KPI_COLORS} )', "KPI Status")
 add("KPI Action OverLR", 'SWITCH ( [KPI Status OverLR], "good", "▲ Beats random review", "bad", "▼ Worse than random review", "● Same as random review" )', "KPI Status")
 
 
@@ -249,6 +257,8 @@ def ensure_tables():
         t = t.replace("Columns=8,", "Columns=9,").replace('{"band", type text}}', '{"band", type text}, {"risk_rank_lr", Int64.Type}}')
         assert "Columns=9," in t and '"risk_rank_lr", Int64.Type' in t
         f.write_bytes(t.replace("\n", "\r\n").encode("utf-8"))
+    if (DEF / "cap_curve_lr.tmdl").exists():   # keep Desktop's lineageTags once the table exists
+        return _ensure_model_ref()
     src = (DEF / "cap_curve.tmdl").read_text(encoding="utf-8").replace("\r\n", "\n")
     lr = "\n".join(ln for ln in src.split("\n") if "lineageTag:" not in ln)
     lr = lr.replace("table cap_curve", "table cap_curve_lr").replace("partition cap_curve =", "partition cap_curve_lr =")
@@ -256,6 +266,10 @@ def ensure_tables():
     lr = lr.replace("/// Pre-computed", "/// Champion (logistic) version of cap_curve. Pre-computed", 1)
     assert lr.count("risk_rank_lr") == 4
     (DEF / "cap_curve_lr.tmdl").write_bytes(lr.replace("\n", "\r\n").encode("utf-8"))
+    _ensure_model_ref()
+
+
+def _ensure_model_ref():
     m = DEF.parent / "model.tmdl"
     mt = m.read_bytes().decode("utf-8")
     if "ref table cap_curve_lr" not in mt:

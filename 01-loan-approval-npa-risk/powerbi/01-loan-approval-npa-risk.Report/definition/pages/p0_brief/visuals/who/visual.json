@@ -3,10 +3,10 @@
   "name": "who",
   "position": {
     "x": 24,
-    "y": 754,
+    "y": 748,
     "z": 14000,
     "width": 1872,
-    "height": 44,
+    "height": 58,
     "tabOrder": 14000
   },
   "visual": {
@@ -21,8 +21,8 @@
                   {
                     "value": "Who misses the first EMI?",
                     "textStyle": {
-                      "fontSize": "15pt",
-                      "color": "#F2F4F7",
+                      "fontSize": "14pt",
+                      "color": "#1F2937",
                       "fontWeight": "bold"
                     }
                   }
@@ -31,10 +31,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Default rate by borrower profile, all 2,33,154 loans. ▲ coral = above the 21.7% average by 2+ pp, ● amber = near it, ▼ cyan = below. Associated with, not caused by.",
+                    "value": "Default rate by borrower profile, all 2,33,154 loans. ▲ red = above the 21.7% average by 2+ pp, ● amber = within 2 pp, ▼ green = below. Associated with, not caused by.",
                     "textStyle": {
-                      "fontSize": "10pt",
-                      "color": "#8A94A6"
+                      "fontSize": "11pt",
+                      "color": "#4B5563"
                     }
                   }
                 ]

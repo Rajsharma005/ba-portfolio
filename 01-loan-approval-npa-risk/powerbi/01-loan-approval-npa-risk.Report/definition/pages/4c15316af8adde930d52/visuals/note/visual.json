@@ -22,7 +22,7 @@
                     "value": "Exposure ≠ loss ≠ NPA",
                     "textStyle": {
                       "fontSize": "12pt",
-                      "color": "#00FBFB",
+                      "color": "#1F4E79",
                       "fontWeight": "bold"
                     }
                   }
@@ -33,8 +33,8 @@
                   {
                     "value": "Target = first-EMI default. Amounts are assumed to be ₹. Segments with n < 1,000 are flagged.",
                     "textStyle": {
-                      "fontSize": "10pt",
-                      "color": "#8A94A6"
+                      "fontSize": "11pt",
+                      "color": "#4B5563"
                     }
                   }
                 ]

@@ -171,19 +171,23 @@ table _Measures
 		displayFolder: KPI Status
 		lineageTag: 644aff9f-0718-418a-9fe6-c18ea63027f9
 
-	measure 'KPI Color Default' = SWITCH ( [KPI Status Default], "good", "#00FBFB", "watch", "#FFB000", "bad", "#FF6B6B", "#C8CDD3" )
+	measure 'KPI Color Default' =
+			SWITCH ( [KPI Status Default], "good", "#1B7F3B", "watch", "#B26A00", "bad", "#C62828", "#6B7280" )
 		displayFolder: KPI Status
 		lineageTag: afd5f82d-b3f6-4dc2-8a07-34cee484e504
 
-	measure 'KPI Color Recall' = SWITCH ( [KPI Status Recall], "good", "#00FBFB", "watch", "#FFB000", "bad", "#FF6B6B", "#C8CDD3" )
+	measure 'KPI Color Recall' =
+			SWITCH ( [KPI Status Recall], "good", "#1B7F3B", "watch", "#B26A00", "bad", "#C62828", "#6B7280" )
 		displayFolder: KPI Status
 		lineageTag: 8e921e25-2290-482f-adf1-9f27e0d1662e
 
-	measure 'KPI Color Net' = SWITCH ( [KPI Status Net], "good", "#00FBFB", "watch", "#FFB000", "bad", "#FF6B6B", "#C8CDD3" )
+	measure 'KPI Color Net' =
+			SWITCH ( [KPI Status Net], "good", "#1B7F3B", "watch", "#B26A00", "bad", "#C62828", "#6B7280" )
 		displayFolder: KPI Status
 		lineageTag: ac1a2345-c059-4185-8558-57cb3232212f
 
-	measure 'KPI Color Over' = SWITCH ( [KPI Status Over], "good", "#00FBFB", "watch", "#FFB000", "bad", "#FF6B6B", "#C8CDD3" )
+	measure 'KPI Color Over' =
+			SWITCH ( [KPI Status Over], "good", "#1B7F3B", "watch", "#B26A00", "bad", "#C62828", "#6B7280" )
 		displayFolder: KPI Status
 		lineageTag: 1587ac17-8126-43bf-a3be-4df8fe472e04
 
@@ -244,7 +248,8 @@ table _Measures
 		displayFolder: 06 Brief
 		lineageTag: 5caa4218-4bdb-434b-9eb2-31ecc1685108
 
-	measure 'Recall Lift' = DIVIDE ( [Recall at Capacity], 'Capacity'[Capacity Value] / 100 )
+	measure 'Recall Lift' =
+			DIVIDE ( [Recall at Capacity], 'Capacity'[Capacity Value] / 100 )
 		formatString: 0.00"×"
 		displayFolder: 06 Brief
 		lineageTag: 243bf29d-5055-4e45-9c3c-028dbf48c678
@@ -288,179 +293,190 @@ table _Measures
 			        VAR rev = i < R
 			        VAR bad = IF ( rev, MOD ( i * 97, R ) < Cc, IF ( Rest > 0, MOD ( ( i - R ) * 97, Rest ) < Ms, FALSE () ) )
 			        RETURN
-			            IF ( rev, "<rect x='" & x - 4 & "' y='" & y - 4 & "' width='42' height='46' rx='8' fill='%2300FBFB' fill-opacity='0.08' stroke='%2300FBFB' stroke-opacity='0.75' stroke-dasharray='4 3'/>" )
-			                & "<g transform='translate(" & x & "," & y & ")' fill='" & IF ( bad, "%23FF6B6B", "%23646C76" ) & "'><circle cx='17' cy='9' r='7'/><path d='M3 37c0-9 6-15 14-15s14 6 14 15z'/></g>",
+			            IF ( rev, "<rect x='" & x - 4 & "' y='" & y - 4 & "' width='42' height='46' rx='8' fill='%231F4E79' fill-opacity='0.07' stroke='%231F4E79' stroke-width='1.5' stroke-dasharray='4 3'/>" )
+			                & "<g transform='translate(" & x & "," & y & ")' fill='" & IF ( bad, "%23C62828", "%23BFC5CC" ) & "'><circle cx='17' cy='9' r='7'/><path d='M3 37c0-9 6-15 14-15s14 6 14 15z'/></g>",
 			        "", [Value], ASC )
 			VAR svgCallout = "<g font-family='Segoe UI, sans-serif'>"
-			    & "<rect x='496' y='104' width='280' height='108' rx='12' fill='%230F1216' stroke='%23FFFFFF' stroke-opacity='0.08'/>"
-			    & "<text x='514' y='148' font-size='34' font-weight='700' fill='%23FF6B6B'>" & D & "</text>"
-			    & "<text x='514' y='176' font-size='14' fill='%239AA3AD'>of 100 will miss their first EMI</text>"
-			    & "<rect x='496' y='224' width='280' height='108' rx='12' fill='%230F1216' stroke='%2300FBFB' stroke-opacity='0.5'/>"
-			    & "<text x='514' y='268' font-size='34' font-weight='700' fill='%2300FBFB'>" & Cc & "</text>"
-			    & "<text x='514' y='296' font-size='14' fill='%239AA3AD'>of them sit inside the " & R & " loans</text>"
-			    & "<text x='514' y='316' font-size='14' fill='%239AA3AD'>the score tells us to review</text>"
-			    & "<rect x='496' y='344' width='280' height='108' rx='12' fill='%230F1216' stroke='%23FFFFFF' stroke-opacity='0.08'/>"
-			    & "<text x='514' y='388' font-size='34' font-weight='700' fill='%239AA3AD'>" & Rd & "</text>"
-			    & "<text x='514' y='416' font-size='14' fill='%239AA3AD'>is all we would find checking</text>"
-			    & "<text x='514' y='436' font-size='14' fill='%239AA3AD'>" & R & " loans at random</text>"
-			    & "<rect x='496' y='464' width='280' height='108' rx='12' fill='%230F1216' stroke='%23FFFFFF' stroke-opacity='0.08'/>"
-			    & "<text x='514' y='508' font-size='34' font-weight='700' fill='%23FFB000'>" & Ms & "</text>"
-			    & "<text x='514' y='536' font-size='14' fill='%239AA3AD'>still slip through: this is</text>"
-			    & "<text x='514' y='556' font-size='14' fill='%239AA3AD'>a filter, not a wall</text></g>"
+			    & "<rect x='496' y='104' width='280' height='108' rx='12' fill='%23F3F4F6' stroke='%23D1D5DB'/>"
+			    & "<text x='514' y='148' font-size='34' font-weight='700' fill='%23C62828'>" & D & "</text>"
+			    & "<text x='514' y='176' font-size='14' fill='%234B5563'>of 100 will miss their first EMI</text>"
+			    & "<rect x='496' y='224' width='280' height='108' rx='12' fill='%23F3F4F6' stroke='%231F4E79' stroke-width='2'/>"
+			    & "<text x='514' y='268' font-size='34' font-weight='700' fill='%231F4E79'>" & Cc & "</text>"
+			    & "<text x='514' y='296' font-size='14' fill='%234B5563'>of them sit inside the " & R & " loans</text>"
+			    & "<text x='514' y='316' font-size='14' fill='%234B5563'>the score tells us to review</text>"
+			    & "<rect x='496' y='344' width='280' height='108' rx='12' fill='%23F3F4F6' stroke='%23D1D5DB'/>"
+			    & "<text x='514' y='388' font-size='34' font-weight='700' fill='%234B5563'>" & Rd & "</text>"
+			    & "<text x='514' y='416' font-size='14' fill='%234B5563'>is all we would find checking</text>"
+			    & "<text x='514' y='436' font-size='14' fill='%234B5563'>" & R & " loans at random</text>"
+			    & "<rect x='496' y='464' width='280' height='108' rx='12' fill='%23F3F4F6' stroke='%23D1D5DB'/>"
+			    & "<text x='514' y='508' font-size='34' font-weight='700' fill='%23B26A00'>" & Ms & "</text>"
+			    & "<text x='514' y='536' font-size='14' fill='%234B5563'>still slip through: this is</text>"
+			    & "<text x='514' y='556' font-size='14' fill='%234B5563'>a filter, not a wall</text></g>"
 			VAR svgHead = "<g font-family='Segoe UI, sans-serif'>"
-			    & "<text x='24' y='34' font-size='22' font-weight='600' fill='%23E9EDF1'>Picture 100 new loans from October</text>"
-			    & "<text x='24' y='58' font-size='14' fill='%239AA3AD'>Each figure is one borrower. Rounded from 98,364 October loans.</text>"
-			    & "<circle cx='30' cy='84' r='6' fill='%23FF6B6B'/><text x='42' y='89' font-size='13' fill='%239AA3AD'>Will miss first EMI</text>"
-			    & "<circle cx='186' cy='84' r='6' fill='%23646C76'/><text x='198' y='89' font-size='13' fill='%239AA3AD'>Will pay</text>"
-			    & "<rect x='272' y='77' width='14' height='14' rx='3' fill='none' stroke='%2300FBFB' stroke-dasharray='3 2'/><text x='294' y='89' font-size='13' fill='%2300FBFB'>The " & R & " we review</text></g>"
+			    & "<text x='24' y='34' font-size='22' font-weight='600' fill='%231F2937'>Picture 100 new loans from October</text>"
+			    & "<text x='24' y='58' font-size='14' fill='%234B5563'>Each figure is one borrower. Rounded from 98,364 October loans.</text>"
+			    & "<circle cx='30' cy='84' r='6' fill='%23C62828'/><text x='42' y='89' font-size='13' fill='%234B5563'>Will miss first EMI</text>"
+			    & "<circle cx='186' cy='84' r='6' fill='%23BFC5CC'/><text x='198' y='89' font-size='13' fill='%234B5563'>Will pay</text>"
+			    & "<rect x='272' y='77' width='14' height='14' rx='3' fill='none' stroke='%231F4E79' stroke-dasharray='3 2'/><text x='294' y='89' font-size='13' fill='%231F4E79'>The " & R & " we review</text></g>"
 			RETURN "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 790 620'>" & svgHead & svgCells & svgCallout & "</svg>"
+		dataCategory: ImageUrl
 		displayFolder: 06 Brief
 		lineageTag: e2679dad-0a57-41c3-8146-7fbaa19d14b4
-		dataCategory: ImageUrl
 
 	measure 'Profile 1 SVG' =
 			VAR r = CALCULATE ( [Default Rate], REMOVEFILTERS ( fact_loans ), fact_loans[bureau_band] = "No history", fact_loans[ltv] >= 85 )
 			VAR n = CALCULATE ( [Loans], REMOVEFILTERS ( fact_loans ), fact_loans[bureau_band] = "No history", fact_loans[ltv] >= 85 )
 			VAR avgRate = [Overall Default Rate]
 			VAR d = ( r - avgRate ) * 100
-			VAR c = IF ( d > 2, "%23FF6B6B", IF ( d < -2, "%2300FBFB", "%23FFB000" ) )
+			VAR c = IF ( d > 2, "%23C62828", IF ( d < -2, "%231B7F3B", "%23B26A00" ) )
 			VAR ic = IF ( d > 2, "▲", IF ( d < -2, "▼", "●" ) )
 			VAR w = 340
 			VAR bw = ROUND ( MIN ( r / 0.35, 1 ) * w, 0 )
 			VAR tk = ROUND ( avgRate / 0.35 * w, 0 )
 			RETURN "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 450 150'><g font-family='Segoe UI, sans-serif'>"
 			    & "<circle cx='30' cy='40' r='26' fill='" & c & "' fill-opacity='0.15'/><g transform='translate(13,21)' fill='" & c & "'><circle cx='17' cy='9' r='7'/><path d='M3 37c0-9 6-15 14-15s14 6 14 15z'/></g>"
-			    & "<text x='72' y='30' font-size='15' fill='%23E9EDF1'>No credit history and borrowed</text><text x='72' y='50' font-size='15' fill='%23E9EDF1'>85%25+ of the vehicle price</text>"
+			    & "<text x='72' y='30' font-size='15' fill='%231F2937'>No credit history and borrowed</text><text x='72' y='50' font-size='15' fill='%231F2937'>85%25+ of the vehicle price</text>"
 			    & "<text x='72' y='88' font-size='28' font-weight='700' fill='" & c & "'>" & ic & " " & FORMAT ( r * 100, "0.0" ) & "%25</text>"
-			    & "<rect x='72' y='100' width='" & w & "' height='8' rx='4' fill='%2322262C'/>"
+			    & "<rect x='72' y='100' width='" & w & "' height='8' rx='4' fill='%23E5E7EB'/>"
 			    & "<rect x='72' y='100' width='" & bw & "' height='8' rx='4' fill='" & c & "'/>"
-			    & "<line x1='" & 72 + tk & "' y1='94' x2='" & 72 + tk & "' y2='114' stroke='%23FFFFFF' stroke-opacity='0.75' stroke-width='2'/>"
-			    & "<text x='72' y='134' font-size='12' fill='%238A919A'>" & FORMAT ( n, "#,##0" ) & " loans · tick = " & FORMAT ( avgRate * 100, "0.0" ) & "%25 average</text>"
+			    & "<line x1='" & 72 + tk & "' y1='94' x2='" & 72 + tk & "' y2='114' stroke='%231F2937' stroke-width='2'/>"
+			    & "<text x='72' y='134' font-size='13' fill='%234B5563'>" & FORMAT ( n, "#,##0" ) & " loans · tick = " & FORMAT ( avgRate * 100, "0.0" ) & "%25 average</text>"
 			    & "</g></svg>"
+		dataCategory: ImageUrl
 		displayFolder: 06 Brief
 		lineageTag: b56dcbb5-5346-4f5d-866d-616af6236c85
-		dataCategory: ImageUrl
 
 	measure 'Profile 2 SVG' =
 			VAR r = CALCULATE ( [Default Rate], REMOVEFILTERS ( fact_loans ), fact_loans[any_overdue_acct] = 1 )
 			VAR n = CALCULATE ( [Loans], REMOVEFILTERS ( fact_loans ), fact_loans[any_overdue_acct] = 1 )
 			VAR avgRate = [Overall Default Rate]
 			VAR d = ( r - avgRate ) * 100
-			VAR c = IF ( d > 2, "%23FF6B6B", IF ( d < -2, "%2300FBFB", "%23FFB000" ) )
+			VAR c = IF ( d > 2, "%23C62828", IF ( d < -2, "%231B7F3B", "%23B26A00" ) )
 			VAR ic = IF ( d > 2, "▲", IF ( d < -2, "▼", "●" ) )
 			VAR w = 340
 			VAR bw = ROUND ( MIN ( r / 0.35, 1 ) * w, 0 )
 			VAR tk = ROUND ( avgRate / 0.35 * w, 0 )
 			RETURN "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 450 150'><g font-family='Segoe UI, sans-serif'>"
 			    & "<circle cx='30' cy='40' r='26' fill='" & c & "' fill-opacity='0.15'/><g transform='translate(13,21)' fill='" & c & "'><circle cx='17' cy='9' r='7'/><path d='M3 37c0-9 6-15 14-15s14 6 14 15z'/></g>"
-			    & "<text x='72' y='30' font-size='15' fill='%23E9EDF1'>Already overdue on</text><text x='72' y='50' font-size='15' fill='%23E9EDF1'>another loan</text>"
+			    & "<text x='72' y='30' font-size='15' fill='%231F2937'>Already overdue on</text><text x='72' y='50' font-size='15' fill='%231F2937'>another loan</text>"
 			    & "<text x='72' y='88' font-size='28' font-weight='700' fill='" & c & "'>" & ic & " " & FORMAT ( r * 100, "0.0" ) & "%25</text>"
-			    & "<rect x='72' y='100' width='" & w & "' height='8' rx='4' fill='%2322262C'/>"
+			    & "<rect x='72' y='100' width='" & w & "' height='8' rx='4' fill='%23E5E7EB'/>"
 			    & "<rect x='72' y='100' width='" & bw & "' height='8' rx='4' fill='" & c & "'/>"
-			    & "<line x1='" & 72 + tk & "' y1='94' x2='" & 72 + tk & "' y2='114' stroke='%23FFFFFF' stroke-opacity='0.75' stroke-width='2'/>"
-			    & "<text x='72' y='134' font-size='12' fill='%238A919A'>" & FORMAT ( n, "#,##0" ) & " loans · tick = " & FORMAT ( avgRate * 100, "0.0" ) & "%25 average</text>"
+			    & "<line x1='" & 72 + tk & "' y1='94' x2='" & 72 + tk & "' y2='114' stroke='%231F2937' stroke-width='2'/>"
+			    & "<text x='72' y='134' font-size='13' fill='%234B5563'>" & FORMAT ( n, "#,##0" ) & " loans · tick = " & FORMAT ( avgRate * 100, "0.0" ) & "%25 average</text>"
 			    & "</g></svg>"
+		dataCategory: ImageUrl
 		displayFolder: 06 Brief
 		lineageTag: bfedea9b-2e09-494d-ac17-69d25bd748ab
-		dataCategory: ImageUrl
 
 	measure 'Profile 3 SVG' =
 			VAR r = CALCULATE ( [Default Rate], REMOVEFILTERS ( fact_loans ), fact_loans[bureau_band] = "No history" )
 			VAR n = CALCULATE ( [Loans], REMOVEFILTERS ( fact_loans ), fact_loans[bureau_band] = "No history" )
 			VAR avgRate = [Overall Default Rate]
 			VAR d = ( r - avgRate ) * 100
-			VAR c = IF ( d > 2, "%23FF6B6B", IF ( d < -2, "%2300FBFB", "%23FFB000" ) )
+			VAR c = IF ( d > 2, "%23C62828", IF ( d < -2, "%231B7F3B", "%23B26A00" ) )
 			VAR ic = IF ( d > 2, "▲", IF ( d < -2, "▼", "●" ) )
 			VAR w = 340
 			VAR bw = ROUND ( MIN ( r / 0.35, 1 ) * w, 0 )
 			VAR tk = ROUND ( avgRate / 0.35 * w, 0 )
 			RETURN "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 450 150'><g font-family='Segoe UI, sans-serif'>"
 			    & "<circle cx='30' cy='40' r='26' fill='" & c & "' fill-opacity='0.15'/><g transform='translate(13,21)' fill='" & c & "'><circle cx='17' cy='9' r='7'/><path d='M3 37c0-9 6-15 14-15s14 6 14 15z'/></g>"
-			    & "<text x='72' y='30' font-size='15' fill='%23E9EDF1'>No credit bureau history</text><text x='72' y='50' font-size='15' fill='%23E9EDF1'>(new to credit)</text>"
+			    & "<text x='72' y='30' font-size='15' fill='%231F2937'>No credit bureau history</text><text x='72' y='50' font-size='15' fill='%231F2937'>(new to credit)</text>"
 			    & "<text x='72' y='88' font-size='28' font-weight='700' fill='" & c & "'>" & ic & " " & FORMAT ( r * 100, "0.0" ) & "%25</text>"
-			    & "<rect x='72' y='100' width='" & w & "' height='8' rx='4' fill='%2322262C'/>"
+			    & "<rect x='72' y='100' width='" & w & "' height='8' rx='4' fill='%23E5E7EB'/>"
 			    & "<rect x='72' y='100' width='" & bw & "' height='8' rx='4' fill='" & c & "'/>"
-			    & "<line x1='" & 72 + tk & "' y1='94' x2='" & 72 + tk & "' y2='114' stroke='%23FFFFFF' stroke-opacity='0.75' stroke-width='2'/>"
-			    & "<text x='72' y='134' font-size='12' fill='%238A919A'>" & FORMAT ( n, "#,##0" ) & " loans · tick = " & FORMAT ( avgRate * 100, "0.0" ) & "%25 average</text>"
+			    & "<line x1='" & 72 + tk & "' y1='94' x2='" & 72 + tk & "' y2='114' stroke='%231F2937' stroke-width='2'/>"
+			    & "<text x='72' y='134' font-size='13' fill='%234B5563'>" & FORMAT ( n, "#,##0" ) & " loans · tick = " & FORMAT ( avgRate * 100, "0.0" ) & "%25 average</text>"
 			    & "</g></svg>"
+		dataCategory: ImageUrl
 		displayFolder: 06 Brief
 		lineageTag: 65e5cf18-6b09-4009-b7f9-842c6e69c6be
-		dataCategory: ImageUrl
 
 	measure 'Profile 4 SVG' =
 			VAR r = CALCULATE ( [Default Rate], REMOVEFILTERS ( fact_loans ), fact_loans[bureau_band] = "Very Low" )
 			VAR n = CALCULATE ( [Loans], REMOVEFILTERS ( fact_loans ), fact_loans[bureau_band] = "Very Low" )
 			VAR avgRate = [Overall Default Rate]
 			VAR d = ( r - avgRate ) * 100
-			VAR c = IF ( d > 2, "%23FF6B6B", IF ( d < -2, "%2300FBFB", "%23FFB000" ) )
+			VAR c = IF ( d > 2, "%23C62828", IF ( d < -2, "%231B7F3B", "%23B26A00" ) )
 			VAR ic = IF ( d > 2, "▲", IF ( d < -2, "▼", "●" ) )
 			VAR w = 340
 			VAR bw = ROUND ( MIN ( r / 0.35, 1 ) * w, 0 )
 			VAR tk = ROUND ( avgRate / 0.35 * w, 0 )
 			RETURN "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 450 150'><g font-family='Segoe UI, sans-serif'>"
 			    & "<circle cx='30' cy='40' r='26' fill='" & c & "' fill-opacity='0.15'/><g transform='translate(13,21)' fill='" & c & "'><circle cx='17' cy='9' r='7'/><path d='M3 37c0-9 6-15 14-15s14 6 14 15z'/></g>"
-			    & "<text x='72' y='30' font-size='15' fill='%23E9EDF1'>Strong credit record</text><text x='72' y='50' font-size='15' fill='%23E9EDF1'>(very low-risk bureau score)</text>"
+			    & "<text x='72' y='30' font-size='15' fill='%231F2937'>Strong credit record</text><text x='72' y='50' font-size='15' fill='%231F2937'>(very low-risk bureau score)</text>"
 			    & "<text x='72' y='88' font-size='28' font-weight='700' fill='" & c & "'>" & ic & " " & FORMAT ( r * 100, "0.0" ) & "%25</text>"
-			    & "<rect x='72' y='100' width='" & w & "' height='8' rx='4' fill='%2322262C'/>"
+			    & "<rect x='72' y='100' width='" & w & "' height='8' rx='4' fill='%23E5E7EB'/>"
 			    & "<rect x='72' y='100' width='" & bw & "' height='8' rx='4' fill='" & c & "'/>"
-			    & "<line x1='" & 72 + tk & "' y1='94' x2='" & 72 + tk & "' y2='114' stroke='%23FFFFFF' stroke-opacity='0.75' stroke-width='2'/>"
-			    & "<text x='72' y='134' font-size='12' fill='%238A919A'>" & FORMAT ( n, "#,##0" ) & " loans · tick = " & FORMAT ( avgRate * 100, "0.0" ) & "%25 average</text>"
+			    & "<line x1='" & 72 + tk & "' y1='94' x2='" & 72 + tk & "' y2='114' stroke='%231F2937' stroke-width='2'/>"
+			    & "<text x='72' y='134' font-size='13' fill='%234B5563'>" & FORMAT ( n, "#,##0" ) & " loans · tick = " & FORMAT ( avgRate * 100, "0.0" ) & "%25 average</text>"
 			    & "</g></svg>"
+		dataCategory: ImageUrl
 		displayFolder: 06 Brief
 		lineageTag: 4e1e9351-f153-42b5-9c11-1ac2c647d895
-		dataCategory: ImageUrl
 
-	measure 'Flagged Loans LR' = LOOKUPVALUE ( cap_curve_lr[n_flagged], cap_curve_lr[Capacity], 'Capacity'[Capacity Value] )
+	measure 'Flagged Loans LR' =
+			LOOKUPVALUE ( cap_curve_lr[n_flagged], cap_curve_lr[Capacity], 'Capacity'[Capacity Value] )
 		formatString: #,##0
 		displayFolder: 07 Champion (logistic)
 		lineageTag: 8e7df341-c75c-4c31-9950-a1bd43b0545e
 
-	measure 'Defaulters Caught LR' = LOOKUPVALUE ( cap_curve_lr[caught], cap_curve_lr[Capacity], 'Capacity'[Capacity Value] )
+	measure 'Defaulters Caught LR' =
+			LOOKUPVALUE ( cap_curve_lr[caught], cap_curve_lr[Capacity], 'Capacity'[Capacity Value] )
 		formatString: #,##0
 		displayFolder: 07 Champion (logistic)
 		lineageTag: b62fd2c0-400a-4d42-a98e-472710afeda3
 
-	measure 'Recall at Capacity LR' = DIVIDE ( [Defaulters Caught LR], [Oct Defaulters] )
+	measure 'Recall at Capacity LR' =
+			DIVIDE ( [Defaulters Caught LR], [Oct Defaulters] )
 		formatString: 0.00%
 		displayFolder: 07 Champion (logistic)
 		lineageTag: 14e192c0-2726-44a8-b510-8f149843182e
 
-	measure 'Recall Lift LR' = DIVIDE ( [Recall at Capacity LR], 'Capacity'[Capacity Value] / 100 )
+	measure 'Recall Lift LR' =
+			DIVIDE ( [Recall at Capacity LR], 'Capacity'[Capacity Value] / 100 )
 		formatString: 0.00"×"
 		displayFolder: 07 Champion (logistic)
 		lineageTag: 64b37394-5944-45d7-a599-cf77d5bc2ae8
 
-	measure 'Loss Avoided LR (₹ cr)' = DIVIDE ( LOOKUPVALUE ( cap_curve_lr[def_amt], cap_curve_lr[Capacity], 'Capacity'[Capacity Value] ) * 'LGD'[LGD Value] / 100 * 'Prevent'[Prevent Value] / 100, 1e7 )
+	measure 'Loss Avoided LR (₹ cr)' =
+			DIVIDE ( LOOKUPVALUE ( cap_curve_lr[def_amt], cap_curve_lr[Capacity], 'Capacity'[Capacity Value] ) * 'LGD'[LGD Value] / 100 * 'Prevent'[Prevent Value] / 100, 1e7 )
 		formatString: 0.00
 		displayFolder: 07 Champion (logistic)
 		lineageTag: 16289afb-e862-4ee0-8c8d-1f8c6cf99ff8
 
-	measure 'Good Margin Lost LR (₹ cr)' = DIVIDE ( LOOKUPVALUE ( cap_curve_lr[good_amt], cap_curve_lr[Capacity], 'Capacity'[Capacity Value] ) * 'Margin'[Margin Value] / 100 * 'LostGood'[LostGood Value] / 100, 1e7 )
+	measure 'Good Margin Lost LR (₹ cr)' =
+			DIVIDE ( LOOKUPVALUE ( cap_curve_lr[good_amt], cap_curve_lr[Capacity], 'Capacity'[Capacity Value] ) * 'Margin'[Margin Value] / 100 * 'LostGood'[LostGood Value] / 100, 1e7 )
 		formatString: 0.00
 		displayFolder: 07 Champion (logistic)
 		lineageTag: eddf4240-1458-439f-83ac-9b862c430ef3
 
-	measure 'Review Cost LR (₹ cr)' = DIVIDE ( [Flagged Loans LR] * 'ReviewCost'[ReviewCost Value], 1e7 )
+	measure 'Review Cost LR (₹ cr)' =
+			DIVIDE ( [Flagged Loans LR] * 'ReviewCost'[ReviewCost Value], 1e7 )
 		formatString: 0.00
 		displayFolder: 07 Champion (logistic)
 		lineageTag: e2c0f90f-5444-4efb-b6c1-1b4540ce2f8c
 
-	measure 'Net Value LR (₹ cr)' = [Loss Avoided LR (₹ cr)] - [Good Margin Lost LR (₹ cr)] - [Review Cost LR (₹ cr)]
+	measure 'Net Value LR (₹ cr)' =
+			[Loss Avoided LR (₹ cr)] - [Good Margin Lost LR (₹ cr)] - [Review Cost LR (₹ cr)]
 		formatString: """₹""0.00"" cr"";""−₹""0.00"" cr"""
 		displayFolder: 07 Champion (logistic)
 		lineageTag: 58e4ed95-fdf5-4b03-8e8a-1d7fcdaa32b5
 
-	measure 'Model Value over Random LR (₹ cr)' = [Net Value LR (₹ cr)] - [Net Value Random (₹ cr)]
+	measure 'Model Value over Random LR (₹ cr)' =
+			[Net Value LR (₹ cr)] - [Net Value Random (₹ cr)]
 		formatString: """+₹""0.00"" cr"";""−₹""0.00"" cr"""
 		displayFolder: 07 Champion (logistic)
 		lineageTag: 4a2df017-d6c8-4351-8ca5-b095e73164c5
 
-	measure 'Net Value LR Red 5% (₹ cr)' = CALCULATE ( [Net Value LR (₹ cr)], 'Capacity'[Capacity] = 5 )
+	measure 'Net Value LR Red 5% (₹ cr)' =
+			CALCULATE ( [Net Value LR (₹ cr)], 'Capacity'[Capacity] = 5 )
 		formatString: """₹""0.00"" cr"";""−₹""0.00"" cr"""
 		displayFolder: 07 Champion (logistic)
 		lineageTag: cd6f82c3-e02c-4787-9e9d-83a970befcf1
 
-	measure 'Net Value LR Pilot 20% (₹ cr)' = CALCULATE ( [Net Value LR (₹ cr)], 'Capacity'[Capacity] = 20 )
+	measure 'Net Value LR Pilot 20% (₹ cr)' =
+			CALCULATE ( [Net Value LR (₹ cr)], 'Capacity'[Capacity] = 20 )
 		formatString: """₹""0.00"" cr"";""−₹""0.00"" cr"""
 		displayFolder: 07 Champion (logistic)
 		lineageTag: 6d284256-56a4-4c0d-ad55-b2496d64b506
@@ -489,7 +505,8 @@ table _Measures
 		displayFolder: KPI Status
 		lineageTag: fa21d2bd-c106-4779-9045-3d3c97289233
 
-	measure 'KPI Color Net5' = SWITCH ( [KPI Status Net5], "good", "#00FBFB", "watch", "#FFB000", "bad", "#FF6B6B", "#C8CDD3" )
+	measure 'KPI Color Net5' =
+			SWITCH ( [KPI Status Net5], "good", "#1B7F3B", "watch", "#B26A00", "bad", "#C62828", "#6B7280" )
 		displayFolder: KPI Status
 		lineageTag: 399a4793-66a6-4347-8d72-7e0e971420f4
 
@@ -499,7 +516,8 @@ table _Measures
 		displayFolder: KPI Status
 		lineageTag: ff8e8190-4cca-4f91-ac1a-429550c1edd3
 
-	measure 'KPI Color Net20' = SWITCH ( [KPI Status Net20], "good", "#00FBFB", "watch", "#FFB000", "bad", "#FF6B6B", "#C8CDD3" )
+	measure 'KPI Color Net20' =
+			SWITCH ( [KPI Status Net20], "good", "#1B7F3B", "watch", "#B26A00", "bad", "#C62828", "#6B7280" )
 		displayFolder: KPI Status
 		lineageTag: d699d13d-154a-4d3c-880a-ccca9edd6c29
 
@@ -521,11 +539,13 @@ table _Measures
 		displayFolder: KPI Status
 		lineageTag: 5e028453-4b5e-4e8c-a44c-8fe87f29e719
 
-	measure 'KPI Color OverLR' = SWITCH ( [KPI Status OverLR], "good", "#00FBFB", "watch", "#FFB000", "bad", "#FF6B6B", "#C8CDD3" )
+	measure 'KPI Color OverLR' =
+			SWITCH ( [KPI Status OverLR], "good", "#1B7F3B", "watch", "#B26A00", "bad", "#C62828", "#6B7280" )
 		displayFolder: KPI Status
 		lineageTag: f8373d80-b3e4-4f50-bfa8-6b283d67a654
 
-	measure 'KPI Action OverLR' = SWITCH ( [KPI Status OverLR], "good", "▲ Beats random review", "bad", "▼ Worse than random review", "● Same as random review" )
+	measure 'KPI Action OverLR' =
+			SWITCH ( [KPI Status OverLR], "good", "▲ Beats random review", "bad", "▼ Worse than random review", "● Same as random review" )
 		displayFolder: KPI Status
 		lineageTag: a59b1537-d930-4ab4-97cb-ef9aaef7f8c7
 

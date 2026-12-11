@@ -22,7 +22,7 @@
                     "value": "No single magic signal: LTV, bureau and enquiries each matter",
                     "textStyle": {
                       "fontSize": "22pt",
-                      "color": "#F2F4F7",
+                      "color": "#1F2937",
                       "fontWeight": "bold"
                     }
                   }
@@ -34,7 +34,7 @@
                     "value": "Effect sizes on all 2,33,154 loans · association, not causation",
                     "textStyle": {
                       "fontSize": "11pt",
-                      "color": "#8A94A6"
+                      "color": "#4B5563"
                     }
                   }
                 ]
