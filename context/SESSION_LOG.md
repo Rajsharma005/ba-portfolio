@@ -100,3 +100,15 @@ Append-only. One entry per session: date | project/day | done | decisions + reas
 - **Done:** build_report.py draws a 1920x1080 glass-panel background per page from the visuals' own coordinates (PIL; cyan glow, 24 px dot grid, header rule, rounded panels + shadow), registers bg_<page>.png as RegisteredResources images, sets page background (schema-verified: background.image + ResourcePackageItem), makes visuals transparent. KPI colour legend on pages 0/1/3. 87 files, 0 schema errors; verified in Desktop (Pages 0 and 3 render correctly).
 - **Reference:** Raj shared a screenshot of Bas Dohmen's video list (Downloads PDF) — titles used only as a checklist, contents not watched.
 - **Open (next sprint steps):** scenario buttons still white (off-brand); slider knob drawn at left until touched; Card(new) + reference label; SVG sparkline; trim text; screenshots → report/figures.
+
+## 2026-12-07 | Project 01 (L&T) | Paused (Raj going home)
+- **State:** sprint step 1 done + committed (c2f85be, not pushed). Working tree has Desktop-save normalised visual.json files (schema 2.15.0 / key order) — not user edits; next `build_report.py --install` regenerates them.
+- **Next step:** Sprint step 2 — Card(new) with "vs benchmark" reference label + dark/cyan scenario buttons (learn JSON via Desktop-save once; needs a 2-min no-touch window). Then steps 3–5, then Day 7.
+
+## 2026-12-11 | Project 01 (L&T) | Dashboard redesign concept + Design SOP
+- **Ask (Raj):** humanise the dashboard, far more creative storytelling (reference: an airline dashboard screenshot), English on the dashboard.
+- **Done:** HTML/PNG mockup of Page 0 at powerbi/design/concept_p0.{html,png}: headline "Catch nearly 1 in 3 first-EMI defaulters by checking just 1 in 5 new loans"; 100-borrower icon array (natural frequencies); "The ask" pilot box; ₹ bridge + break-even; 4 borrower profiles vs 21.7% average. Added Dashboard Design SOP as section 7 of context/PROCESS_SOP.md (8 steps, humanising patterns, QA checklist).
+- **Self-review fixes:** "1 in 4" was wrong for the overall 21.7% (≈ 1 in 5) → now labelled October 23.5%; "per month" → "October test month"; text contrast #6E7680 (3.9:1, fails) → #8A919A (5.6:1); "will pay" figures #3A4048 (1.7:1) → #646C76 (3.4:1).
+- **Verified (code, fact_*.csv):** per 100 Oct loans: 23.51 defaulters → 24; caught in top 20 = 7.10 → 7; random 4.70 → 5; missed 17. Precision top 20% 35.49%. Waterfall 3.21 − 0.62 − 0.59 = 2.00. Break-even prevent rate 11.3% (base). Profiles: no history & LTV ≥85 29.60% (n 16,160); any overdue account 27.12% (27,243); no history 23.13% (1,16,950); very-low-risk bureau 15.81% (50,728); self-employed 22.77%, salaried 20.35%.
+- **Decisions:** keep dark brand (CLAUDE.md) over the reference's light theme; borrow its hero + callout + icon-chip + pill ideas, reject smoothed curves / donut / "2K" rounding / decorative photo.
+- **Open:** Raj to run a 10-second stakeholder test on the mockup; then build Page 0 in Power BI (icon array via DAX SVG), then other pages in English. Schedule: redesign ≈ 1–1.5 days; Day 7 shifts.
