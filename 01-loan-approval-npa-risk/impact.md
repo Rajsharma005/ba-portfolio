@@ -62,7 +62,7 @@ XGBoost minus random: ₹0.82 / ₹1.22 / ₹1.60 cr. XGBoost minus rule: ₹0.3
 
 - **LGD and prevent dominate.** Each moves the 20% result by about ₹3.80 cr; the other three levers move it by less than ₹1 cr.
 - **All levers pessimistic:** reviewing the top 20% **loses ₹2.20 cr**, and the best choice is to review nobody. **All optimistic:** it gains ₹8.18 cr.
-- **Break-even:** with other levers at base, review at 20% pays as long as it prevents **≥ 12%** of a flagged defaulter's loss.
+- **Break-even:** with other levers at base, review at 20% pays as long as it prevents **≥ 12%** of a flagged defaulter's loss (XGBoost ranking, Day 5). With the deployed logistic champion it is **≥ 11.6%** at 20% and **≥ 9.4%** for Red 5% (`notebooks/08_pilot_power.py`).
 - Under base assumptions the net curve peaks at reviewing **76%** of loans (₹4.20 cr). Even random review is positive in the base case, which tells us the assumptions, not the model, set the "how much" answer. That is why the capacity must come from a pilot.
 
 ## Decision rules (rank within each month; no cutoff tuned on October)
@@ -82,9 +82,23 @@ XGBoost minus random: ₹0.82 / ₹1.22 / ₹1.60 cr. XGBoost minus rule: ₹0.3
 
 Amber is mostly **new-to-credit** (66.87% without bureau history) with high LTV. This is the segment where the bureau score cannot help and LTV is the lever (Day 2: no-history default 14.28% at LTV ≤60 vs 29.69% at 85–90).
 
+## Pilot power: is one month enough? (`notebooks/08_pilot_power.py` → `data/pilot_power.json`)
+Design: each month the champion ranks new loans; files in the pilot band are split **50/50 at random** into *reviewed* vs *standard*. Outcome = first-EMI default, counted for every randomised file (intention-to-treat). Test: two-sided two-proportion z-test, α = 0.05, power = 80%. Volumes are October 2018 in this dataset; the lender's real volume will differ.
+
+| Pilot | Files / month | Default rate (no review) | Break-even prevent | Files per arm to detect break-even | Months needed | Smallest drop detectable after 1 / 2 / 3 months |
+|---|---|---|---|---|---|---|
+| 🔴 Red 5% (month 1) | 4,918 | 40.89% | 9.37% | 2,543 | 1.03 | 9.53% / 6.75% / 5.52% |
+| 🔴+🟠 Red + Amber 20% | 19,673 | 34.66% | 11.58% | 2,144 | 0.22 | 5.45% / 3.86% / 3.16% |
+
+- **Red alone needs just over one month** (2,543 files per arm vs 2,459 available) to detect the break-even effect, so month 1 is a warm-up and the verdict comes after **month 2**.
+- **Red + Amber detects the break-even effect within the first month.** Months 2–3 are for checking that the effect holds, and for later DPD, not for sample size.
+- If the true prevent rate is the base 30%, it shows up with only 236 (Red) / 301 (Red + Amber) files per arm.
+- **Assumption:** a review that prevents x% of a defaulter's loss is tested as an x% relative drop in the default rate. If reviews work by lowering the loss on loans that still default (e.g. a lower LTV), the default-rate test understates them, so track ₹ loss per file as a second outcome.
+- Cross-check: Cohen's h formula gives 2,542 / 2,142 per arm (same answer).
+
 ## Recommendations
 1. **Deploy a monthly ranked queue.** Score each month's applications and send the top 20% for review (Red + Amber). A rank-based queue keeps the workload fixed even when the default rate drifts (Day 4).
-2. **Run a controlled pilot for 2–3 months.** Randomly split Red + Amber files into "reviewed" and "standard" groups. Compare first-EMI default and later DPD between the two. This measures the real *prevent* rate, which must be **≥ 12%** for 20% review to pay under base assumptions.
+2. **Run a controlled pilot for 2–3 months.** Randomly split Red + Amber files into "reviewed" and "standard" groups. Compare first-EMI default and later DPD between the two. This measures the real *prevent* rate, which must be **≥ 11.6%** (logistic champion) for 20% review to pay under base assumptions. Sample size: see *Pilot power* below.
 3. **Test an LTV cap for new-to-credit applicants inside the pilot**, e.g. a maximum LTV of 80 for "No bureau history". It is association-based, so test it before making it policy.
 4. **Monitor and refresh.** Track the monthly default rate, score drift and calibration (October was under-predicted by about 2.5–4 pp). Retrain quarterly. Keep the state/branch views as monitoring only.
 5. **Fairness guardrail.** Age, pincode and employee code stay out of the model. Report default and flag rates by age band monthly.

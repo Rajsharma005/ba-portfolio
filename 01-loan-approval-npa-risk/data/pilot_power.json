@@ -1,0 +1,36 @@
+{
+  "alpha": 0.05,
+  "power": 0.8,
+  "split": "50/50",
+  "volume_source": "October 2018, this dataset",
+  "pilots": {
+    "Red 5% (month 1)": {
+      "files_per_month": 4918,
+      "baseline_default_rate": 0.4089,
+      "break_even_prevent": 0.0937,
+      "n_per_arm_to_detect_break_even": 2543,
+      "months_to_detect_break_even": 1.03,
+      "n_per_arm_to_detect_base_prevent_30pct": 236,
+      "months_to_detect_base_prevent": 0.1,
+      "mde_relative_after_months": {
+        "1": 0.0953,
+        "2": 0.0675,
+        "3": 0.0552
+      }
+    },
+    "Red + Amber 20% (full pilot)": {
+      "files_per_month": 19673,
+      "baseline_default_rate": 0.3466,
+      "break_even_prevent": 0.1158,
+      "n_per_arm_to_detect_break_even": 2144,
+      "months_to_detect_break_even": 0.22,
+      "n_per_arm_to_detect_base_prevent_30pct": 301,
+      "months_to_detect_base_prevent": 0.03,
+      "mde_relative_after_months": {
+        "1": 0.0545,
+        "2": 0.0386,
+        "3": 0.0316
+      }
+    }
+  }
+}

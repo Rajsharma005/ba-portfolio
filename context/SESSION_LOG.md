@@ -147,3 +147,10 @@ Append-only. One entry per session: date | project/day | done | decisions + reas
 - **Done:** band in 07_export_powerbi.py now cut on risk_rank_lr (5% / 15%). Page 3 band table subtitle "Ranked by the logistic champion". impact.md: champion band table added under the XGB one; DASHBOARD_SPEC updated; expected_values.json regenerated.
 - **Verified (Python = DAX):** Red 4,918 · 40.89% · 2,011 defaulters (= LR caught at 5%) · Amber 14,755 · 32.58% · 4,807 (Red+Amber 6,818 = LR caught at 20%) · Green 78,691 · 20.73%. Median LTV 83.9 / 82.0 / 74.7; no bureau history 34.49% / 66.34% / 48.63%. Same code reproduces the old XGB table exactly (42.62/33.11/20.52, LTV 82.4, 29.89%).
 - **Next:** Day 7 — Raj asked why Excel is needed before starting it.
+
+## 2026-12-11 ~17:40 | Project 01 · Day 7 (start)
+- **Decision:** Excel workbook SKIPPED for Project 01 (Raj chose option 2). Reason: no new insight; every number is already reproducible in Python + Power BI. Note: CLAUDE.md still lists Excel as a per-project deliverable, so the website Excel tab stays empty for P01 unless revisited.
+- **Done:** pilot power calc → `notebooks/08_pilot_power.py`, `data/pilot_power.json`, new "Pilot power" section in impact.md; break-even text aligned to the champion (11.6% at 20%, 9.4% Red 5%).
+- **Verified numbers** (α 0.05 two-sided, power 80%, 50/50 split, Oct volumes): Red 5%: p0 40.89%, break-even 9.37%, 2,543/arm, 1.03 months, MDE 9.53/6.75/5.52% after 1/2/3 months. Red+Amber 20%: p0 34.66%, break-even 11.58%, 2,144/arm, 0.22 months, MDE 5.45/3.86/3.16%. Cohen's h cross-check 2,542 / 2,142.
+- **Open:** "prevent" mapped as relative default-rate drop (assumption stated); track ₹ loss per file as a second outcome.
+- **Next:** INTERVIEW_PREP.md → 5–6 page PDF → README case study → trackers.
