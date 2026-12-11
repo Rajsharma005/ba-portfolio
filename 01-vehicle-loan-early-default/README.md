@@ -7,7 +7,7 @@
 | Deliverable | Where |
 |---|---|
 | 6-page PDF report | [`report/Project01_Vehicle_Loan_Early_Default_Report.pdf`](report/Project01_Vehicle_Loan_Early_Default_Report.pdf) |
-| Power BI dashboard (6 pages + drill-through + tooltip) | [`powerbi/`](powerbi/) (PBIP, rebuilt by `build_report.py`) · screenshots in [`report/figures/`](report/figures/) |
+| Power BI dashboard (7 pages + drill-through + tooltip) | [`powerbi/`](powerbi/) (PBIP, rebuilt by `build_report.py`) · screenshots in [`report/figures/`](report/figures/) |
 | ₹ impact, sensitivity and pilot design | [`impact.md`](impact.md) |
 | Verified findings with exact answers | [`golden_tests.md`](golden_tests.md) |
 | Interview Q&A | [`INTERVIEW_PREP.md`](INTERVIEW_PREP.md) |
