@@ -21,7 +21,7 @@
                   {
                     "value": "4 Model",
                     "textStyle": {
-                      "fontSize": "14pt",
+                      "fontSize": "16pt",
                       "color": "#00FBFB",
                       "fontWeight": "bold"
                     }
@@ -33,7 +33,7 @@
                   {
                     "value": "Train Aug–Sep, test October only (out-of-time). Random → rule → logistic → XGBoost; bootstrap CIs.",
                     "textStyle": {
-                      "fontSize": "11pt",
+                      "fontSize": "13pt",
                       "color": "#F2F4F7"
                     }
                   }

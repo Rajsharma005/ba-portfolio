@@ -21,7 +21,7 @@
                   {
                     "value": "3 EDA",
                     "textStyle": {
-                      "fontSize": "14pt",
+                      "fontSize": "16pt",
                       "color": "#00FBFB",
                       "fontWeight": "bold"
                     }
@@ -33,7 +33,7 @@
                   {
                     "value": "Signals ranked by effect size with n ≥ 1,000 (p ≈ 0 at this size). Age, pincode, employee ID not used as drivers.",
                     "textStyle": {
-                      "fontSize": "11pt",
+                      "fontSize": "13pt",
                       "color": "#F2F4F7"
                     }
                   }

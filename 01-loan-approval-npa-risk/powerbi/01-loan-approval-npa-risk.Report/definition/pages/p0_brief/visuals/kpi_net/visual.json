@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "kpi_net",
   "position": {
-    "x": 1278,
-    "y": 376,
-    "z": 8000,
-    "width": 300,
-    "height": 130,
-    "tabOrder": 8000
+    "x": 1408,
+    "y": 182,
+    "z": 9000,
+    "width": 488,
+    "height": 114,
+    "tabOrder": 9000
   },
   "visual": {
     "visualType": "card",
@@ -73,6 +73,13 @@
                   }
                 }
               }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "24D"
+                }
+              }
             }
           }
         }
@@ -92,7 +99,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Net value @20%'"
+                  "Value": "'What it is worth (₹ cr, October test month)'"
                 }
               }
             }

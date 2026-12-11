@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Top 20% review: XGBoost random se ≈ ₹1.2 cr/month behtar (base, ₹ assumed)",
+                    "value": "Reviewing the top 20% beats random checks by ₹1.24 cr in the October test month",
                     "textStyle": {
                       "fontSize": "22pt",
                       "color": "#F2F4F7",
@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Review tabhi faayda deta hai jab prevent ≥ 12% · October 2018 backtest on actual outcomes",
+                    "value": "Base levers, ₹ assumed · pays only if a review prevents ≥ 11.3% of the loss · backtest on actual October outcomes",
                     "textStyle": {
                       "fontSize": "11pt",
                       "color": "#8A94A6"

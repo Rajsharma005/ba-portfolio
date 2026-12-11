@@ -169,7 +169,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bureau, enquiries, LTV ka gap 12–14 pp'"
+                  "Value": "'Bureau, enquiries and LTV each open a 12–14 pp default gap'"
                 }
               }
             }

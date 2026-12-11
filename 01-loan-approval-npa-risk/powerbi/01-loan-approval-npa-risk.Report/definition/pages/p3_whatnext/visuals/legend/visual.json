@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "KPI colour guide (benchmark ke hisaab se)",
+                    "value": "KPI colour guide (vs benchmark)",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#F2F4F7",
@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "▲ Cyan = benchmark se behtar",
+                    "value": "▲ Cyan = better than benchmark",
                     "textStyle": {
                       "fontSize": "9pt",
                       "color": "#00FBFB"
@@ -42,7 +42,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "● Amber = limit ke andar — dhyan do",
+                    "value": "● Amber = within limits: watch",
                     "textStyle": {
                       "fontSize": "9pt",
                       "color": "#FFB000"
@@ -53,7 +53,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "▼ Coral = benchmark se kharab — action lo",
+                    "value": "▼ Coral = worse than benchmark: act",
                     "textStyle": {
                       "fontSize": "9pt",
                       "color": "#FF6B6B"
@@ -64,7 +64,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Grey = koi benchmark nahi / portfolio average",
+                    "value": "Grey = no benchmark / portfolio average",
                     "textStyle": {
                       "fontSize": "9pt",
                       "color": "#C8CDD3"

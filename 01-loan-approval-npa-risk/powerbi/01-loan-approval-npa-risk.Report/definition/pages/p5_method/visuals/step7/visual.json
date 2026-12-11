@@ -21,7 +21,7 @@
                   {
                     "value": "7 Publish",
                     "textStyle": {
-                      "fontSize": "14pt",
+                      "fontSize": "16pt",
                       "color": "#00FBFB",
                       "fontWeight": "bold"
                     }
@@ -31,9 +31,9 @@
               {
                 "textRuns": [
                   {
-                    "value": "Case study, PDF, website page, reel — headline ≈ ₹1.2 cr/month vs random, never the optimistic case.",
+                    "value": "Case study, PDF, website page, reel — headline +₹1.24 cr vs random in the October test month, never the optimistic case.",
                     "textStyle": {
-                      "fontSize": "11pt",
+                      "fontSize": "13pt",
                       "color": "#F2F4F7"
                     }
                   }

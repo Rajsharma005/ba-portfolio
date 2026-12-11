@@ -3,11 +3,11 @@
   "name": "assumptions",
   "position": {
     "x": 1278,
-    "y": 228,
-    "z": 7000,
+    "y": 980,
+    "z": 19000,
     "width": 618,
-    "height": 130,
-    "tabOrder": 7000
+    "height": 80,
+    "tabOrder": 19000
   },
   "visual": {
     "visualType": "card",
@@ -58,10 +58,21 @@
                 }
               }
             },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#8A94A6'"
+                    }
+                  }
+                }
+              }
+            },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9D"
                 }
               }
             }
@@ -96,7 +107,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Applied right now'"
+                  "Value": "'Levers in use'"
                 }
               }
             }

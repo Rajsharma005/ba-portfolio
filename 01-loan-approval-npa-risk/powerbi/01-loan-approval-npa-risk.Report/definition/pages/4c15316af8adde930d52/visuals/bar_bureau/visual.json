@@ -157,7 +157,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Aadhe borrowers ka bureau score hi nahi — default 23.13%'"
+                  "Value": "'Half the borrowers have no bureau score, and they default more: 23.13%'"
                 }
               }
             }

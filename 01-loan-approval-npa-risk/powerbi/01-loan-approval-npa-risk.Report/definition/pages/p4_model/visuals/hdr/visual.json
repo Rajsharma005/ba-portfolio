@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "XGBoost top 20% mein random se 1.51× zyada defaulters pakadta hai",
+                    "value": "Both models find ~1.5× more defaulters than random; the simpler one is deployed",
                     "textStyle": {
                       "fontSize": "22pt",
                       "color": "#F2F4F7",

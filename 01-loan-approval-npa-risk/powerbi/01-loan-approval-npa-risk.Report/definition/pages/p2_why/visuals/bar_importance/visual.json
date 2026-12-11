@@ -169,7 +169,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Model sabse zyada LTV & loan size par (32%)'"
+                  "Value": "'The model leans most on LTV & loan size (32%)'"
                 }
               }
             }

@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
-  "name": "decision",
+  "name": "ask",
   "position": {
-    "x": 1278,
-    "y": 692,
-    "z": 11000,
-    "width": 618,
-    "height": 276,
-    "tabOrder": 11000
+    "x": 24,
+    "y": 416,
+    "z": 3000,
+    "width": 540,
+    "height": 176,
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,9 +19,9 @@
               {
                 "textRuns": [
                   {
-                    "value": "Recommendation",
+                    "value": "THE ASK",
                     "textStyle": {
-                      "fontSize": "13pt",
+                      "fontSize": "10pt",
                       "color": "#00FBFB",
                       "fontWeight": "bold"
                     }
@@ -31,32 +31,9 @@
               {
                 "textRuns": [
                   {
-                    "value": "2–3 month controlled pilot: review the Red + Amber bands (top 20%) before disbursal.",
-                    "textStyle": {
-                      "fontSize": "11pt",
-                      "color": "#F2F4F7"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Risk",
+                    "value": "Approve a 3-month phased pilot. Month 1: review Red loans (riskiest 5%, ~190 files a working day). Then add Amber (next 15%) if reviews don't slow disbursal.",
                     "textStyle": {
                       "fontSize": "13pt",
-                      "color": "#00FBFB",
-                      "fontWeight": "bold"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "LGD and the share of loss a review prevents are unknown. Pessimistic levers → −₹2.20 cr.",
-                    "textStyle": {
-                      "fontSize": "11pt",
                       "color": "#F2F4F7"
                     }
                   }
@@ -65,22 +42,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Ask",
+                    "value": "Red + Amber = riskiest 20% = 19,673 loans in October · success = net value above ₹0 and fewer first-EMI defaults than unreviewed loans",
                     "textStyle": {
-                      "fontSize": "13pt",
-                      "color": "#00FBFB",
-                      "fontWeight": "bold"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Approve the pilot with a control group; scale only if prevent ≥ 12%.",
-                    "textStyle": {
-                      "fontSize": "11pt",
-                      "color": "#F2F4F7"
+                      "fontSize": "10pt",
+                      "color": "#8A94A6"
                     }
                   }
                 ]

@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
-  "name": "legend",
+  "name": "story",
   "position": {
-    "x": 1278,
-    "y": 976,
-    "z": 12000,
-    "width": 618,
-    "height": 92,
-    "tabOrder": 12000
+    "x": 24,
+    "y": 104,
+    "z": 2000,
+    "width": 540,
+    "height": 300,
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,9 +19,53 @@
               {
                 "textRuns": [
                   {
-                    "value": "KPI colour guide (benchmark ke hisaab se)",
+                    "value": "EXECUTIVE BRIEF",
                     "textStyle": {
                       "fontSize": "10pt",
+                      "color": "#00FBFB",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Catch ",
+                    "textStyle": {
+                      "fontSize": "27pt",
+                      "color": "#F2F4F7",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "nearly 1 in 3",
+                    "textStyle": {
+                      "fontSize": "27pt",
+                      "color": "#00FBFB",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": " first-EMI defaulters by checking just ",
+                    "textStyle": {
+                      "fontSize": "27pt",
+                      "color": "#F2F4F7",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "1 in 5",
+                    "textStyle": {
+                      "fontSize": "27pt",
+                      "color": "#00FBFB",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": " new loans.",
+                    "textStyle": {
+                      "fontSize": "27pt",
                       "color": "#F2F4F7",
                       "fontWeight": "bold"
                     }
@@ -31,43 +75,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "▲ Cyan = benchmark se behtar",
+                    "value": "In October, about 1 in 4 new vehicle loans (23.5%) missed the very first EMI. A risk score ranks every loan at approval, so the credit team reviews the riskiest 20% first.",
                     "textStyle": {
-                      "fontSize": "9pt",
-                      "color": "#00FBFB"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "● Amber = limit ke andar — dhyan do",
-                    "textStyle": {
-                      "fontSize": "9pt",
-                      "color": "#FFB000"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "▼ Coral = benchmark se kharab — action lo",
-                    "textStyle": {
-                      "fontSize": "9pt",
-                      "color": "#FF6B6B"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Grey = koi benchmark nahi / portfolio average",
-                    "textStyle": {
-                      "fontSize": "9pt",
-                      "color": "#C8CDD3"
+                      "fontSize": "13pt",
+                      "color": "#8A94A6"
                     }
                   }
                 ]

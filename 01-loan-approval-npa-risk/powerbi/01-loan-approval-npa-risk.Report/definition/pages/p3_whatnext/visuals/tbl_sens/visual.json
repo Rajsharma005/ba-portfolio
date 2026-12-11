@@ -131,6 +131,19 @@
             }
           }
         }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -147,7 +160,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'LGD aur prevent hi faisla karte hain'"
+                  "Value": "'LGD and prevent rate decide whether it pays'"
                 }
               }
             }

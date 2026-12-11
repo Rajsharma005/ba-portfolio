@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "wf_net",
   "position": {
-    "x": 24,
-    "y": 268,
-    "z": 5000,
-    "width": 1236,
-    "height": 700,
-    "tabOrder": 5000
+    "x": 1408,
+    "y": 304,
+    "z": 10000,
+    "width": 488,
+    "height": 178,
+    "tabOrder": 10000
   },
   "visual": {
     "visualType": "waterfallChart",
@@ -62,7 +62,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#8A94A6'"
+                      "Value": "'#00FBFB'"
                     }
                   }
                 }
@@ -73,7 +73,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#5C6673'"
+                      "Value": "'#FF6B6B'"
                     }
                   }
                 }
@@ -84,7 +84,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#00FBFB'"
+                      "Value": "'#0E8C8C'"
                     }
                   }
                 }
@@ -100,6 +100,59 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             }
@@ -121,7 +174,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Net value at 20% review = loss avoided − good margin lost − review cost'"
+                  "Value": "'How the ₹ adds up'"
                 }
               }
             }
@@ -141,7 +194,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Per month · live with the scenario buttons · ₹ assumed'"
+                  "Value": "'Left to right: loss avoided · good margin lost · review cost · net'"
                 }
               }
             }

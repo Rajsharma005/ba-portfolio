@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
-  "name": "action_now",
+  "name": "chip2",
   "position": {
-    "x": 1278,
-    "y": 524,
-    "z": 10000,
-    "width": 618,
-    "height": 150,
-    "tabOrder": 10000
+    "x": 208,
+    "y": 606,
+    "z": 5000,
+    "width": 172,
+    "height": 134,
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "KPI Action Detail"
+                  "Property": "Recall Lift"
                 }
               },
-              "queryRef": "_Measures.KPI Action Detail",
-              "nativeQueryRef": "KPI Action Detail"
+              "queryRef": "_Measures.Recall Lift",
+              "nativeQueryRef": "Recall Lift"
             }
           ]
         }
@@ -61,20 +61,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "wordWrap": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
+                  "Value": "20D"
                 }
               }
             }
@@ -96,7 +83,27 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Abhi kya karein (live)'"
+                  "Value": "'Lift vs random'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'top 20% reviewed'"
                 }
               }
             }

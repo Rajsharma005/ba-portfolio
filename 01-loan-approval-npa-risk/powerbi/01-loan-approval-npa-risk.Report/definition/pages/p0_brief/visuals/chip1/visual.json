@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
-  "name": "hero1",
+  "name": "chip1",
   "position": {
     "x": 24,
-    "y": 100,
-    "z": 2000,
-    "width": 400,
-    "height": 150,
-    "tabOrder": 2000
+    "y": 606,
+    "z": 4000,
+    "width": 172,
+    "height": 134,
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "card",
@@ -58,19 +58,10 @@
                 }
               }
             },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "_Measures"
-                        }
-                      },
-                      "Property": "KPI Color Default"
-                    }
-                  }
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "20D"
                 }
               }
             }
@@ -92,7 +83,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'First-EMI default (all loans)'"
+                  "Value": "'Missed first EMI'"
                 }
               }
             }
@@ -111,13 +102,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "KPI Action Default"
+                "Literal": {
+                  "Value": "'Aug–Oct average'"
                 }
               }
             }

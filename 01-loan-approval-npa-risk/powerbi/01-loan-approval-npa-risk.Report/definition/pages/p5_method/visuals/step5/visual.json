@@ -21,7 +21,7 @@
                   {
                     "value": "5 ₹ translation",
                     "textStyle": {
-                      "fontSize": "14pt",
+                      "fontSize": "16pt",
                       "color": "#00FBFB",
                       "fontWeight": "bold"
                     }
@@ -31,9 +31,9 @@
               {
                 "textRuns": [
                   {
-                    "value": "October backtest on actual outcomes; 5 labelled assumptions with low/base/high; break-even prevent 12%.",
+                    "value": "October backtest on actual outcomes; 5 labelled assumptions with low/base/high; break-even prevent 11.3%.",
                     "textStyle": {
-                      "fontSize": "11pt",
+                      "fontSize": "13pt",
                       "color": "#F2F4F7"
                     }
                   }

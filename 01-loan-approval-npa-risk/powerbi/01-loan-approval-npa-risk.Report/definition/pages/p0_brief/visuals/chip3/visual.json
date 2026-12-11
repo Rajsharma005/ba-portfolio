@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
-  "name": "kpi_over",
+  "name": "chip3",
   "position": {
-    "x": 1596,
-    "y": 376,
-    "z": 9000,
-    "width": 300,
-    "height": 130,
-    "tabOrder": 9000
+    "x": 392,
+    "y": 606,
+    "z": 6000,
+    "width": 172,
+    "height": 134,
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Model Value over Random (₹ cr)"
+                  "Property": "Exposure to Defaulters (₹ cr)"
                 }
               },
-              "queryRef": "_Measures.Model Value over Random (₹ cr)",
-              "nativeQueryRef": "Model Value over Random (₹ cr"
+              "queryRef": "_Measures.Exposure to Defaulters (₹ cr)",
+              "nativeQueryRef": "Exposure to Defaulters (₹ cr"
             }
           ]
         }
@@ -58,19 +58,10 @@
                 }
               }
             },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "_Measures"
-                        }
-                      },
-                      "Property": "KPI Color Over"
-                    }
-                  }
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "20D"
                 }
               }
             }
@@ -92,7 +83,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Model vs random'"
+                  "Value": "'Lent to defaulters'"
                 }
               }
             }
@@ -111,13 +102,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "KPI Action Over"
+                "Literal": {
+                  "Value": "'exposure, not loss'"
                 }
               }
             }

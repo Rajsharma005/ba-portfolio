@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
-  "name": "hero3",
+  "name": "vs_random",
   "position": {
-    "x": 860,
-    "y": 100,
-    "z": 4000,
-    "width": 400,
-    "height": 150,
-    "tabOrder": 4000
+    "x": 1408,
+    "y": 490,
+    "z": 11000,
+    "width": 488,
+    "height": 120,
+    "tabOrder": 11000
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Recall at Capacity"
+                  "Property": "Model Value over Random (₹ cr)"
                 }
               },
-              "queryRef": "_Measures.Recall at Capacity",
-              "nativeQueryRef": "Recall at Capacity"
+              "queryRef": "_Measures.Model Value over Random (₹ cr)",
+              "nativeQueryRef": "Model Value over Random (₹ cr"
             }
           ]
         }
@@ -68,9 +68,16 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "KPI Color Recall"
+                      "Property": "KPI Color Over"
                     }
                   }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "22D"
                 }
               }
             }
@@ -92,7 +99,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Defaulters caught by reviewing 20%'"
+                  "Value": "'Extra vs random checks of the same loans (₹ cr)'"
                 }
               }
             }
@@ -117,7 +124,7 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "KPI Action Recall"
+                  "Property": "KPI Action Over"
                 }
               }
             }

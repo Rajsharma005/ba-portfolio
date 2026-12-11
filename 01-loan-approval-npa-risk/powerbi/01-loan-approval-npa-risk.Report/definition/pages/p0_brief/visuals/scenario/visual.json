@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "scenario",
   "position": {
-    "x": 1278,
-    "y": 100,
-    "z": 6000,
-    "width": 618,
-    "height": 110,
-    "tabOrder": 6000
+    "x": 1408,
+    "y": 104,
+    "z": 8000,
+    "width": 488,
+    "height": 70,
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "slicer",
@@ -55,6 +55,45 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "items": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F2F4F7'"
+                    }
+                  }
+                }
+              }
+            },
+            "background": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1B1F26'"
+                    }
+                  }
+                }
+              }
+            },
+            "outlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#2A2F36'"
+                    }
+                  }
                 }
               }
             }
@@ -150,7 +189,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Scenario (one click)'"
+                  "Value": "'Scenario'"
                 }
               }
             }
