@@ -16,6 +16,17 @@
         "1": 0.0953,
         "2": 0.0675,
         "3": 0.0552
+      },
+      "go_rule": "GO only if lower 95% confidence limit of prevent > break-even",
+      "go_rule_n_per_arm": {
+        "true_prevent_15pct": 6341,
+        "true_prevent_20pct": 1767,
+        "true_prevent_30pct": 464
+      },
+      "go_rule_months_of_cohorts": {
+        "true_prevent_15pct": 2.58,
+        "true_prevent_20pct": 0.72,
+        "true_prevent_30pct": 0.19
       }
     },
     "Red + Amber 20% (full pilot)": {
@@ -30,7 +41,42 @@
         "1": 0.0545,
         "2": 0.0386,
         "3": 0.0316
+      },
+      "go_rule": "GO only if lower 95% confidence limit of prevent > break-even",
+      "go_rule_n_per_arm": {
+        "true_prevent_15pct": 21557,
+        "true_prevent_20pct": 3519,
+        "true_prevent_30pct": 721
+      },
+      "go_rule_months_of_cohorts": {
+        "true_prevent_15pct": 2.19,
+        "true_prevent_20pct": 0.36,
+        "true_prevent_30pct": 0.07
       }
     }
+  },
+  "champion_sensitivity_20pct_cr": {
+    "base": 1.95,
+    "all_pessimistic": -2.26,
+    "lgd": [
+      0.04,
+      3.86
+    ],
+    "prevent": [
+      0.36,
+      4.07
+    ],
+    "margin": [
+      2.19,
+      1.63
+    ],
+    "lost_good": [
+      2.27,
+      1.32
+    ],
+    "review_cost": [
+      2.35,
+      1.56
+    ]
   }
 }

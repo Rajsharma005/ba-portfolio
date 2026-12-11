@@ -154,3 +154,11 @@ Append-only. One entry per session: date | project/day | done | decisions + reas
 - **Verified numbers** (α 0.05 two-sided, power 80%, 50/50 split, Oct volumes): Red 5%: p0 40.89%, break-even 9.37%, 2,543/arm, 1.03 months, MDE 9.53/6.75/5.52% after 1/2/3 months. Red+Amber 20%: p0 34.66%, break-even 11.58%, 2,144/arm, 0.22 months, MDE 5.45/3.86/3.16%. Cohen's h cross-check 2,542 / 2,142.
 - **Open:** "prevent" mapped as relative default-rate drop (assumption stated); track ₹ loss per file as a second outcome.
 - **Next:** INTERVIEW_PREP.md → 5–6 page PDF → README case study → trackers.
+
+## 2026-12-11 ~18:30 | Project 01 · Day 7 (INTERVIEW_PREP)
+- **Done:** 59de176 pushed. `INTERVIEW_PREP.md` (30-sec pitch, 12 Qs from the handoff, pilot decision rule, traps). impact.md: "Go / no-go rule" subsection + outcome lag timeline.
+- **Decision rule (Raj):** GO only if the lower 95% CI limit of prevent > break-even (11.6% Red+Amber; 9.4% Red). Stricter than the earlier "any effect" power calc, so sample size recomputed (log risk-ratio, α 0.025 one-sided, power 80%).
+- **Verified:** files/arm (months of cohorts) — Red+Amber: true prevent 15% → 21,557 (2.19), 20% → 3,519 (0.36), 30% → 721 (0.07). Red: 6,341 (2.58) / 1,767 (0.72) / 464 (0.19). Simulation (20k pilots): power 0.80–0.81; at true = break-even GO rate 2.4%. → 3-month pilot is justified by the 15% case.
+- **Lag:** first-EMI outcome ~1 month after disbursal (assumption; dataset has no due dates — confirm with lender) → interim read end of month 2, GO/no-go end of month 4.
+- **Champion sensitivity @20% (now in pilot_power.json):** base 1.95; LGD 0.04–3.86; prevent 0.36–4.07; all pessimistic −2.26 cr (Day 5 XGB figures were 0.08–3.93 / −2.20).
+- **Next:** 5–6 page PDF → README case study → trackers.

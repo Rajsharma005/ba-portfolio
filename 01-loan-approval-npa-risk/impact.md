@@ -96,6 +96,21 @@ Design: each month the champion ranks new loans; files in the pilot band are spl
 - **Assumption:** a review that prevents x% of a defaulter's loss is tested as an x% relative drop in the default rate. If reviews work by lowering the loss on loans that still default (e.g. a lower LTV), the default-rate test understates them, so track ₹ loss per file as a second outcome.
 - Cross-check: Cohen's h formula gives 2,542 / 2,142 per arm (same answer).
 
+### Go / no-go rule (decided before the pilot starts)
+**GO (scale review) only if the lower 95% confidence limit of the measured prevent rate is above break-even** (11.6% for Red + Amber; 9.4% for Red alone). "There is some effect" is not enough: the review must pay even at the low end of what the pilot shows. This is a stricter test than the table above, so it needs more files:
+
+| True prevent rate | Red 5%: files per arm (months of cohorts) | Red + Amber 20%: files per arm (months of cohorts) |
+|---|---|---|
+| 15% | 6,341 (2.58) | 21,557 (2.19) |
+| 20% | 1,767 (0.72) | 3,519 (0.36) |
+| 30% (base) | 464 (0.19) | 721 (0.07) |
+
+(α = 0.025 one-sided, which equals a two-sided 95% CI; power 80%; log risk-ratio test. Checked by simulating 20,000 pilots per row: power 0.80–0.81; if the true prevent equals break-even, GO happens only 2.4% of the time, as intended.)
+
+- **Why 3 months:** only a 3-month Red + Amber pilot can pass GO when the true effect is a modest 15%. A real but small effect is the case that matters most.
+- **Outcome lag (~1 month):** first-EMI default is known only after the first EMI falls due, about a month after disbursal. *Assumption: the dataset has no due dates, so confirm the gap with the lender.* So the month-3 cohort can be read at about the **end of month 4**: an interim read after month 2 (month-1 cohort), and the GO / no-go decision at month 4.
+- **If no-go:** keep the ranked queue for monitoring only, and test a different action (e.g. the LTV cap) instead of more reviews.
+
 ## Recommendations
 1. **Deploy a monthly ranked queue.** Score each month's applications and send the top 20% for review (Red + Amber). A rank-based queue keeps the workload fixed even when the default rate drifts (Day 4).
 2. **Run a controlled pilot for 2–3 months.** Randomly split Red + Amber files into "reviewed" and "standard" groups. Compare first-EMI default and later DPD between the two. This measures the real *prevent* rate, which must be **≥ 11.6%** (logistic champion) for 20% review to pay under base assumptions. Sample size: see *Pilot power* below.
