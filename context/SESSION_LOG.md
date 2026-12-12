@@ -245,3 +245,8 @@ Append-only. One entry per session: date | project/day | done | decisions + reas
 - **Verified:** full re-run from raw data passed all 12 steps in 5.7 min; every result file byte-identical (git showed no change except PDF timestamp); README 62/62, golden 40/40.
 - **Pushed** with Raj's OK (includes ed70ae2 + session-log commit).
 - **Next:** Project 2 (Telco Churn) Day 1. Open: hosting choice, blog review, Kaggle licence check before any public repo.
+
+## 2026-12-12 | Repo public + hygiene
+- Raj made GitHub repo Rajsharma005/ba-portfolio PUBLIC. Scan: no secrets/keys in tree or history, no raw L&T data, no .pbix; commit emails are GitHub noreply. Gmail appears only as the intended website contact link.
+- Commit f4d0ef3 (pushed): MIT LICENSE added (GitHub detects "MIT License"); README states datasets keep their owners' licences and are not MIT; archive Dream Housing loan_clean.csv untracked + gitignored (kept locally; still in old commits, history rewrite judged not needed).
+- Open: hosting choice, blog review. Next: Project 2 (Telco Churn) Day 1.
