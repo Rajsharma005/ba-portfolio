@@ -51,4 +51,6 @@ skills/               analysis skills and their evaluation sets (golden tests)
 trackers/             project and daily plans
 ```
 
-**Data:** public Kaggle datasets. Raw files are not stored here; `tools/fetch_datasets.py` downloads them and records where each file came from.
+**Data:** public Kaggle datasets. Raw files are not stored here; `tools/fetch_datasets.py` downloads them and records where each file came from. Each dataset stays under its owner's licence; download it from the source instead of copying it from this repo.
+
+**Licence:** code and documents in this repo are MIT-licensed (see `LICENSE`). The datasets are not covered by it.

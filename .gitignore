@@ -42,3 +42,6 @@ archive/*/data/raw/*
 
 # Power BI binary: contains Kaggle data (licence unclear) — PBIP folders are the source of truth
 *.pbix
+
+# Archived Dream Housing data: licence unclear, kept locally only
+archive/01-loan-approval-dream-housing/data/
