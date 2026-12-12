@@ -146,6 +146,16 @@ Exposure ≠ loss ≠ NPA. These are one-month backtests under labelled assumpti
 
 ## 8. Reproduce
 
+One command re-runs every step below in order (5.7 min on a laptop) and ends with the number check:
+
+```text
+pip install -r requirements.txt                              # pinned versions, Python 3.12
+python tools/fetch_datasets.py --project 1                 # raw data (not in git)
+python 01-vehicle-loan-early-default/run_all.py            # all steps below, then check_readme.py
+```
+
+The steps it runs:
+
 ```text
 python tools/fetch_datasets.py --project 1                 # raw data (not in git)
 python 01-vehicle-loan-early-default/notebooks/01_data_profile.py

@@ -239,3 +239,9 @@ Append-only. One entry per session: date | project/day | done | decisions + reas
 - **Decision (Claude, Raj agreed to stop here):** leave Project 01 analysis as is. Only 3 things: (1) reproducibility: requirements.txt + root README (~2 hr); (2) visibility: website page + English LinkedIn post once hosting is chosen; (3) interview practice 20 min/day. WoE/IV + PSI only if a BFSI risk-role interview comes up.
 - **Open for Raj:** hosting choice (Wix vs Netlify/Vercel); review blog/blog.md; push approval for ed70ae2; check Kaggle licence before any public repo.
 - **Next session:** reproducibility (2 hr) → Project 2 (Telco Churn) Day 1.
+
+## 2026-12-12 | Project 01 · Reproducibility
+- **Done:** root requirements.txt (pinned, Python 3.12); root README.md (English, project table, reproduce steps); 01-vehicle-loan-early-default/run_all.py (12 steps: notebooks 01–09 → trust section → PDF → check_readme; notebooks executed to a temp folder so committed .ipynb are not rewritten); .gitignore broken comment fixed; P01 README reproduce section points to run_all.py.
+- **Verified:** full re-run from raw data passed all 12 steps in 5.7 min; every result file byte-identical (git showed no change except PDF timestamp); README 62/62, golden 40/40.
+- **Pushed** with Raj's OK (includes ed70ae2 + session-log commit).
+- **Next:** Project 2 (Telco Churn) Day 1. Open: hosting choice, blog review, Kaggle licence check before any public repo.
